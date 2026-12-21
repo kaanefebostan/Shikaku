@@ -7,6 +7,7 @@ public class TitresimGostergesi : MonoBehaviour
     private const float OlcekArtisi = 0.5f;
     private const float EnKucukOlcek = 0.85f;
     private const float EnAzGorunurluk = 0.35f;
+    private const int EnUstSira = 20;
 
     private CanvasGroup grup;
     private TextMeshProUGUI yazi;
@@ -16,7 +17,11 @@ public class TitresimGostergesi : MonoBehaviour
     public static TitresimGostergesi Kur(Transform ust, Titresim titresim)
     {
         var zemin = ArayuzKurucu.Resim("TitresimGostergesi", ust, SekilUretici.Dolu(), Renkler.Seri);
-        ArayuzKurucu.Ortala(zemin.rectTransform, 330f, 580f, 280f, 64f);
+        ArayuzKurucu.Ortala(zemin.rectTransform, -330f, 580f, 280f, 64f);
+
+        var kanvas = zemin.gameObject.AddComponent<Canvas>();
+        kanvas.overrideSorting = true;
+        kanvas.sortingOrder = EnUstSira;
 
         var gosterge = zemin.gameObject.AddComponent<TitresimGostergesi>();
         gosterge.grup = zemin.gameObject.AddComponent<CanvasGroup>();

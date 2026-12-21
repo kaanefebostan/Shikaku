@@ -17,8 +17,9 @@ public class OyunEkrani
     public RectTransform Tahta { get; }
 
     public event Action DevamEdildi;
+    public event Action AyarlarAcildi;
 
-    public OyunEkrani()
+    public OyunEkrani(Sprite ayarlarIkonu)
     {
         ArayuzKurucu.OlaySistemi();
         Transform tuval = ArayuzKurucu.Tuval("Tuval").transform;
@@ -41,6 +42,10 @@ public class OyunEkrani
 
         devamYazisi = ArayuzKurucu.Yazi("Yazi", devamButonu.transform, "", 52f, Renkler.ButonYazisi);
         ArayuzKurucu.Doldur(devamYazisi.rectTransform);
+
+        Button ayarlar = AyarlarButonu.Kur(tuval, ayarlarIkonu);
+        ((RectTransform)ayarlar.transform).anchoredPosition = new Vector2(440f, 640f);
+        ayarlar.onClick.AddListener(() => AyarlarAcildi?.Invoke());
     }
 
     public void BolumuHazirla(int bolumNo, int bolumSayisi)

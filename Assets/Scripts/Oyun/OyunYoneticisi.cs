@@ -4,6 +4,7 @@ public class OyunYoneticisi : MonoBehaviour
 {
     [SerializeField, Min(1)] private int baslangicBolumu = 1;
     [SerializeField] private Sprite oynaButonu;
+    [SerializeField] private Sprite ayarlarIkonu;
     [SerializeField] private Texture2D[] bolumResimleri = new Texture2D[0];
 
     private int bolumSirasi;
@@ -22,6 +23,8 @@ public class OyunYoneticisi : MonoBehaviour
     private TahtaKontrol kontrol;
     private Titresim titresim;
     private int sonAlan;
+    private bool bolumBitti;
+    private AyarlarEkrani ayarlar;
     private Sallanma sallanma;
     private HamleEfektleri efektler;
 
@@ -37,10 +40,14 @@ public class OyunYoneticisi : MonoBehaviour
     {
         baslangic.Gizle();
 
-        ekran = new OyunEkrani();
+        ekran = new OyunEkrani(ayarlarIkonu);
         ekran.DevamEdildi += SonrakiBolum;
+        ekran.AyarlarAcildi += AyarlariAc;
 
         titresim = new Titresim();
+        titresim.Siddet = AyarKaydi.TitresimSiddeti;
+        ayarlar = new AyarlarEkrani(titresim);
+        ayarlar.Kapandi += AyarlarKapandi;
         if (Application.isEditor || !titresim.TelefondaVar)
             TitresimGostergesi.Kur(ekran.Tahta.parent, titresim);
 
@@ -56,6 +63,17 @@ public class OyunYoneticisi : MonoBehaviour
         kontrol.HucreyeDokunuldu += HucreyeDokun;
 
         BolumuYukle(Mathf.Clamp(baslangicBolumu - 1, 0, BolumListesi.Hepsi.Count - 1));
+    }
+
+    private void AyarlariAc()
+    {
+        kontrol.enabled = false;
+        ayarlar.Ac();
+    }
+
+    private void AyarlarKapandi()
+    {
+        kontrol.enabled = !bolumBitti;
     }
 
     private void SonrakiBolum()
@@ -90,6 +108,7 @@ public class OyunYoneticisi : MonoBehaviour
             new SeriYazisi(ekran.Tahta, olcu),
             titresim);
 
+        bolumBitti = false;
         kontrol.Kur(olcu, bulmaca.Sekil, durum);
         kontrol.enabled = true;
     }
@@ -175,6 +194,7 @@ public class OyunYoneticisi : MonoBehaviour
 
         if (durum.BittiMi())
         {
+            bolumBitti = true;
             kontrol.enabled = false;
             kutlama.Oynat(bitisResmi, isikDalgasi, () => ekran.KazanmayiGoster(SonBolum));
         }

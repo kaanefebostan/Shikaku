@@ -115,7 +115,7 @@ Sırayla yapılacak. Bitenleri [x] ile işaretle.
 - [x] 2. Seed'li bulmaca üretici ve tek çözüm kontrolü (Cekirdek)
 - [x] 3. Resim açma (bölüm resmini parça parça gösterme)
 - [x] 4. Hissiyat: esneme, parçacık, sallanma, seri, bitiş dalgası
-- [ ] 5. Titreşim ve ayarlar ekranı (şiddet kaydırıcısı)
+- [x] 5. Titreşim ve ayarlar ekranı (şiddet kaydırıcısı)
 - [ ] 6. Kare sayı ve "?" sayı kuralları, "Yeni kural!" kartı
 - [ ] 7. Puan, rekor, bitiş kartı
 - [ ] 8. Albüm ve kayıt (PlayerPrefs ya da JSON)

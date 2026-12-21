@@ -8,6 +8,7 @@ public class Titresim
 
     public float Siddet { get; set; } = VarsayilanSiddet;
     public bool TelefondaVar => android.Var;
+    public bool GucAyarlanabilir => android.GucAyarlanabilir;
 
     public event Action<TitresimTuru, float> Titredi;
 
