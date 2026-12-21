@@ -47,7 +47,13 @@ public static class ArayuzKurucu
     {
         Image zemin = Resim(ad, ust, SekilUretici.Dolu(), renk);
         zemin.raycastTarget = true;
-        return zemin.gameObject.AddComponent<Button>();
+        var buton = zemin.gameObject.AddComponent<Button>();
+        ColorBlock renkler = buton.colors;
+        renkler.pressedColor = new Color(0.75f, 0.75f, 0.75f, 1f);
+        renkler.fadeDuration = 0.05f;
+        buton.colors = renkler;
+        zemin.gameObject.AddComponent<ButonHissi>();
+        return buton;
     }
 
     public static TextMeshProUGUI Yazi(string ad, Transform ust, string metin, float boyut, Color renk)

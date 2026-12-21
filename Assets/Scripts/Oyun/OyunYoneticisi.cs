@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class OyunYoneticisi : MonoBehaviour
 {
+    private const int HedefKareHizi = 60;
+
     [SerializeField, Min(1)] private int baslangicBolumu = 1;
     [SerializeField] private Sprite oynaButonu;
     [SerializeField] private Sprite ayarlarIkonu;
@@ -30,8 +32,31 @@ public class OyunYoneticisi : MonoBehaviour
 
     private bool SonBolum => bolumSirasi == BolumListesi.Hepsi.Count - 1;
 
+    private void Awake()
+    {
+        Application.targetFrameRate = HedefKareHizi;
+    }
+
+    private void OnEnable()
+    {
+        ButonHissi.Basildi += ButonaBasildi;
+    }
+
+    private void OnDisable()
+    {
+        ButonHissi.Basildi -= ButonaBasildi;
+    }
+
+    private void ButonaBasildi()
+    {
+        titresim?.Titret(TitresimTuru.Tik);
+    }
+
     private void Start()
     {
+        titresim = new Titresim();
+        AyarKaydi.TitresimiYukle(titresim);
+
         baslangic = new BaslangicEkrani(oynaButonu);
         baslangic.OynaBasildi += OyunuBaslat;
     }
@@ -44,8 +69,6 @@ public class OyunYoneticisi : MonoBehaviour
         ekran.DevamEdildi += SonrakiBolum;
         ekran.AyarlarAcildi += AyarlariAc;
 
-        titresim = new Titresim();
-        titresim.Siddet = AyarKaydi.TitresimSiddeti;
         ayarlar = new AyarlarEkrani(titresim);
         ayarlar.Kapandi += AyarlarKapandi;
         if (Application.isEditor || !titresim.TelefondaVar)

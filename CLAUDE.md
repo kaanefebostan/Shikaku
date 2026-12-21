@@ -92,7 +92,8 @@ bulmaca üretici, çözücü, kurallar, puan, titreşim, efektler, albüm.
 
 ### Titreşim
 - Türler: tık, eşleşme, doğru, yanlış, bitiş.
-- Ayarlarda 0-100 arası bir şiddet kaydırıcısı var. 0 kapalı demek. Her türün yanında "Dene" butonu olur.
+- Ayarlarda şiddet sol ve sağ ok butonlarıyla 10'ar 10'ar (0-100) ayarlanır. 0 kapalı demek.
+- Her türün kendi satırı var: "Dene" butonu ve açma/kapama anahtarı. Kapalı tür hiç titreşmez, "Dene" yine çalışır. Seçimler kaydedilir.
 - Android'de `VibrationEffect` ile gerçek **güç** (amplitude 1-255) ayarlanır. Destek yoksa sadece süre ayarlanır.
 
 ### Puan

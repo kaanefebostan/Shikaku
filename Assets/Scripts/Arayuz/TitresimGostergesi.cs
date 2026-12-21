@@ -17,7 +17,7 @@ public class TitresimGostergesi : MonoBehaviour
     public static TitresimGostergesi Kur(Transform ust, Titresim titresim)
     {
         var zemin = ArayuzKurucu.Resim("TitresimGostergesi", ust, SekilUretici.Dolu(), Renkler.Seri);
-        ArayuzKurucu.Ortala(zemin.rectTransform, -330f, 580f, 280f, 64f);
+        ArayuzKurucu.Ortala(zemin.rectTransform, 0f, 860f, 280f, 64f);
 
         var kanvas = zemin.gameObject.AddComponent<Canvas>();
         kanvas.overrideSorting = true;

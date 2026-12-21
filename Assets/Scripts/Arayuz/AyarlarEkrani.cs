@@ -6,13 +6,18 @@ using UnityEngine.UI;
 public class AyarlarEkrani
 {
     private const int EnUstSira = 10;
-    private const int Adim = 5;
     private const float KartEni = 940f;
-    private const float KartBoyu = 1040f;
-    private const float DeneButonEni = 164f;
-    private const float DeneAraligi = 12f;
+    private const float KartBoyu = 1640f;
+    private const float IcEn = KartEni - 120f;
+    private const float IlkSatirY = 180f;
+    private const float SatirAraligi = 130f;
+    private const float SatirBoyu = 110f;
+    private const float DeneEni = 200f;
+    private const float DeneX = 30f;
+    private const float AnahtarX = IcEn / 2f - 75f;
+    private const float PasifSaydamlik = 0.35f;
 
-    private static readonly (string ad, TitresimTuru tur)[] Denemeler =
+    private static readonly (string ad, TitresimTuru tur)[] Turler =
     {
         ("Tık", TitresimTuru.Tik),
         ("Eşleşme", TitresimTuru.Eslesme),
@@ -23,8 +28,12 @@ public class AyarlarEkrani
 
     private readonly GameObject tuval;
     private readonly Titresim titresim;
-    private readonly Slider kaydirici;
-    private readonly TextMeshProUGUI degerYazisi;
+    private readonly SiddetGostergesi gosterge;
+    private readonly Button azalt;
+    private readonly Button artir;
+    private readonly AcmaAnahtari[] anahtarlar = new AcmaAnahtari[Turler.Length];
+    private readonly TextMeshProUGUI[] turYazilari = new TextMeshProUGUI[Turler.Length];
+    private int seviye;
 
     public event Action Kapandi;
 
@@ -42,23 +51,27 @@ public class AyarlarEkrani
         Transform kart = ArayuzKurucu.Resim("Kart", tuval.transform, SekilUretici.Dolu(), Renkler.Panel).transform;
         ArayuzKurucu.Ortala((RectTransform)kart, 0f, 0f, KartEni, KartBoyu);
 
-        Yazi(kart, "Ayarlar", 72f, Renkler.Yazi, 420f, TextAlignmentOptions.Center);
-        Yazi(kart, "Titreşim şiddeti", 46f, Renkler.Yazi, 270f, TextAlignmentOptions.Left);
-        degerYazisi = Yazi(kart, "", 46f, Renkler.Dogru, 270f, TextAlignmentOptions.Right);
+        Yazi(kart, "Ayarlar", 76f, Renkler.Yazi, 0f, 720f, IcEn, TextAlignmentOptions.Center);
+        Yazi(kart, "Titreşim şiddeti", 48f, Renkler.Yazi, 0f, 600f, IcEn, TextAlignmentOptions.Center);
 
-        kaydirici = KaydiriciKurucu.Kur("Siddet", kart, 0f, 100f / Adim);
-        ArayuzKurucu.Ortala((RectTransform)kaydirici.transform, 0f, 170f, KartEni - 120f, 80f);
-        kaydirici.onValueChanged.AddListener(SiddetDegisti);
+        gosterge = new SiddetGostergesi(kart, 460f);
+        azalt = OkButonu.Kur("SiddetAzalt", kart, false);
+        ((RectTransform)azalt.transform).anchoredPosition = new Vector2(-IcEn / 2f + 85f, 460f);
+        azalt.onClick.AddListener(() => SeviyeDegistir(-1));
+        artir = OkButonu.Kur("SiddetArtir", kart, true);
+        ((RectTransform)artir.transform).anchoredPosition = new Vector2(IcEn / 2f - 85f, 460f);
+        artir.onClick.AddListener(() => SeviyeDegistir(1));
 
-        Yazi(kart, "Dene", 46f, Renkler.Yazi, 40f, TextAlignmentOptions.Left);
-        DeneButonlariniKur(kart);
+        Yazi(kart, "Titreşimler", 48f, Renkler.Yazi, 0f, 290f, IcEn, TextAlignmentOptions.Center);
+        for (int i = 0; i < Turler.Length; i++)
+            SatirKur(kart, i, IlkSatirY - i * SatirAraligi);
 
-        Yazi(kart, NotMetni(), 34f, Renkler.SolukYazi, -200f, TextAlignmentOptions.Center).rectTransform.sizeDelta =
-            new Vector2(KartEni - 120f, 150f);
+        Yazi(kart, NotMetni(), 34f, Renkler.SolukYazi, 0f, -500f, IcEn, TextAlignmentOptions.Center)
+            .rectTransform.sizeDelta = new Vector2(IcEn, 130f);
 
         Button tamam = ArayuzKurucu.Buton("Tamam", kart, Renkler.Dogru);
-        ArayuzKurucu.Ortala((RectTransform)tamam.transform, 0f, -410f, 420f, 130f);
-        ArayuzKurucu.Doldur(ArayuzKurucu.Yazi("Yazi", tamam.transform, "Tamam", 52f, Renkler.ButonYazisi).rectTransform);
+        ArayuzKurucu.Ortala((RectTransform)tamam.transform, 0f, -680f, 520f, 160f);
+        ArayuzKurucu.Doldur(ArayuzKurucu.Yazi("Yazi", tamam.transform, "Tamam", 60f, Renkler.ButonYazisi).rectTransform);
         tamam.onClick.AddListener(Kapat);
 
         tuval.SetActive(false);
@@ -66,8 +79,10 @@ public class AyarlarEkrani
 
     public void Ac()
     {
-        kaydirici.SetValueWithoutNotify(Mathf.Round(titresim.Siddet * 100f / Adim));
-        DegeriYaz();
+        seviye = Mathf.RoundToInt(titresim.Siddet * SiddetGostergesi.ParcaSayisi);
+        for (int i = 0; i < Turler.Length; i++)
+            TuruGoster(i, titresim.TurAcik(Turler[i].tur));
+        Yenile();
         tuval.SetActive(true);
     }
 
@@ -77,42 +92,66 @@ public class AyarlarEkrani
         Kapandi?.Invoke();
     }
 
-    private void SiddetDegisti(float deger)
+    private void SatirKur(Transform kart, int sira, float y)
     {
-        titresim.Siddet = deger * Adim / 100f;
-        AyarKaydi.TitresimSiddeti = titresim.Siddet;
-        DegeriYaz();
-        titresim.Titret(TitresimTuru.Tik);
-    }
+        TitresimTuru tur = Turler[sira].tur;
+        turYazilari[sira] = Yazi(kart, Turler[sira].ad, 46f, Renkler.Yazi, -IcEn / 4f - 60f, y, IcEn / 2f - 120f,
+            TextAlignmentOptions.Left);
 
-    private void DegeriYaz()
-    {
-        int yuzde = Mathf.RoundToInt(titresim.Siddet * 100f);
-        degerYazisi.text = yuzde == 0 ? "Kapalı"
-            : yuzde < 35 ? "Hafif %" + yuzde
-            : yuzde < 70 ? "Orta %" + yuzde
-            : "Güçlü %" + yuzde;
-    }
+        Button dene = ArayuzKurucu.Buton("Dene " + tur, kart, Renkler.BosKare);
+        ArayuzKurucu.Ortala((RectTransform)dene.transform, DeneX, y, DeneEni, SatirBoyu);
+        ArayuzKurucu.Doldur(ArayuzKurucu.Yazi("Yazi", dene.transform, "Dene", 42f, Renkler.Yazi).rectTransform);
+        dene.onClick.AddListener(() => titresim.Dene(tur));
 
-    private void DeneButonlariniKur(Transform kart)
-    {
-        float toplamEn = Denemeler.Length * DeneButonEni + (Denemeler.Length - 1) * DeneAraligi;
-        for (int i = 0; i < Denemeler.Length; i++)
+        anahtarlar[sira] = new AcmaAnahtari("Anahtar " + tur, kart, AnahtarX, y);
+        anahtarlar[sira].Degisti += acik =>
         {
-            TitresimTuru tur = Denemeler[i].tur;
-            Button buton = ArayuzKurucu.Buton("Dene " + tur, kart, Renkler.BosKare);
-            float x = -toplamEn / 2f + DeneButonEni / 2f + i * (DeneButonEni + DeneAraligi);
-            ArayuzKurucu.Ortala((RectTransform)buton.transform, x, -50f, DeneButonEni, 110f);
-            ArayuzKurucu.Doldur(ArayuzKurucu.Yazi("Yazi", buton.transform, Denemeler[i].ad, 34f, Renkler.Yazi).rectTransform);
-            buton.onClick.AddListener(() => titresim.Titret(tur));
-        }
+            titresim.TuruAyarla(tur, acik);
+            AyarKaydi.TuruKaydet(tur, acik);
+            TuruGoster(sira, acik);
+            if (acik)
+                titresim.Titret(tur);
+        };
     }
 
-    private TextMeshProUGUI Yazi(Transform ust, string metin, float boyut, Color renk, float y, TextAlignmentOptions hiza)
+    private void TuruGoster(int sira, bool acik)
+    {
+        anahtarlar[sira].Ayarla(acik);
+        turYazilari[sira].color = acik ? Renkler.Yazi : Renkler.SolukYazi;
+    }
+
+    private void SeviyeDegistir(int fark)
+    {
+        int yeni = Mathf.Clamp(seviye + fark, 0, SiddetGostergesi.ParcaSayisi);
+        if (yeni == seviye)
+            return;
+
+        seviye = yeni;
+        titresim.Siddet = (float)seviye / SiddetGostergesi.ParcaSayisi;
+        AyarKaydi.TitresimSiddeti = titresim.Siddet;
+        Yenile();
+        titresim.Dene(TitresimTuru.Dogru);
+    }
+
+    private void Yenile()
+    {
+        gosterge.Goster(seviye);
+        Etkin(azalt, seviye > 0);
+        Etkin(artir, seviye < SiddetGostergesi.ParcaSayisi);
+    }
+
+    private static void Etkin(Button buton, bool etkin)
+    {
+        buton.interactable = etkin;
+        buton.GetComponent<CanvasGroup>().alpha = etkin ? 1f : PasifSaydamlik;
+    }
+
+    private static TextMeshProUGUI Yazi(Transform ust, string metin, float boyut, Color renk, float x, float y, float en,
+        TextAlignmentOptions hiza)
     {
         var yazi = ArayuzKurucu.Yazi("Yazi", ust, metin, boyut, renk);
         yazi.alignment = hiza;
-        ArayuzKurucu.Ortala(yazi.rectTransform, 0f, y, KartEni - 120f, 90f);
+        ArayuzKurucu.Ortala(yazi.rectTransform, x, y, en, 90f);
         return yazi;
     }
 

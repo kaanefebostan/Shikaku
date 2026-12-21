@@ -37,10 +37,10 @@ public class OyunEkrani
         ArayuzKurucu.Ortala(aciklama.rectTransform, 0f, -640f, 960f, 180f);
 
         devamButonu = ArayuzKurucu.Buton("DevamButonu", tuval, Renkler.Dogru);
-        ArayuzKurucu.Ortala((RectTransform)devamButonu.transform, 0f, -820f, 560f, 140f);
+        ArayuzKurucu.Ortala((RectTransform)devamButonu.transform, 0f, -800f, 660f, 180f);
         devamButonu.onClick.AddListener(() => DevamEdildi?.Invoke());
 
-        devamYazisi = ArayuzKurucu.Yazi("Yazi", devamButonu.transform, "", 52f, Renkler.ButonYazisi);
+        devamYazisi = ArayuzKurucu.Yazi("Yazi", devamButonu.transform, "", 60f, Renkler.ButonYazisi);
         ArayuzKurucu.Doldur(devamYazisi.rectTransform);
 
         Button ayarlar = AyarlarButonu.Kur(tuval, ayarlarIkonu);

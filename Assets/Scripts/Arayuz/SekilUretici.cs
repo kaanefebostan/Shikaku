@@ -9,6 +9,7 @@ public static class SekilUretici
     private static Sprite dolu;
     private static Sprite cerceve;
     private static Sprite daire;
+    private static Sprite cark;
 
     public static Sprite Dolu()
     {
@@ -29,6 +30,13 @@ public static class SekilUretici
         if (daire == null)
             daire = Uret(Boyut / 2, false);
         return daire;
+    }
+
+    public static Sprite Cark()
+    {
+        if (cark == null)
+            cark = CarkUret();
+        return cark;
     }
 
     private static Sprite Uret(int yaricap, bool sadeceKenar)
@@ -57,6 +65,38 @@ public static class SekilUretici
             0,
             SpriteMeshType.FullRect,
             Vector4.one * yaricap);
+    }
+
+    private static Sprite CarkUret()
+    {
+        const int kenar = 128;
+        const int disSayisi = 8;
+        const float govde = 0.36f;
+        const float dis = 0.47f;
+        const float delik = 0.15f;
+
+        var doku = new Texture2D(kenar, kenar, TextureFormat.RGBA32, false);
+        doku.wrapMode = TextureWrapMode.Clamp;
+        float yari = kenar / 2f;
+
+        for (int y = 0; y < kenar; y++)
+        {
+            for (int x = 0; x < kenar; x++)
+            {
+                float dx = x + 0.5f - yari;
+                float dy = y + 0.5f - yari;
+                float uzaklik = Mathf.Sqrt(dx * dx + dy * dy);
+                float aci = Mathf.Atan2(dy, dx);
+                float disOrani = Mathf.Clamp01((Mathf.Cos(aci * disSayisi) - 0.1f) * 4f);
+                float sinir = Mathf.Lerp(govde, dis, disOrani) * kenar;
+                float gorunurluk = Mathf.Clamp01(sinir - uzaklik + 0.5f)
+                    * Mathf.Clamp01(uzaklik - delik * kenar + 0.5f);
+                doku.SetPixel(x, y, new Color(1f, 1f, 1f, gorunurluk));
+            }
+        }
+        doku.Apply();
+
+        return Sprite.Create(doku, new Rect(0, 0, kenar, kenar), new Vector2(0.5f, 0.5f), 100f);
     }
 
     private static float KenaraUzaklik(float x, float y, int yaricap)
