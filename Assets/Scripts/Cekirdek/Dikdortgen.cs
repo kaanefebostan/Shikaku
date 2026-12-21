@@ -31,6 +31,16 @@ public readonly struct Dikdortgen : IEquatable<Dikdortgen>
         return X == diger.X && Y == diger.Y && En == diger.En && Boy == diger.Boy;
     }
 
+    public override bool Equals(object diger)
+    {
+        return diger is Dikdortgen d && Equals(d);
+    }
+
+    public override int GetHashCode()
+    {
+        return HashCode.Combine(X, Y, En, Boy);
+    }
+
     public bool Icerir(int x, int y)
     {
         return x >= X && x < X + En && y >= Y && y < Y + Boy;

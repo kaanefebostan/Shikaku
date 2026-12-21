@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
+[RequireComponent(typeof(CanvasRenderer))]
 public class KesikCerceve : MaskableGraphic
 {
     private const float Kalinlik = 7f;

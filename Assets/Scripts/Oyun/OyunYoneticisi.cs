@@ -17,6 +17,7 @@ public class OyunYoneticisi : MonoBehaviour
     private SecimCizici secimCizici;
     private BitisResmi bitisResmi;
     private TahtaKontrol kontrol;
+    private HamleEfektleri efektler;
 
     private bool SonBolum => bolumSirasi == BolumListesi.Hepsi.Count - 1;
 
@@ -32,6 +33,8 @@ public class OyunYoneticisi : MonoBehaviour
 
         ekran = new OyunEkrani();
         ekran.DevamEdildi += SonrakiBolum;
+
+        efektler = new HamleEfektleri(ekran.Tahta.gameObject.AddComponent<Sallanma>());
 
         kontrol = ekran.Tahta.gameObject.AddComponent<TahtaKontrol>();
         kontrol.SecimDegisti += SecimiGoster;
@@ -112,6 +115,7 @@ public class OyunYoneticisi : MonoBehaviour
     {
         durum.Yerlestir(yeni);
         TahtayiYenile();
+        efektler.Oynat(dikdortgenCizici.Gorunum(yeni), bulmaca.DogruMu(yeni));
 
         if (durum.BittiMi())
         {
