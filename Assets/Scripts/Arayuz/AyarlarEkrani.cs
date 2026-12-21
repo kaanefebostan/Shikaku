@@ -86,7 +86,9 @@ public class AyarlarEkrani
         tuval.SetActive(true);
     }
 
-    private void Kapat()
+    public bool Acik => tuval.activeSelf;
+
+    public void Kapat()
     {
         tuval.SetActive(false);
         Kapandi?.Invoke();

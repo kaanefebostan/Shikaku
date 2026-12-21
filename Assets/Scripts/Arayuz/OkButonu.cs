@@ -11,20 +11,26 @@ public static class OkButonu
 
     public static Button Kur(string ad, Transform ust, bool saga)
     {
-        Button buton = ArayuzKurucu.Buton(ad, ust, Renkler.BosKare);
-        buton.gameObject.AddComponent<CanvasGroup>();
-        ((RectTransform)buton.transform).sizeDelta = new Vector2(Boyut, Boyut);
+        return Kur(ad, ust, saga, Boyut, Renkler.BosKare);
+    }
 
+    public static Button Kur(string ad, Transform ust, bool saga, float boyut, Color zemin)
+    {
+        Button buton = ArayuzKurucu.Buton(ad, ust, zemin);
+        buton.gameObject.AddComponent<CanvasGroup>();
+        ((RectTransform)buton.transform).sizeDelta = new Vector2(boyut, boyut);
+
+        float olcek = boyut / Boyut;
         float yon = saga ? 1f : -1f;
-        Kol(buton.transform, KolKaymasi, yon * -KolAcisi);
-        Kol(buton.transform, -KolKaymasi, yon * KolAcisi);
+        Kol(buton.transform, KolKaymasi * olcek, yon * -KolAcisi, olcek);
+        Kol(buton.transform, -KolKaymasi * olcek, yon * KolAcisi, olcek);
         return buton;
     }
 
-    private static void Kol(Transform ust, float y, float aci)
+    private static void Kol(Transform ust, float y, float aci, float olcek)
     {
         var kol = ArayuzKurucu.Resim("Kol", ust, SekilUretici.Dolu(), Renkler.Yazi);
-        ArayuzKurucu.Ortala(kol.rectTransform, 0f, y, KolBoyu, KolKalinligi);
+        ArayuzKurucu.Ortala(kol.rectTransform, 0f, y, KolBoyu * olcek, KolKalinligi * olcek);
         kol.rectTransform.localEulerAngles = new Vector3(0f, 0f, aci);
     }
 }

@@ -35,6 +35,11 @@ public class BaslangicEkrani
         OynaButonuKur(ust, oynaGorseli);
     }
 
+    public void Goster()
+    {
+        tuval.SetActive(true);
+    }
+
     public void Gizle()
     {
         tuval.SetActive(false);

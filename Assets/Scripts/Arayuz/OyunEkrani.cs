@@ -6,6 +6,7 @@ using UnityEngine.UI;
 public class OyunEkrani
 {
     private const float TahtaBoyu = 1000f;
+    private const float UstButonBoyu = 150f;
     private const string OynanisMetni =
         "Parmağını sürükleyip dikdörtgen çiz. İçinde tek sayı olsun, alanı o sayıya eşit olsun. Silmek için dokun.";
 
@@ -13,16 +14,19 @@ public class OyunEkrani
     private readonly TextMeshProUGUI aciklama;
     private readonly Button devamButonu;
     private readonly TextMeshProUGUI devamYazisi;
+    private readonly GameObject tuvalObjesi;
 
     public RectTransform Tahta { get; }
 
     public event Action DevamEdildi;
     public event Action AyarlarAcildi;
+    public event Action GeriBasildi;
 
     public OyunEkrani(Sprite ayarlarIkonu)
     {
         ArayuzKurucu.OlaySistemi();
         Transform tuval = ArayuzKurucu.Tuval("Tuval").transform;
+        tuvalObjesi = tuval.gameObject;
 
         var arkaPlan = ArayuzKurucu.Resim("ArkaPlan", tuval, null, Renkler.ArkaPlan);
         ArayuzKurucu.Doldur(arkaPlan.rectTransform);
@@ -46,6 +50,22 @@ public class OyunEkrani
         Button ayarlar = AyarlarButonu.Kur(tuval, ayarlarIkonu);
         ((RectTransform)ayarlar.transform).anchoredPosition = new Vector2(440f, 640f);
         ayarlar.onClick.AddListener(() => AyarlarAcildi?.Invoke());
+
+        Button geri = OkButonu.Kur("GeriButonu", tuval, false, UstButonBoyu, Renkler.Panel);
+        ((RectTransform)geri.transform).anchoredPosition = new Vector2(-440f, 640f);
+        geri.onClick.AddListener(() => GeriBasildi?.Invoke());
+    }
+
+    public bool Gorunur => tuvalObjesi.activeSelf;
+
+    public void Goster()
+    {
+        tuvalObjesi.SetActive(true);
+    }
+
+    public void Gizle()
+    {
+        tuvalObjesi.SetActive(false);
     }
 
     public void BolumuHazirla(int bolumNo, int bolumSayisi)

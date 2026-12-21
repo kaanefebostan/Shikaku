@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class OyunYoneticisi : MonoBehaviour
 {
@@ -27,6 +28,7 @@ public class OyunYoneticisi : MonoBehaviour
     private int sonAlan;
     private bool bolumBitti;
     private AyarlarEkrani ayarlar;
+    private bool kutlamaBitti;
     private Sallanma sallanma;
     private HamleEfektleri efektler;
 
@@ -64,10 +66,16 @@ public class OyunYoneticisi : MonoBehaviour
     private void OyunuBaslat()
     {
         baslangic.Gizle();
+        if (ekran != null)
+        {
+            OyunaDon();
+            return;
+        }
 
         ekran = new OyunEkrani(ayarlarIkonu);
         ekran.DevamEdildi += SonrakiBolum;
         ekran.AyarlarAcildi += AyarlariAc;
+        ekran.GeriBasildi += MenuyeDon;
 
         ayarlar = new AyarlarEkrani(titresim);
         ayarlar.Kapandi += AyarlarKapandi;
@@ -86,6 +94,36 @@ public class OyunYoneticisi : MonoBehaviour
         kontrol.HucreyeDokunuldu += HucreyeDokun;
 
         BolumuYukle(Mathf.Clamp(baslangicBolumu - 1, 0, BolumListesi.Hepsi.Count - 1));
+    }
+
+    private void Update()
+    {
+        if (Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame)
+            return;
+
+        if (ayarlar != null && ayarlar.Acik)
+            ayarlar.Kapat();
+        else if (ekran != null && ekran.Gorunur)
+            MenuyeDon();
+    }
+
+    private void MenuyeDon()
+    {
+        ekran.Gizle();
+        baslangic.Goster();
+    }
+
+    private void OyunaDon()
+    {
+        ekran.Goster();
+        if (bolumBitti && !kutlamaBitti)
+            SonrakiBolum();
+    }
+
+    private void KutlamaBitti()
+    {
+        kutlamaBitti = true;
+        ekran.KazanmayiGoster(SonBolum);
     }
 
     private void AyarlariAc()
@@ -132,6 +170,7 @@ public class OyunYoneticisi : MonoBehaviour
             titresim);
 
         bolumBitti = false;
+        kutlamaBitti = false;
         kontrol.Kur(olcu, bulmaca.Sekil, durum);
         kontrol.enabled = true;
     }
@@ -219,7 +258,7 @@ public class OyunYoneticisi : MonoBehaviour
         {
             bolumBitti = true;
             kontrol.enabled = false;
-            kutlama.Oynat(bitisResmi, isikDalgasi, () => ekran.KazanmayiGoster(SonBolum));
+            kutlama.Oynat(bitisResmi, isikDalgasi, KutlamaBitti);
         }
     }
 }
