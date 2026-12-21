@@ -9,6 +9,7 @@ public class OyunYoneticisi : MonoBehaviour
     private int bolumSirasi;
     private Bulmaca bulmaca;
     private TahtaDurumu durum;
+    private SeriSayaci seri;
     private BolumResmi resim;
     private BaslangicEkrani baslangic;
     private OyunEkrani ekran;
@@ -58,6 +59,7 @@ public class OyunYoneticisi : MonoBehaviour
         Bolum bolum = BolumListesi.Hepsi[sira];
         bulmaca = bolum.BulmacaUret();
         durum = new TahtaDurumu(bulmaca);
+        seri = new SeriSayaci();
         ekran.BolumuHazirla(sira + 1, BolumListesi.Hepsi.Count);
 
         resim?.Temizle();
@@ -69,9 +71,12 @@ public class OyunYoneticisi : MonoBehaviour
         sayiCizici = new SayiCizici(ekran.Tahta, olcu, bulmaca);
         secimCizici = new SecimCizici(ekran.Tahta, olcu, bulmaca);
         bitisResmi = new BitisResmi(ekran.Tahta, bulmaca.Sekil, resim);
-        efektler = new HamleEfektleri(sallanma, new ParcacikSacici(ekran.Tahta, olcu, resim));
+        efektler = new HamleEfektleri(
+            sallanma,
+            new ParcacikSacici(ekran.Tahta, olcu, resim),
+            new SeriYazisi(ekran.Tahta, olcu));
 
-        kontrol.Kur(olcu, bulmaca.Sekil);
+        kontrol.Kur(olcu, bulmaca.Sekil, durum);
         kontrol.enabled = true;
     }
 
@@ -111,6 +116,7 @@ public class OyunYoneticisi : MonoBehaviour
     {
         if (durum.HucredekiniSil(hucre.x, hucre.y))
         {
+            seri.Sifirla();
             TahtayiYenile();
             return;
         }
@@ -120,11 +126,26 @@ public class OyunYoneticisi : MonoBehaviour
             Yerlestir(tekHucre);
     }
 
+    private void EfektOynat(Dikdortgen yeni)
+    {
+        DikdortgenGorunumu gorunum = dikdortgenCizici.Gorunum(yeni);
+        if (bulmaca.DogruMu(yeni))
+        {
+            bool seriBuyudu = seri.DogruHamle(yeni);
+            efektler.Dogru(gorunum, yeni, seri.Seri, seriBuyudu);
+        }
+        else
+        {
+            seri.Sifirla();
+            efektler.Yanlis(gorunum);
+        }
+    }
+
     private void Yerlestir(Dikdortgen yeni)
     {
         durum.Yerlestir(yeni);
         TahtayiYenile();
-        efektler.Oynat(dikdortgenCizici.Gorunum(yeni), yeni, bulmaca.DogruMu(yeni));
+        EfektOynat(yeni);
 
         if (durum.BittiMi())
         {

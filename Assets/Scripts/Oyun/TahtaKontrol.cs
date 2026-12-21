@@ -6,9 +6,11 @@ public class TahtaKontrol : MonoBehaviour
 {
     private IzgaraOlcusu olcu;
     private TahtaSekli sekil;
+    private TahtaDurumu durum;
     private Vector2Int baslangic;
     private Dikdortgen secim;
     private bool ciziyor;
+    private bool doluHucredenBasladi;
     private bool secimDegisti;
     private bool parmakAyrildi;
 
@@ -18,10 +20,11 @@ public class TahtaKontrol : MonoBehaviour
     public event Action<Vector2Int> HucreyeDokunuldu;
     public event Action SecimKapandi;
 
-    public void Kur(IzgaraOlcusu yeniOlcu, TahtaSekli yeniSekil)
+    public void Kur(IzgaraOlcusu yeniOlcu, TahtaSekli yeniSekil, TahtaDurumu yeniDurum)
     {
         olcu = yeniOlcu;
         sekil = yeniSekil;
+        durum = yeniDurum;
     }
 
     private void Update()
@@ -64,7 +67,10 @@ public class TahtaKontrol : MonoBehaviour
         baslangic = hucre;
         secim = new Dikdortgen(hucre.x, hucre.y, 1, 1);
         SecimBasladi?.Invoke();
-        SecimDegisti?.Invoke(secim);
+
+        doluHucredenBasladi = !durum.CizilebilirMi(secim);
+        if (!doluHucredenBasladi)
+            SecimDegisti?.Invoke(secim);
     }
 
     private void Surukle(Vector2Int hucre)
@@ -72,7 +78,11 @@ public class TahtaKontrol : MonoBehaviour
         if (hucre != baslangic)
             parmakAyrildi = true;
 
-        Dikdortgen yeni = SecimSinirlayici.Sinirla(sekil, baslangic.x, baslangic.y, hucre.x, hucre.y);
+        if (doluHucredenBasladi)
+            return;
+
+        Dikdortgen yeni = SecimSinirlayici.Sinirla(
+            durum.CizilebilirMi, baslangic.x, baslangic.y, hucre.x, hucre.y);
         if (yeni.Equals(secim))
             return;
 

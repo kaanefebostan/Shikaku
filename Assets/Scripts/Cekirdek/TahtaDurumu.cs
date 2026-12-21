@@ -12,6 +12,11 @@ public class TahtaDurumu
         this.bulmaca = bulmaca;
     }
 
+    public bool CizilebilirMi(Dikdortgen aday)
+    {
+        return bulmaca.Sekil.Sigar(aday) && !dikdortgenler.Exists(d => d.Cakisir(aday));
+    }
+
     public void Yerlestir(Dikdortgen yeni)
     {
         dikdortgenler.RemoveAll(eski => eski.Cakisir(yeni));

@@ -65,7 +65,7 @@ bulmaca üretici, çözücü, kurallar, puan, titreşim, efektler, albüm.
 - Tahta kare ya da şekilli olabilir (kalp, artı, hayalet...). Şekiller `Sekiller.cs` içinde, boşluklar oyuna dahil değil.
 - Izgara dikdörtgenlere bölünür. Her dikdörtgende tam bir sayı olur ve alanı o sayıya eşittir.
 - Oyuncu parmağını sürükleyerek dikdörtgen çizer. Bir dikdörtgene dokunursa dikdörtgen silinir.
-- Yeni dikdörtgen eskileriyle çakışırsa eskiler silinir.
+- Yeni çizim var olan bir dikdörtgenin üstüne çıkamaz, kenarında durur. Eskisini kaldırmak için ona dokunmak gerekir.
 - Yanlış (kırmızı) dikdörtgen, oyuncu yeni bir çizime başlayınca kendiliğinden kaybolur.
 - Her bulmacanın **tek bir çözümü** olmalı. Üretici bunu çözücüyle kontrol eder.
 
