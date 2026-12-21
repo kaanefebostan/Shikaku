@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class DikdortgenCizici
 {
@@ -8,11 +9,13 @@ public class DikdortgenCizici
     private readonly RectTransform katman;
     private readonly IzgaraOlcusu olcu;
     private readonly Bulmaca bulmaca;
+    private readonly BolumResmi resim;
 
-    public DikdortgenCizici(RectTransform tahta, IzgaraOlcusu olcu, Bulmaca bulmaca)
+    public DikdortgenCizici(RectTransform tahta, IzgaraOlcusu olcu, Bulmaca bulmaca, BolumResmi resim)
     {
         this.olcu = olcu;
         this.bulmaca = bulmaca;
+        this.resim = resim;
         katman = ArayuzKurucu.Kutu("Dikdortgenler", tahta);
         ArayuzKurucu.Doldur(katman);
     }
@@ -33,10 +36,22 @@ public class DikdortgenCizici
 
     private void DogruCiz(Dikdortgen d)
     {
-        var zemin = ArayuzKurucu.Resim("Dogru", katman, SekilUretici.Dolu(), Renkler.Saydam(Renkler.Dogru, 0.35f));
-        olcu.Yerlestir(zemin.rectTransform, d, Bosluk);
+        RectTransform kap = ArayuzKurucu.Kutu("Dogru", katman);
+        olcu.Yerlestir(kap, d, Bosluk);
 
-        var kenar = ArayuzKurucu.Resim("Kenar", zemin.transform, SekilUretici.Cerceve(), Renkler.Saydam(Color.white, 0.55f));
+        var maske = ArayuzKurucu.Resim("Maske", kap, SekilUretici.Dolu(), Color.white);
+        ArayuzKurucu.Doldur(maske.rectTransform);
+        maske.gameObject.AddComponent<Mask>().showMaskGraphic = false;
+
+        var parca = ArayuzKurucu.Kutu("Resim", maske.transform).gameObject.AddComponent<RawImage>();
+        parca.texture = resim.Doku;
+        parca.uvRect = resim.Parca(d);
+        parca.raycastTarget = false;
+        ArayuzKurucu.Doldur(parca.rectTransform);
+        parca.rectTransform.offsetMin = Vector2.one * -Bosluk;
+        parca.rectTransform.offsetMax = Vector2.one * Bosluk;
+
+        var kenar = ArayuzKurucu.Resim("Kenar", kap, SekilUretici.Cerceve(), Renkler.Saydam(Color.white, 0.55f));
         ArayuzKurucu.Doldur(kenar.rectTransform);
     }
 

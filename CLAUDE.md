@@ -41,7 +41,8 @@ Bu dosyayı her oturumun başında oku ve buradaki kurallara uy.
 - Unity 6.6 (6000.6.x), Universal 2D (URP) şablonu
 - Hedef: Android, dikey ekran. Referans çözünürlük 1080×1920.
 - Giriş: New Input System. Dokunmatik ve fare aynı kodla çalışmalı (Pointer).
-- Metin: TextMeshPro
+- Metin: TextMeshPro. Bütün yazılarda **Nunito Bold** fontu kullanılır (`Assets/Art/Fontlar/Nunito-Bold.ttf`).
+  - Türkçe harfler (ı İ ş Ş ğ Ğ ü Ü ö Ö ç Ç) düzgün görünmeli.
 - Klasörler:
   - `Assets/Scripts/Cekirdek` → bulmaca verisi, üretici, çözücü (Unity'den bağımsız saf C#)
   - `Assets/Scripts/Oyun` → ızgara, çizim, kontrol
@@ -70,7 +71,7 @@ bulmaca üretici, çözücü, kurallar, puan, titreşim, efektler, albüm.
 ### Fark: hissiyat ve resim açma
 - Oyun metroda, sessizde oynanacak. Tatmini **görsel ve titreşim** verir, ses sadece ek.
 - Her doğru dikdörtgen arkasındaki pixel art resmin o parçasını açar.
-- Bölüm bitince resim tamamen açılır ve albüme eklenir.
+- Bölüm bitince resim tamamen açılır ve albüme eklenir. Şekilli bölümlerde resim tahtanın şeklinin içinde kalır.
 
 ### Ek kurallar (bölümlerle sırayla gelir)
 - **Kare sayı (turuncu, çerçeveli):** Dikdörtgen kare olmak zorunda. Bir tahtada en fazla 3 tane.
@@ -111,7 +112,7 @@ Sırayla yapılacak. Bitenleri [x] ile işaretle.
 
 - [x] 1. Izgara çizimi, parmakla dikdörtgen çizme, silme, kazanma kontrolü (elle yazılmış 1 bulmaca)
 - [x] 2. Seed'li bulmaca üretici ve tek çözüm kontrolü (Cekirdek)
-- [ ] 3. Resim açma (bölüm resmini parça parça gösterme)
+- [x] 3. Resim açma (bölüm resmini parça parça gösterme)
 - [ ] 4. Hissiyat: esneme, parçacık, sallanma, seri, bitiş dalgası
 - [ ] 5. Titreşim ve ayarlar ekranı (şiddet kaydırıcısı)
 - [ ] 6. Kare sayı ve "?" sayı kuralları, "Yeni kural!" kartı

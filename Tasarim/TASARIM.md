@@ -28,6 +28,7 @@ Her ızgara karesi **16 × 16 piksel**.
 - **Ana konu tahtaya yayılsın.** Konu ortada küçük kalırsa kenarlardaki parçalar boş görünür.
 - **Siluet net olsun.** Resim telefonda küçük görünecek. Uzaktan bakınca ne olduğu anlaşılmalı.
 - **Renk sayısı az olsun:** resim başına 8-16 renk. Kenar yumuşatma (anti-aliasing) yok, sadece keskin pikseller.
+- **Şekilli bölümlerde (kalp, artı, hayalet...) boşluğa denk gelen yerler hiç görünmez.** Önemli detayları oraya koymayın. Resim boyutu yine kare.
 - **Sayılar resmin üstünde duracak.** Resim tamamen açılınca sayılar kaybolur, yani son hali temiz görünür.
 - Dosya adı: `resim_tema_isim_5x5.png`. Örnek: `resim_sehir_gece_6x6.png`.
 - `ornekler` klasöründeki resimler sadece ölçü ve tarz örneği, yer tutucu.
@@ -104,7 +105,8 @@ Butonlar ve paneller şimdilik koddan çiziliyor, ayrıca çizim gerekmiyor.
 
 ## 5. Yazı tipi
 
-Prototipte **Fredoka** kullanıldı. Google Fonts'tan ücretsiz indirilir ve ticari kullanıma açıktır.
+Oyunda **Nunito Bold** kullanılıyor (`Assets/Art/Fontlar/Nunito-Bold.ttf`). Türkçe harflerin hepsi var. Google Fonts'tan ücretsiz indirilir ve ticari kullanıma açıktır.
+Prototipteki Fredoka'da `İ ş Ş ğ Ğ` harfleri olmadığı için ondan vazgeçildi.
 Başka bir font seçerseniz Türkçe harfleri (ı, ş, ğ, ü, ö, ç, İ) desteklediğinden emin olun.
 
 ## 6. Öncelik sırası

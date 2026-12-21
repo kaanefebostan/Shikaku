@@ -3,14 +3,17 @@ using UnityEngine;
 public class OyunYoneticisi : MonoBehaviour
 {
     [SerializeField, Min(1)] private int baslangicBolumu = 1;
+    [SerializeField] private Texture2D[] bolumResimleri = new Texture2D[0];
 
     private int bolumSirasi;
     private Bulmaca bulmaca;
     private TahtaDurumu durum;
+    private BolumResmi resim;
     private OyunEkrani ekran;
     private DikdortgenCizici dikdortgenCizici;
     private SayiCizici sayiCizici;
     private SecimCizici secimCizici;
+    private BitisResmi bitisResmi;
     private TahtaKontrol kontrol;
 
     private bool SonBolum => bolumSirasi == BolumListesi.Hepsi.Count - 1;
@@ -37,18 +40,34 @@ public class OyunYoneticisi : MonoBehaviour
     private void BolumuYukle(int sira)
     {
         bolumSirasi = sira;
-        bulmaca = BolumListesi.Hepsi[sira].BulmacaUret();
+        Bolum bolum = BolumListesi.Hepsi[sira];
+        bulmaca = bolum.BulmacaUret();
         durum = new TahtaDurumu(bulmaca);
         ekran.BolumuHazirla(sira + 1, BolumListesi.Hepsi.Count);
 
+        resim?.Temizle();
+        resim = new BolumResmi(HazirResim(sira), bolum);
+
         var olcu = new IzgaraOlcusu(ekran.Tahta, bulmaca.Boyut);
         new IzgaraCizici(ekran.Tahta, olcu, bulmaca.Sekil);
-        dikdortgenCizici = new DikdortgenCizici(ekran.Tahta, olcu, bulmaca);
+        dikdortgenCizici = new DikdortgenCizici(ekran.Tahta, olcu, bulmaca, resim);
         sayiCizici = new SayiCizici(ekran.Tahta, olcu, bulmaca);
         secimCizici = new SecimCizici(ekran.Tahta, olcu, bulmaca);
+        bitisResmi = new BitisResmi(ekran.Tahta, bulmaca.Sekil, resim);
 
         kontrol.Kur(olcu, bulmaca.Sekil);
         kontrol.enabled = true;
+    }
+
+    private Texture2D HazirResim(int sira)
+    {
+        return sira < bolumResimleri.Length ? bolumResimleri[sira] : null;
+    }
+
+    private void TahtayiYenile()
+    {
+        dikdortgenCizici.Yenile(durum.Dikdortgenler);
+        sayiCizici.Yenile(durum.Dikdortgenler);
     }
 
     private void SecimiGoster(Dikdortgen secim)
@@ -70,7 +89,7 @@ public class OyunYoneticisi : MonoBehaviour
     {
         if (durum.HucredekiniSil(hucre.x, hucre.y))
         {
-            dikdortgenCizici.Yenile(durum.Dikdortgenler);
+            TahtayiYenile();
             return;
         }
 
@@ -82,11 +101,12 @@ public class OyunYoneticisi : MonoBehaviour
     private void Yerlestir(Dikdortgen yeni)
     {
         durum.Yerlestir(yeni);
-        dikdortgenCizici.Yenile(durum.Dikdortgenler);
+        TahtayiYenile();
 
         if (durum.BittiMi())
         {
             kontrol.enabled = false;
+            bitisResmi.Ac();
             ekran.KazanmayiGoster(SonBolum);
         }
     }
