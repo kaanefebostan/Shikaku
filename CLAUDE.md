@@ -1,0 +1,122 @@
+# Shikaku Mobil Oyunu
+
+Kaan Efe Bostan'ın mobil bulmaca oyunu. Unity ile Android için yapılıyor.
+Bu dosyayı her oturumun başında oku ve buradaki kurallara uy.
+
+## Kiminle çalışıyorsun
+
+- Kaan dijital oyun tasarımı 1. sınıf öğrencisi. Unity ve C# biliyor ama hâlâ öğreniyor.
+- Her zaman **Türkçe**, **kısa ve sade** konuş. Kullandığın teknik terimi bir cümleyle açıkla.
+- Uzun teknik açıklama yapma. Sadece işi yaptıracak kadarını söyle.
+- Dürüst ol. Bir şey olmuyorsa ya da kötü bir fikirse açıkça söyle.
+- Kaan "sırada ne var" derse önceki adım bitmiş demektir. Sadece kalan adımları ver.
+
+## Senin görevin: sadece kod
+
+- **Sen sadece kod yazarsın.** Resim, sprite, ikon, logo, font, ses gibi görsel ya da işitsel içerik **üretme**. Bunları ekip yapıyor.
+- Henüz görsel yoksa koddan basit yer tutucu (renkli kare, düz çizgi) çiz ve bunun geçici olduğunu söyle.
+- Görsellerin hangi boyutta ve nereye konacağını `Tasarim/TASARIM.md` dosyası anlatıyor. Kodu bu kurallara göre yaz.
+
+## Kod kuralları
+
+- **Kodda `//` yorum satırı olmayacak.** `/* */` de yok. Açıklamayı sohbette yap.
+- Class ve değişken adları Türkçe, ASCII harflerle olsun: `IzgaraYoneticisi`, `titresimSiddeti`. ı, ş, ğ, ü, ö, ç kullanma.
+- Her script tek bir iş yapsın ve kısa olsun.
+- Mümkün olan her şeyi koddan kur: UI, ızgara, efektler. Böylece Kaan'ın Editor'da tıklayacağı iş azalır.
+- `.meta` dosyalarına asla dokunma. Var olan bir scriptin adını değiştirme ya da onu taşıma, önce Kaan'a sor.
+- Yeni bir Unity paketi ya da dış kütüphane eklemeden önce Kaan'a sor.
+- Rastgelelik için `System.Random` ya da kendi seed'li üretecini kullan. `UnityEngine.Random` kullanma. Bulmacalar her cihazda aynı çıkmalı.
+- Diziyi karıştırırken Fisher-Yates kullan. Rastgele karşılaştırmalı sıralama (`OrderBy(x => rng.Next())` gibi) kullanma.
+
+## Her işin sonunda
+
+1. Neyi değiştirdiğini 2-3 cümleyle söyle.
+2. **Unity'de nasıl test edileceğini** adım adım yaz.
+3. Editor'da bir obje yerleştirmesi gerekiyorsa **tam X, Y, Z değerlerini** ver.
+4. GitHub Desktop için **commit özeti** (Summary) ve **açıklaması** (Description) ver.
+5. Her seferinde tek bir küçük iş yap. Büyük bir işi parçalara böl ve Kaan'a sırayla yaptır.
+
+## Teknik bilgiler
+
+- Unity 6.6 (6000.6.x), Universal 2D (URP) şablonu
+- Hedef: Android, dikey ekran. Referans çözünürlük 1080×1920.
+- Giriş: New Input System. Dokunmatik ve fare aynı kodla çalışmalı (Pointer).
+- Metin: TextMeshPro
+- Klasörler:
+  - `Assets/Scripts/Cekirdek` → bulmaca verisi, üretici, çözücü (Unity'den bağımsız saf C#)
+  - `Assets/Scripts/Oyun` → ızgara, çizim, kontrol
+  - `Assets/Scripts/Arayuz` → menüler, ayarlar, albüm, kartlar
+  - `Assets/Scripts/Hissiyat` → titreşim, parçacık, sallanma, ses
+  - `Assets/Scripts/Kayit` → ilerleme ve ayar kaydı
+  - `Assets/Art/Resimler` → bölüm resimleri (ekip koyar)
+  - `Assets/Art/Arayuz` → buton ve ikonlar (ekip koyar)
+  - `Assets/Scenes`
+
+## Referans prototip
+
+`Docs/prototip.html` dosyası oyunun çalışan bir tarayıcı prototipi. Bütün mantık içindeki JavaScript'te:
+bulmaca üretici, çözücü, kurallar, puan, titreşim, efektler, albüm.
+**C#'a çevirirken bunu kaynak al.** Kaan bu prototipi oynadı ve beğendi. Hissiyat bundan aşağı düşmemeli.
+
+## Oyun tasarımı
+
+### Temel kural
+- Izgara dikdörtgenlere bölünür. Her dikdörtgende tam bir sayı olur ve alanı o sayıya eşittir.
+- Oyuncu parmağını sürükleyerek dikdörtgen çizer. Bir dikdörtgene dokunursa dikdörtgen silinir.
+- Yeni dikdörtgen eskileriyle çakışırsa eskiler silinir.
+- Her bulmacanın **tek bir çözümü** olmalı. Üretici bunu çözücüyle kontrol eder.
+
+### Fark: hissiyat ve resim açma
+- Oyun metroda, sessizde oynanacak. Tatmini **görsel ve titreşim** verir, ses sadece ek.
+- Her doğru dikdörtgen arkasındaki pixel art resmin o parçasını açar.
+- Bölüm bitince resim tamamen açılır ve albüme eklenir.
+
+### Ek kurallar (bölümlerle sırayla gelir)
+- **Kare sayı (turuncu, çerçeveli):** Dikdörtgen kare olmak zorunda. Bir tahtada en fazla 3 tane.
+- **"?" sayı (mor):** Sayısı gizli. Etrafındaki halka, oyuncu yeni doğru dikdörtgen tamamladıkça dolar.
+  - Eşik: `max(2, round(sayıAdedi × (0.35 + 0.2 × sıra)))`. Sıra, o tahtadaki kaçıncı "?" olduğu (0'dan başlar).
+  - Halka dolunca sayı açılır. Açılmadan önce yanlış boyutta kapatılmışsa o dikdörtgen kırmızıya döner.
+  - Bulmaca, "?" hiç açılmadan da tek çözümlü olmalı.
+- Yeni bir kural ilk kez geldiğinde bir kez "Yeni kural!" kartı gösterilir.
+- İleride eklenecekler: duvar çizgisi, şekilli tahta, meydan okuma modu.
+
+### Hissiyat (juice)
+- **Çizerken:** Alan değiştikçe hafif "tık" titreşimi. Alan sayıya eşit olunca sayı yeşil parlar ve "4 / 4" etiketi çıkar.
+- **Doğru:** Resim parçası açılır, dikdörtgen esner, beyaz flaş çıkar, resmin renklerinde parçacıklar saçılır, tahta hafif sallanır.
+- **Yanlış:** Kırmızı kesik çerçeve ve iki kısa titreşim.
+- **Seri:** "3 seri!" yazısı çıkar, seri büyüdükçe efektler de büyür.
+- **Bitiş:** Çizgiler kaybolur, ışık dalgası çapraz geçer, konfeti patlar, uzun titreşim serisi gelir, sonuç kartı açılır.
+
+### Titreşim
+- Türler: tık, eşleşme, doğru, yanlış, bitiş.
+- Ayarlarda 0-100 arası bir şiddet kaydırıcısı var. 0 kapalı demek. Her türün yanında "Dene" butonu olur.
+- Android'de `VibrationEffect` ile gerçek **güç** (amplitude 1-255) ayarlanır. Destek yoksa sadece süre ayarlanır.
+
+### Puan
+- Doğru dikdörtgen: `10 × alan × (1 + 0.25 × (min(seri, 5) − 1))`. Aynı dikdörtgen bir bölümde sadece bir kez puan verir.
+- Yanlış hamle: −20 puan, puan 0'ın altına inmez.
+- Bitiş bonusu:
+  - Süre: `max(0, round((n² × 2.4 − saniye) × 4))`
+  - Hatasız: +100
+- Her bölümün rekoru kaydedilir. Bitiş kartında puanın dökümü gösterilir.
+
+### Albüm
+- Açılan resimler albümde toplanır. Bir resme dokununca o bölüm tekrar oynanır.
+- İleride: resimler temalara ayrılır (Deniz, Şehir, Uzay), bir temadaki 10 resim tamamlanınca büyük bir poster açılır.
+
+## Yol haritası
+
+Sırayla yapılacak. Bitenleri [x] ile işaretle.
+
+- [ ] 1. Izgara çizimi, parmakla dikdörtgen çizme, silme, kazanma kontrolü (elle yazılmış 1 bulmaca)
+- [ ] 2. Seed'li bulmaca üretici ve tek çözüm kontrolü (Cekirdek)
+- [ ] 3. Resim açma (bölüm resmini parça parça gösterme)
+- [ ] 4. Hissiyat: esneme, parçacık, sallanma, seri, bitiş dalgası
+- [ ] 5. Titreşim ve ayarlar ekranı (şiddet kaydırıcısı)
+- [ ] 6. Kare sayı ve "?" sayı kuralları, "Yeni kural!" kartı
+- [ ] 7. Puan, rekor, bitiş kartı
+- [ ] 8. Albüm ve kayıt (PlayerPrefs ya da JSON)
+- [ ] 9. Bölüm seçme ekranı
+- [ ] 10. Android build ve telefonda test
+
+Sonra yapılacaklar: günlük bulmaca, Google Play sıralaması, temalı albüm ve posterler.
