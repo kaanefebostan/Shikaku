@@ -13,6 +13,8 @@ public static class Renkler
     public static readonly Color EtiketZemini = new Color32(0x08, 0x0A, 0x20, 217);
     public static readonly Color SayiZemini = new Color32(0x0A, 0x0C, 0x28, 153);
     public static readonly Color ButonYazisi = new Color32(0x06, 0x28, 0x1A, 255);
+    public static readonly Color Turuncu = new Color32(0xFF, 0xB3, 0x47, 255);
+    public static readonly Color OynaYazisi = new Color32(0x4A, 0x2A, 0x12, 255);
 
     public static Color Saydam(Color renk, float saydamlik)
     {

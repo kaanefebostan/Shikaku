@@ -3,12 +3,14 @@ using UnityEngine;
 public class OyunYoneticisi : MonoBehaviour
 {
     [SerializeField, Min(1)] private int baslangicBolumu = 1;
+    [SerializeField] private Sprite oynaButonu;
     [SerializeField] private Texture2D[] bolumResimleri = new Texture2D[0];
 
     private int bolumSirasi;
     private Bulmaca bulmaca;
     private TahtaDurumu durum;
     private BolumResmi resim;
+    private BaslangicEkrani baslangic;
     private OyunEkrani ekran;
     private DikdortgenCizici dikdortgenCizici;
     private SayiCizici sayiCizici;
@@ -20,6 +22,14 @@ public class OyunYoneticisi : MonoBehaviour
 
     private void Start()
     {
+        baslangic = new BaslangicEkrani(oynaButonu);
+        baslangic.OynaBasildi += OyunuBaslat;
+    }
+
+    private void OyunuBaslat()
+    {
+        baslangic.Gizle();
+
         ekran = new OyunEkrani();
         ekran.DevamEdildi += SonrakiBolum;
 
