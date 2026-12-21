@@ -6,13 +6,24 @@ using UnityEngine.UI;
 public class ParcacikKatmani : MaskableGraphic
 {
     private const float KareHizi = 60f;
-    private const float YercekimiHizi = 1620f;
     private const float YatayKalanOran = 0.98f;
     private const float SonmeHizi = 1.2f;
 
     private readonly List<Parcacik> parcaciklar = new List<Parcacik>();
+    private Texture doku;
+    private float yercekimi;
+    private float enOrani = 1f;
 
-    public override Texture mainTexture => SekilUretici.Daire().texture;
+    public override Texture mainTexture => doku != null ? doku : base.mainTexture;
+
+    public void Kur(Texture yeniDoku, float yeniYercekimi, float yeniEnOrani)
+    {
+        doku = yeniDoku;
+        yercekimi = yeniYercekimi;
+        enOrani = yeniEnOrani;
+        raycastTarget = false;
+        SetMaterialDirty();
+    }
 
     public void Ekle(Parcacik yeni)
     {
@@ -40,25 +51,26 @@ public class ParcacikKatmani : MaskableGraphic
             Ciz(cizim, p);
     }
 
-    private static Parcacik Ilerlet(Parcacik p, float sure, float yatayOran)
+    private Parcacik Ilerlet(Parcacik p, float sure, float yatayOran)
     {
         p.Konum += p.Hiz * sure;
         p.Hiz.x *= yatayOran;
-        p.Hiz.y -= YercekimiHizi * sure;
+        p.Hiz.y -= yercekimi * sure;
         p.Omur -= SonmeHizi * sure;
         return p;
     }
 
-    private static void Ciz(VertexHelper cizim, Parcacik p)
+    private void Ciz(VertexHelper cizim, Parcacik p)
     {
         Color32 renk = p.Renk;
         renk.a = (byte)(255f * Mathf.Clamp01(p.Omur));
 
+        float yariEn = p.Yaricap * enOrani;
         int ilk = cizim.currentVertCount;
-        cizim.AddVert(p.Konum + new Vector2(-p.Yaricap, -p.Yaricap), renk, new Vector2(0f, 0f));
-        cizim.AddVert(p.Konum + new Vector2(-p.Yaricap, p.Yaricap), renk, new Vector2(0f, 1f));
-        cizim.AddVert(p.Konum + new Vector2(p.Yaricap, p.Yaricap), renk, new Vector2(1f, 1f));
-        cizim.AddVert(p.Konum + new Vector2(p.Yaricap, -p.Yaricap), renk, new Vector2(1f, 0f));
+        cizim.AddVert(p.Konum + new Vector2(-yariEn, -p.Yaricap), renk, new Vector2(0f, 0f));
+        cizim.AddVert(p.Konum + new Vector2(-yariEn, p.Yaricap), renk, new Vector2(0f, 1f));
+        cizim.AddVert(p.Konum + new Vector2(yariEn, p.Yaricap), renk, new Vector2(1f, 1f));
+        cizim.AddVert(p.Konum + new Vector2(yariEn, -p.Yaricap), renk, new Vector2(1f, 0f));
         cizim.AddTriangle(ilk, ilk + 1, ilk + 2);
         cizim.AddTriangle(ilk + 2, ilk + 3, ilk);
     }

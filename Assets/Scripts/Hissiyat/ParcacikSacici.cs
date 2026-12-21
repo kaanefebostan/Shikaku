@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class ParcacikSacici
 {
+    private const float Yercekimi = 1620f;
     private const float EnAzHiz = 300f;
     private const float EnCokHiz = 1050f;
     private const float YukariItis = 300f;
@@ -19,7 +20,7 @@ public class ParcacikSacici
         this.olcu = olcu;
         this.resim = resim;
         katman = ArayuzKurucu.Kutu("Parcaciklar", tahta).gameObject.AddComponent<ParcacikKatmani>();
-        katman.raycastTarget = false;
+        katman.Kur(SekilUretici.Daire().texture, Yercekimi, 1f);
         ArayuzKurucu.Doldur(katman.rectTransform);
     }
 

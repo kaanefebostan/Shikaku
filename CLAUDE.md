@@ -114,7 +114,7 @@ Sırayla yapılacak. Bitenleri [x] ile işaretle.
 - [x] 1. Izgara çizimi, parmakla dikdörtgen çizme, silme, kazanma kontrolü (elle yazılmış 1 bulmaca)
 - [x] 2. Seed'li bulmaca üretici ve tek çözüm kontrolü (Cekirdek)
 - [x] 3. Resim açma (bölüm resmini parça parça gösterme)
-- [ ] 4. Hissiyat: esneme, parçacık, sallanma, seri, bitiş dalgası
+- [x] 4. Hissiyat: esneme, parçacık, sallanma, seri, bitiş dalgası
 - [ ] 5. Titreşim ve ayarlar ekranı (şiddet kaydırıcısı)
 - [ ] 6. Kare sayı ve "?" sayı kuralları, "Yeni kural!" kartı
 - [ ] 7. Puan, rekor, bitiş kartı

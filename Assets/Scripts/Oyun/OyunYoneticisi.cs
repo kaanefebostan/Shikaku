@@ -17,6 +17,8 @@ public class OyunYoneticisi : MonoBehaviour
     private SayiCizici sayiCizici;
     private SecimCizici secimCizici;
     private BitisResmi bitisResmi;
+    private IsikDalgasi isikDalgasi;
+    private BitisKutlamasi kutlama;
     private TahtaKontrol kontrol;
     private Sallanma sallanma;
     private HamleEfektleri efektler;
@@ -37,6 +39,8 @@ public class OyunYoneticisi : MonoBehaviour
         ekran.DevamEdildi += SonrakiBolum;
 
         sallanma = ekran.Tahta.gameObject.AddComponent<Sallanma>();
+        kutlama = ekran.Tahta.gameObject.AddComponent<BitisKutlamasi>();
+        kutlama.Kur(sallanma, new Konfeti(ekran.Tahta.parent));
 
         kontrol = ekran.Tahta.gameObject.AddComponent<TahtaKontrol>();
         kontrol.SecimBasladi += YanlislariKaldir;
@@ -71,6 +75,9 @@ public class OyunYoneticisi : MonoBehaviour
         sayiCizici = new SayiCizici(ekran.Tahta, olcu, bulmaca);
         secimCizici = new SecimCizici(ekran.Tahta, olcu, bulmaca);
         bitisResmi = new BitisResmi(ekran.Tahta, bulmaca.Sekil, resim);
+        isikDalgasi = ArayuzKurucu.Kutu("IsikDalgasi", ekran.Tahta).gameObject.AddComponent<IsikDalgasi>();
+        isikDalgasi.Kur(bulmaca.Sekil);
+        ArayuzKurucu.Doldur(isikDalgasi.rectTransform);
         efektler = new HamleEfektleri(
             sallanma,
             new ParcacikSacici(ekran.Tahta, olcu, resim),
@@ -150,8 +157,7 @@ public class OyunYoneticisi : MonoBehaviour
         if (durum.BittiMi())
         {
             kontrol.enabled = false;
-            bitisResmi.Ac();
-            ekran.KazanmayiGoster(SonBolum);
+            kutlama.Oynat(bitisResmi, isikDalgasi, () => ekran.KazanmayiGoster(SonBolum));
         }
     }
 }

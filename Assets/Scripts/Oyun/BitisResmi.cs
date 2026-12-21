@@ -20,7 +20,7 @@ public class BitisResmi
     {
         gorsel.gameObject.SetActive(true);
         gorsel.canvasRenderer.SetAlpha(0f);
-        gorsel.CrossFadeAlpha(1f, AcilmaSuresi, true);
+        gorsel.CrossFadeAlpha(1f, AcilmaSuresi, false);
     }
 
     private static List<Rect> HucreParcalari(TahtaSekli sekil, BolumResmi resim)
