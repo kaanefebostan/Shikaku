@@ -1,0 +1,49 @@
+using System;
+using System.Collections.Generic;
+
+public class Bulmaca
+{
+    public readonly int Boyut;
+    public readonly IReadOnlyList<Ipucu> Ipuclari;
+
+    public Bulmaca(int boyut, List<Ipucu> ipuclari)
+    {
+        Boyut = boyut;
+        Ipuclari = ipuclari;
+    }
+
+    public static Bulmaca Satirlardan(params string[] satirlar)
+    {
+        var ipuclari = new List<Ipucu>();
+        for (int y = 0; y < satirlar.Length; y++)
+        {
+            string[] hucreler = satirlar[y].Split(' ');
+            if (hucreler.Length != satirlar.Length)
+                throw new ArgumentException("Bulmaca kare olmali. Hatali satir: " + y);
+
+            for (int x = 0; x < hucreler.Length; x++)
+            {
+                if (hucreler[x] != ".")
+                    ipuclari.Add(new Ipucu(x, y, int.Parse(hucreler[x])));
+            }
+        }
+        return new Bulmaca(satirlar.Length, ipuclari);
+    }
+
+    public List<Ipucu> Icindekiler(Dikdortgen alan)
+    {
+        var sonuc = new List<Ipucu>();
+        foreach (Ipucu ipucu in Ipuclari)
+        {
+            if (alan.Icerir(ipucu.X, ipucu.Y))
+                sonuc.Add(ipucu);
+        }
+        return sonuc;
+    }
+
+    public bool DogruMu(Dikdortgen alan)
+    {
+        List<Ipucu> icindekiler = Icindekiler(alan);
+        return icindekiler.Count == 1 && icindekiler[0].Sayi == alan.Alan;
+    }
+}
