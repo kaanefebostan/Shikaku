@@ -93,7 +93,7 @@ public class SecimCizici
             return;
         }
 
-        int hedef = icindekiler[0].Sayi;
+        int hedef = ipucu.Sayi;
         etiketYazisi.text = secim.Alan + " / " + hedef;
         etiketYazisi.color = secim.Alan == hedef ? Renkler.Dogru
             : secim.Alan > hedef ? Renkler.Hata

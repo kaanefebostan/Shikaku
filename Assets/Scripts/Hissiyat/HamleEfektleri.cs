@@ -9,6 +9,7 @@ public class HamleEfektleri
     private const float YanlisSarsinti = 8f;
     private const int TemelParcacik = 10;
     private const int SeriParcacigi = 5;
+    private const int AcilmaParcacigi = 18;
 
     private readonly Sallanma sallanma;
     private readonly ParcacikSacici sacici;
@@ -33,6 +34,14 @@ public class HamleEfektleri
 
         if (seriBuyudu)
             seriYazisi.Goster(d, seri);
+    }
+
+    public void GizliAcildi(Ipucu ipucu)
+    {
+        var hucre = new Dikdortgen(ipucu.X, ipucu.Y, 1, 1);
+        titresim.Titret(TitresimTuru.Eslesme);
+        sacici.Sac(hucre, AcilmaParcacigi);
+        seriYazisi.Ekle(hucre, "Açıldı: " + ipucu.Sayi, Renkler.Gizli);
     }
 
     public void Yanlis(DikdortgenGorunumu gorunum)

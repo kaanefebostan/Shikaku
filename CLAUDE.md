@@ -80,8 +80,12 @@ bulmaca üretici, çözücü, kurallar, puan, titreşim, efektler, albüm.
   - Kareli bölümde turuncu işaretler olmadan bulmacanın çözümü tek olmamalı, yani kural gerçekten işe yaramalı.
 - **"?" sayı (mor):** Sayısı gizli. Etrafındaki halka, oyuncu yeni doğru dikdörtgen tamamladıkça dolar.
   - Eşik: `max(2, round(sayıAdedi × (0.35 + 0.2 × sıra)))`. Sıra, o tahtadaki kaçıncı "?" olduğu (0'dan başlar).
-  - Halka dolunca sayı açılır. Açılmadan önce yanlış boyutta kapatılmışsa o dikdörtgen kırmızıya döner.
+  - Halka dolunca sayı açılır.
   - Bulmaca, "?" hiç açılmadan da tek çözümlü olmalı.
+  - Açılmamış "?" hücresi kilitlidir: üstünden dikdörtgen çizilemez, çizim kenarında durur. Tahmin hakkı yok, oyuncu önce diğer dikdörtgenleri tamamlamalı. Dokununca hafifçe esner.
+  - Her bölümde halka, "?" kutularına dokunmadan diğer doğru dikdörtgenlerle dolabilmeli.
+  - Halka, o bölümde ilk kez doğru konan dikdörtgen sayısıyla dolar (silmek geri almaz). Bölüm bitince kalan "?" sayılar da açılır.
+  - "?" sayı kare sayı olmaz ve en az 3'tür. 14. bölümde 1 tane ile başlar, sonraki "?" bölümlerinde 2 tane olur. 30. bölümde kare ve "?" birlikte.
 - Yeni bir kural ilk kez geldiğinde bir kez "Yeni kural!" kartı gösterilir.
 - İleride eklenecekler: duvar çizgisi, meydan okuma modu.
 

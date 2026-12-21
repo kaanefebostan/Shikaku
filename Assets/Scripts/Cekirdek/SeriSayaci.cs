@@ -5,6 +5,7 @@ public class SeriSayaci
     private readonly HashSet<Dikdortgen> sayilanlar = new HashSet<Dikdortgen>();
 
     public int Seri { get; private set; }
+    public int ToplamDogru => sayilanlar.Count;
 
     public bool DogruHamle(Dikdortgen d)
     {

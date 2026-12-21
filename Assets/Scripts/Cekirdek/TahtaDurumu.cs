@@ -14,7 +14,9 @@ public class TahtaDurumu
 
     public bool CizilebilirMi(Dikdortgen aday)
     {
-        return bulmaca.Sekil.Sigar(aday) && !dikdortgenler.Exists(d => d.Cakisir(aday));
+        return bulmaca.Sekil.Sigar(aday)
+            && !dikdortgenler.Exists(d => d.Cakisir(aday))
+            && !bulmaca.Icindekiler(aday).Exists(bulmaca.GizliMi);
     }
 
     public void Yerlestir(Dikdortgen yeni)

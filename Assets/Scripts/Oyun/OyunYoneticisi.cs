@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -14,6 +15,7 @@ public class OyunYoneticisi : MonoBehaviour
     private Bulmaca bulmaca;
     private TahtaDurumu durum;
     private SeriSayaci seri;
+    private GizliSayilar gizliler;
     private BolumResmi resim;
     private BaslangicEkrani baslangic;
     private OyunEkrani ekran;
@@ -150,6 +152,7 @@ public class OyunYoneticisi : MonoBehaviour
         bulmaca = bolum.BulmacaUret();
         durum = new TahtaDurumu(bulmaca);
         seri = new SeriSayaci();
+        gizliler = new GizliSayilar(bulmaca);
         ekran.BolumuHazirla(sira + 1, BolumListesi.Hepsi.Count);
 
         resim?.Temizle();
@@ -159,6 +162,7 @@ public class OyunYoneticisi : MonoBehaviour
         new IzgaraCizici(ekran.Tahta, olcu, bulmaca.Sekil);
         dikdortgenCizici = new DikdortgenCizici(ekran.Tahta, olcu, bulmaca, resim);
         sayiCizici = new SayiCizici(ekran.Tahta, olcu, bulmaca);
+        sayiCizici.HalkalariDoldur(gizliler, 0);
         secimCizici = new SecimCizici(ekran.Tahta, olcu, bulmaca);
         bitisResmi = new BitisResmi(ekran.Tahta, bulmaca.Sekil, resim);
         isikDalgasi = ArayuzKurucu.Kutu("IsikDalgasi", ekran.Tahta).gameObject.AddComponent<IsikDalgasi>();
@@ -233,7 +237,15 @@ public class OyunYoneticisi : MonoBehaviour
         }
 
         var tekHucre = new Dikdortgen(hucre.x, hucre.y, 1, 1);
-        if (bulmaca.DogruMu(tekHucre))
+        List<Ipucu> hucredekiler = bulmaca.Icindekiler(tekHucre);
+        if (hucredekiler.Count == 1 && bulmaca.GizliMi(hucredekiler[0]))
+        {
+            titresim.Titret(TitresimTuru.Tik);
+            sayiCizici.Salla(hucredekiler[0]);
+            return;
+        }
+
+        if (durum.CizilebilirMi(tekHucre) && bulmaca.DogruMu(tekHucre))
             Yerlestir(tekHucre);
     }
 
@@ -252,14 +264,34 @@ public class OyunYoneticisi : MonoBehaviour
         }
     }
 
+    private void GizlileriIlerlet()
+    {
+        sayiCizici.HalkalariDoldur(gizliler, seri.ToplamDogru);
+        foreach (Ipucu ipucu in gizliler.Ilerle(seri.ToplamDogru))
+        {
+            sayiCizici.Ac(ipucu);
+            efektler.GizliAcildi(ipucu);
+        }
+        sayiCizici.Yenile(durum.Dikdortgenler);
+    }
+
+    private void TumGizlileriAc()
+    {
+        foreach (Ipucu ipucu in gizliler.Ilerle(int.MaxValue))
+            sayiCizici.Ac(ipucu);
+        sayiCizici.Yenile(durum.Dikdortgenler);
+    }
+
     private void Yerlestir(Dikdortgen yeni)
     {
         durum.Yerlestir(yeni);
         TahtayiYenile();
         EfektOynat(yeni);
+        GizlileriIlerlet();
 
         if (durum.BittiMi())
         {
+            TumGizlileriAc();
             bolumBitti = true;
             kontrol.enabled = false;
             kutlama.Oynat(bitisResmi, isikDalgasi, KutlamaBitti);

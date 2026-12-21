@@ -6,6 +6,8 @@ public class Bulmaca
     public readonly TahtaSekli Sekil;
     public readonly IReadOnlyList<Ipucu> Ipuclari;
 
+    private readonly HashSet<Ipucu> acilanlar = new HashSet<Ipucu>();
+
     public int Boyut => Sekil.Boyut;
 
     public Bulmaca(TahtaSekli sekil, List<Ipucu> ipuclari)
@@ -32,6 +34,16 @@ public class Bulmaca
         return new Bulmaca(TahtaSekli.Kare(satirlar.Length), ipuclari);
     }
 
+    public bool GizliMi(Ipucu ipucu)
+    {
+        return ipucu.Gizli && !acilanlar.Contains(ipucu);
+    }
+
+    public void Ac(Ipucu ipucu)
+    {
+        acilanlar.Add(ipucu);
+    }
+
     public List<Ipucu> Icindekiler(Dikdortgen alan)
     {
         var sonuc = new List<Ipucu>();
@@ -53,6 +65,6 @@ public class Bulmaca
             return false;
 
         Ipucu ipucu = icindekiler[0];
-        return ipucu.Sayi == alan.Alan && (!ipucu.Kare || alan.KareMi);
+        return (GizliMi(ipucu) || ipucu.Sayi == alan.Alan) && (!ipucu.Kare || alan.KareMi);
     }
 }

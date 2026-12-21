@@ -26,6 +26,17 @@ public class SeriYazisi
             Object.Destroy(sonYazi);
 
         float yaziBoyutu = TemelBoyut + SeviyeArtisi * Mathf.Min(seri, EnBuyukSeviye);
+        string metin = seri == 1 ? "1 doğru!" : seri + " seri!";
+        sonYazi = Olustur(d, metin, yaziBoyutu, Renkler.Seri, -AsagiKayma);
+    }
+
+    public void Ekle(Dikdortgen d, string metin, Color renk)
+    {
+        Olustur(d, metin, TemelBoyut, renk, AsagiKayma);
+    }
+
+    private GameObject Olustur(Dikdortgen d, string metin, float yaziBoyutu, Color renk, float kayma)
+    {
         float en = yaziBoyutu * EnOrani;
         float boy = yaziBoyutu * BoyOrani;
         float yatayPay = (olcu.TahtaBoyu - en) / 2f;
@@ -35,14 +46,13 @@ public class SeriYazisi
         ArayuzKurucu.Ortala(
             zemin.rectTransform,
             Mathf.Clamp(merkez.x, -yatayPay, yatayPay),
-            merkez.y - AsagiKayma,
+            merkez.y + kayma,
             en,
             boy);
 
-        string metin = seri == 1 ? "1 doğru!" : seri + " seri!";
-        var yazi = ArayuzKurucu.Yazi("Yazi", zemin.transform, metin, yaziBoyutu, Renkler.Seri);
+        var yazi = ArayuzKurucu.Yazi("Yazi", zemin.transform, metin, yaziBoyutu, renk);
         ArayuzKurucu.Doldur(yazi.rectTransform);
         zemin.gameObject.AddComponent<YuzenYazi>();
-        sonYazi = zemin.gameObject;
+        return zemin.gameObject;
     }
 }

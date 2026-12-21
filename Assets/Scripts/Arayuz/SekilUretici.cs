@@ -10,6 +10,7 @@ public static class SekilUretici
     private static Sprite cerceve;
     private static Sprite daire;
     private static Sprite cark;
+    private static Sprite halka;
 
     public static Sprite Dolu()
     {
@@ -30,6 +31,13 @@ public static class SekilUretici
         if (daire == null)
             daire = Uret(Boyut / 2, false);
         return daire;
+    }
+
+    public static Sprite Halka()
+    {
+        if (halka == null)
+            halka = HalkaUret();
+        return halka;
     }
 
     public static Sprite Cark()
@@ -65,6 +73,32 @@ public static class SekilUretici
             0,
             SpriteMeshType.FullRect,
             Vector4.one * yaricap);
+    }
+
+    private static Sprite HalkaUret()
+    {
+        const int kenar = 128;
+        const float kalinlik = 11f;
+
+        var doku = new Texture2D(kenar, kenar, TextureFormat.RGBA32, false);
+        doku.wrapMode = TextureWrapMode.Clamp;
+        float yari = kenar / 2f;
+
+        for (int y = 0; y < kenar; y++)
+        {
+            for (int x = 0; x < kenar; x++)
+            {
+                float dx = x + 0.5f - yari;
+                float dy = y + 0.5f - yari;
+                float uzaklik = Mathf.Sqrt(dx * dx + dy * dy);
+                float gorunurluk = Mathf.Clamp01(yari - 1f - uzaklik + 0.5f)
+                    * Mathf.Clamp01(uzaklik - (yari - 1f - kalinlik) + 0.5f);
+                doku.SetPixel(x, y, new Color(1f, 1f, 1f, gorunurluk));
+            }
+        }
+        doku.Apply();
+
+        return Sprite.Create(doku, new Rect(0, 0, kenar, kenar), new Vector2(0.5f, 0.5f), 100f);
     }
 
     private static Sprite CarkUret()
