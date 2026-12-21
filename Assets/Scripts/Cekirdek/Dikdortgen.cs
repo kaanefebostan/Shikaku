@@ -41,6 +41,8 @@ public readonly struct Dikdortgen : IEquatable<Dikdortgen>
         return HashCode.Combine(X, Y, En, Boy);
     }
 
+    public bool KareMi => En == Boy;
+
     public bool Icerir(int x, int y)
     {
         return x >= X && x < X + En && y >= Y && y < Y + Boy;

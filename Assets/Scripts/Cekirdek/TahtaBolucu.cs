@@ -4,8 +4,10 @@ using System.Collections.Generic;
 public static class TahtaBolucu
 {
     private const int EnBuyukAlan = 8;
+    private const int BuyukKareKenari = 3;
+    private const int BuyukKareIcinBoyut = 7;
 
-    public static List<Dikdortgen> Bol(TahtaSekli sekil, RastgeleUretec rastgele)
+    public static List<Dikdortgen> Bol(TahtaSekli sekil, RastgeleUretec rastgele, bool buyukKare = false)
     {
         int boyut = sekil.Boyut;
         bool[,] dolu = sekil.BoslukHaritasi();
@@ -18,7 +20,7 @@ public static class TahtaBolucu
                 if (dolu[x, y])
                     continue;
 
-                List<Dikdortgen> secenekler = Secenekler(dolu, boyut, x, y);
+                List<Dikdortgen> secenekler = Secenekler(dolu, boyut, x, y, buyukKare && boyut >= BuyukKareIcinBoyut);
                 Dikdortgen secilen = secenekler.Count > 0
                     ? rastgele.Sec(secenekler)
                     : new Dikdortgen(x, y, 1, 1);
@@ -30,7 +32,7 @@ public static class TahtaBolucu
         return parcalar;
     }
 
-    private static List<Dikdortgen> Secenekler(bool[,] dolu, int boyut, int x, int y)
+    private static List<Dikdortgen> Secenekler(bool[,] dolu, int boyut, int x, int y, bool buyukKare)
     {
         int alanSiniri = Math.Min(boyut + 2, EnBuyukAlan);
         int bosEn = boyut - x;
@@ -41,7 +43,8 @@ public static class TahtaBolucu
             for (int en = 1; en <= bosEn; en++)
             {
                 int alan = en * boy;
-                if (alan >= 2 && alan <= alanSiniri)
+                bool buyukKareMi = buyukKare && en == BuyukKareKenari && boy == BuyukKareKenari;
+                if (alan >= 2 && (alan <= alanSiniri || buyukKareMi))
                     secenekler.Add(new Dikdortgen(x, y, en, boy));
             }
         }

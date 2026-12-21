@@ -49,6 +49,10 @@ public class Bulmaca
             return false;
 
         List<Ipucu> icindekiler = Icindekiler(alan);
-        return icindekiler.Count == 1 && icindekiler[0].Sayi == alan.Alan;
+        if (icindekiler.Count != 1)
+            return false;
+
+        Ipucu ipucu = icindekiler[0];
+        return ipucu.Sayi == alan.Alan && (!ipucu.Kare || alan.KareMi);
     }
 }

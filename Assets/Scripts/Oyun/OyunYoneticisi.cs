@@ -26,6 +26,7 @@ public class OyunYoneticisi : MonoBehaviour
     private TahtaKontrol kontrol;
     private Titresim titresim;
     private int sonAlan;
+    private bool sonDogru;
     private bool bolumBitti;
     private AyarlarEkrani ayarlar;
     private bool kutlamaBitti;
@@ -189,6 +190,7 @@ public class OyunYoneticisi : MonoBehaviour
     private void SecimBasladi()
     {
         sonAlan = 0;
+        sonDogru = false;
         if (durum.YanlislariSil())
             TahtayiYenile();
     }
@@ -205,11 +207,13 @@ public class OyunYoneticisi : MonoBehaviour
 
     private void AlanTitresimi(Dikdortgen secim)
     {
-        if (secim.Alan == sonAlan)
+        bool dogru = bulmaca.DogruMu(secim);
+        if (secim.Alan == sonAlan && dogru == sonDogru)
             return;
 
         sonAlan = secim.Alan;
-        titresim.Titret(bulmaca.DogruMu(secim) ? TitresimTuru.Eslesme : TitresimTuru.Tik);
+        sonDogru = dogru;
+        titresim.Titret(dogru ? TitresimTuru.Eslesme : TitresimTuru.Tik);
     }
 
     private void SecimiGizle()

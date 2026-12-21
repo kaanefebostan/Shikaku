@@ -75,7 +75,9 @@ bulmaca üretici, çözücü, kurallar, puan, titreşim, efektler, albüm.
 - Bölüm bitince resim tamamen açılır ve albüme eklenir. Şekilli bölümlerde resim tahtanın şeklinin içinde kalır.
 
 ### Ek kurallar (bölümlerle sırayla gelir)
-- **Kare sayı (turuncu, çerçeveli):** Dikdörtgen kare olmak zorunda. Bir tahtada en fazla 3 tane.
+- **Kare sayı (turuncu, çerçeveli):** Dikdörtgen kare olmak zorunda. Bir tahtada en fazla 3 tane. 8. bölümde başlar.
+  - Kare olmayan seçimde etiket kırmızı "kare olmalı" der. 7-8'lik tahtalarda 3×3 (9) kare de olabilir.
+  - Kareli bölümde turuncu işaretler olmadan bulmacanın çözümü tek olmamalı, yani kural gerçekten işe yaramalı.
 - **"?" sayı (mor):** Sayısı gizli. Etrafındaki halka, oyuncu yeni doğru dikdörtgen tamamladıkça dolar.
   - Eşik: `max(2, round(sayıAdedi × (0.35 + 0.2 × sıra)))`. Sıra, o tahtadaki kaçıncı "?" olduğu (0'dan başlar).
   - Halka dolunca sayı açılır. Açılmadan önce yanlış boyutta kapatılmışsa o dikdörtgen kırmızıya döner.

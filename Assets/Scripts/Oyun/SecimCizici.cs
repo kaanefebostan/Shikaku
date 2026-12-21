@@ -85,6 +85,14 @@ public class SecimCizici
             return;
         }
 
+        Ipucu ipucu = icindekiler[0];
+        if (ipucu.Kare && !secim.KareMi && secim.Alan >= ipucu.Sayi)
+        {
+            etiketYazisi.text = "kare olmalı";
+            etiketYazisi.color = Renkler.Hata;
+            return;
+        }
+
         int hedef = icindekiler[0].Sayi;
         etiketYazisi.text = secim.Alan + " / " + hedef;
         etiketYazisi.color = secim.Alan == hedef ? Renkler.Dogru
