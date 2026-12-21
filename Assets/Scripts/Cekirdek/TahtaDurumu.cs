@@ -23,6 +23,11 @@ public class TahtaDurumu
         return dikdortgenler.RemoveAll(d => d.Icerir(x, y)) > 0;
     }
 
+    public bool YanlislariSil()
+    {
+        return dikdortgenler.RemoveAll(d => !bulmaca.DogruMu(d)) > 0;
+    }
+
     public bool BittiMi()
     {
         int kapliAlan = 0;

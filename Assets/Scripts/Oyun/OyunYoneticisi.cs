@@ -17,6 +17,7 @@ public class OyunYoneticisi : MonoBehaviour
     private SecimCizici secimCizici;
     private BitisResmi bitisResmi;
     private TahtaKontrol kontrol;
+    private Sallanma sallanma;
     private HamleEfektleri efektler;
 
     private bool SonBolum => bolumSirasi == BolumListesi.Hepsi.Count - 1;
@@ -34,9 +35,10 @@ public class OyunYoneticisi : MonoBehaviour
         ekran = new OyunEkrani();
         ekran.DevamEdildi += SonrakiBolum;
 
-        efektler = new HamleEfektleri(ekran.Tahta.gameObject.AddComponent<Sallanma>());
+        sallanma = ekran.Tahta.gameObject.AddComponent<Sallanma>();
 
         kontrol = ekran.Tahta.gameObject.AddComponent<TahtaKontrol>();
+        kontrol.SecimBasladi += YanlislariKaldir;
         kontrol.SecimDegisti += SecimiGoster;
         kontrol.SecimKapandi += SecimiGizle;
         kontrol.SecimBitti += Yerlestir;
@@ -67,6 +69,7 @@ public class OyunYoneticisi : MonoBehaviour
         sayiCizici = new SayiCizici(ekran.Tahta, olcu, bulmaca);
         secimCizici = new SecimCizici(ekran.Tahta, olcu, bulmaca);
         bitisResmi = new BitisResmi(ekran.Tahta, bulmaca.Sekil, resim);
+        efektler = new HamleEfektleri(sallanma, new ParcacikSacici(ekran.Tahta, olcu, resim));
 
         kontrol.Kur(olcu, bulmaca.Sekil);
         kontrol.enabled = true;
@@ -81,6 +84,12 @@ public class OyunYoneticisi : MonoBehaviour
     {
         dikdortgenCizici.Yenile(durum.Dikdortgenler);
         sayiCizici.Yenile(durum.Dikdortgenler);
+    }
+
+    private void YanlislariKaldir()
+    {
+        if (durum.YanlislariSil())
+            TahtayiYenile();
     }
 
     private void SecimiGoster(Dikdortgen secim)
@@ -115,7 +124,7 @@ public class OyunYoneticisi : MonoBehaviour
     {
         durum.Yerlestir(yeni);
         TahtayiYenile();
-        efektler.Oynat(dikdortgenCizici.Gorunum(yeni), bulmaca.DogruMu(yeni));
+        efektler.Oynat(dikdortgenCizici.Gorunum(yeni), yeni, bulmaca.DogruMu(yeni));
 
         if (durum.BittiMi())
         {

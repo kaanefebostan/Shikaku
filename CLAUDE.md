@@ -66,6 +66,7 @@ bulmaca üretici, çözücü, kurallar, puan, titreşim, efektler, albüm.
 - Izgara dikdörtgenlere bölünür. Her dikdörtgende tam bir sayı olur ve alanı o sayıya eşittir.
 - Oyuncu parmağını sürükleyerek dikdörtgen çizer. Bir dikdörtgene dokunursa dikdörtgen silinir.
 - Yeni dikdörtgen eskileriyle çakışırsa eskiler silinir.
+- Yanlış (kırmızı) dikdörtgen, oyuncu yeni bir çizime başlayınca kendiliğinden kaybolur.
 - Her bulmacanın **tek bir çözümü** olmalı. Üretici bunu çözücüyle kontrol eder.
 
 ### Fark: hissiyat ve resim açma

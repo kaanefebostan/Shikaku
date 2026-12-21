@@ -27,6 +27,13 @@ public class IzgaraOlcusu
             alan.Boy * HucreBoyu - 2f * bosluk);
     }
 
+    public Vector2 Merkez(Dikdortgen d)
+    {
+        return new Vector2(
+            tahta.rect.xMin + (d.X + d.En / 2f) * HucreBoyu,
+            tahta.rect.yMax - (d.Y + d.Boy / 2f) * HucreBoyu);
+    }
+
     public bool TahtaninIcinde(Vector2 ekranNoktasi)
     {
         return RectTransformUtility.RectangleContainsScreenPoint(tahta, ekranNoktasi, null);

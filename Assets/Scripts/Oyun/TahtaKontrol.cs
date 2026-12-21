@@ -12,6 +12,7 @@ public class TahtaKontrol : MonoBehaviour
     private bool secimDegisti;
     private bool parmakAyrildi;
 
+    public event Action SecimBasladi;
     public event Action<Dikdortgen> SecimDegisti;
     public event Action<Dikdortgen> SecimBitti;
     public event Action<Vector2Int> HucreyeDokunuldu;
@@ -62,6 +63,7 @@ public class TahtaKontrol : MonoBehaviour
         parmakAyrildi = false;
         baslangic = hucre;
         secim = new Dikdortgen(hucre.x, hucre.y, 1, 1);
+        SecimBasladi?.Invoke();
         SecimDegisti?.Invoke(secim);
     }
 
