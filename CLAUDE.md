@@ -61,6 +61,7 @@ bulmaca üretici, çözücü, kurallar, puan, titreşim, efektler, albüm.
 ## Oyun tasarımı
 
 ### Temel kural
+- Tahta kare ya da şekilli olabilir (kalp, artı, hayalet...). Şekiller `Sekiller.cs` içinde, boşluklar oyuna dahil değil.
 - Izgara dikdörtgenlere bölünür. Her dikdörtgende tam bir sayı olur ve alanı o sayıya eşittir.
 - Oyuncu parmağını sürükleyerek dikdörtgen çizer. Bir dikdörtgene dokunursa dikdörtgen silinir.
 - Yeni dikdörtgen eskileriyle çakışırsa eskiler silinir.
@@ -78,7 +79,7 @@ bulmaca üretici, çözücü, kurallar, puan, titreşim, efektler, albüm.
   - Halka dolunca sayı açılır. Açılmadan önce yanlış boyutta kapatılmışsa o dikdörtgen kırmızıya döner.
   - Bulmaca, "?" hiç açılmadan da tek çözümlü olmalı.
 - Yeni bir kural ilk kez geldiğinde bir kez "Yeni kural!" kartı gösterilir.
-- İleride eklenecekler: duvar çizgisi, şekilli tahta, meydan okuma modu.
+- İleride eklenecekler: duvar çizgisi, meydan okuma modu.
 
 ### Hissiyat (juice)
 - **Çizerken:** Alan değiştikçe hafif "tık" titreşimi. Alan sayıya eşit olunca sayı yeşil parlar ve "4 / 4" etiketi çıkar.
@@ -108,8 +109,8 @@ bulmaca üretici, çözücü, kurallar, puan, titreşim, efektler, albüm.
 
 Sırayla yapılacak. Bitenleri [x] ile işaretle.
 
-- [ ] 1. Izgara çizimi, parmakla dikdörtgen çizme, silme, kazanma kontrolü (elle yazılmış 1 bulmaca)
-- [ ] 2. Seed'li bulmaca üretici ve tek çözüm kontrolü (Cekirdek)
+- [x] 1. Izgara çizimi, parmakla dikdörtgen çizme, silme, kazanma kontrolü (elle yazılmış 1 bulmaca)
+- [x] 2. Seed'li bulmaca üretici ve tek çözüm kontrolü (Cekirdek)
 - [ ] 3. Resim açma (bölüm resmini parça parça gösterme)
 - [ ] 4. Hissiyat: esneme, parçacık, sallanma, seri, bitiş dalgası
 - [ ] 5. Titreşim ve ayarlar ekranı (şiddet kaydırıcısı)

@@ -32,6 +32,6 @@ public class TahtaDurumu
                 return false;
             kapliAlan += d.Alan;
         }
-        return kapliAlan == bulmaca.Boyut * bulmaca.Boyut;
+        return kapliAlan == bulmaca.Sekil.HucreSayisi;
     }
 }

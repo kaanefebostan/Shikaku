@@ -1,6 +1,6 @@
 using System;
 
-public readonly struct Dikdortgen
+public readonly struct Dikdortgen : IEquatable<Dikdortgen>
 {
     public readonly int X;
     public readonly int Y;
@@ -24,6 +24,11 @@ public readonly struct Dikdortgen
             Math.Min(y1, y2),
             Math.Abs(x1 - x2) + 1,
             Math.Abs(y1 - y2) + 1);
+    }
+
+    public bool Equals(Dikdortgen diger)
+    {
+        return X == diger.X && Y == diger.Y && En == diger.En && Boy == diger.Boy;
     }
 
     public bool Icerir(int x, int y)

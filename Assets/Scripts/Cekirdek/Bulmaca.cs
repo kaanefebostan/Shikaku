@@ -3,12 +3,14 @@ using System.Collections.Generic;
 
 public class Bulmaca
 {
-    public readonly int Boyut;
+    public readonly TahtaSekli Sekil;
     public readonly IReadOnlyList<Ipucu> Ipuclari;
 
-    public Bulmaca(int boyut, List<Ipucu> ipuclari)
+    public int Boyut => Sekil.Boyut;
+
+    public Bulmaca(TahtaSekli sekil, List<Ipucu> ipuclari)
     {
-        Boyut = boyut;
+        Sekil = sekil;
         Ipuclari = ipuclari;
     }
 
@@ -27,7 +29,7 @@ public class Bulmaca
                     ipuclari.Add(new Ipucu(x, y, int.Parse(hucreler[x])));
             }
         }
-        return new Bulmaca(satirlar.Length, ipuclari);
+        return new Bulmaca(TahtaSekli.Kare(satirlar.Length), ipuclari);
     }
 
     public List<Ipucu> Icindekiler(Dikdortgen alan)
@@ -43,6 +45,9 @@ public class Bulmaca
 
     public bool DogruMu(Dikdortgen alan)
     {
+        if (!Sekil.Sigar(alan))
+            return false;
+
         List<Ipucu> icindekiler = Icindekiler(alan);
         return icindekiler.Count == 1 && icindekiler[0].Sayi == alan.Alan;
     }

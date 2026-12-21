@@ -2,6 +2,9 @@ using UnityEngine;
 
 public class OyunYoneticisi : MonoBehaviour
 {
+    [SerializeField, Min(1)] private int baslangicBolumu = 1;
+
+    private int bolumSirasi;
     private Bulmaca bulmaca;
     private TahtaDurumu durum;
     private OyunEkrani ekran;
@@ -10,24 +13,42 @@ public class OyunYoneticisi : MonoBehaviour
     private SecimCizici secimCizici;
     private TahtaKontrol kontrol;
 
+    private bool SonBolum => bolumSirasi == BolumListesi.Hepsi.Count - 1;
+
     private void Start()
     {
-        bulmaca = OrnekBulmacalar.Ilk();
-        durum = new TahtaDurumu(bulmaca);
         ekran = new OyunEkrani();
-
-        var olcu = new IzgaraOlcusu(ekran.Tahta, bulmaca.Boyut);
-        new IzgaraCizici(ekran.Tahta, olcu);
-        dikdortgenCizici = new DikdortgenCizici(ekran.Tahta, olcu, bulmaca);
-        sayiCizici = new SayiCizici(ekran.Tahta, olcu, bulmaca);
-        secimCizici = new SecimCizici(ekran.Tahta, olcu, bulmaca);
+        ekran.DevamEdildi += SonrakiBolum;
 
         kontrol = ekran.Tahta.gameObject.AddComponent<TahtaKontrol>();
-        kontrol.Kur(olcu);
         kontrol.SecimDegisti += SecimiGoster;
         kontrol.SecimKapandi += SecimiGizle;
         kontrol.SecimBitti += Yerlestir;
         kontrol.HucreyeDokunuldu += HucreyeDokun;
+
+        BolumuYukle(Mathf.Clamp(baslangicBolumu - 1, 0, BolumListesi.Hepsi.Count - 1));
+    }
+
+    private void SonrakiBolum()
+    {
+        BolumuYukle(SonBolum ? 0 : bolumSirasi + 1);
+    }
+
+    private void BolumuYukle(int sira)
+    {
+        bolumSirasi = sira;
+        bulmaca = BolumListesi.Hepsi[sira].BulmacaUret();
+        durum = new TahtaDurumu(bulmaca);
+        ekran.BolumuHazirla(sira + 1, BolumListesi.Hepsi.Count);
+
+        var olcu = new IzgaraOlcusu(ekran.Tahta, bulmaca.Boyut);
+        new IzgaraCizici(ekran.Tahta, olcu, bulmaca.Sekil);
+        dikdortgenCizici = new DikdortgenCizici(ekran.Tahta, olcu, bulmaca);
+        sayiCizici = new SayiCizici(ekran.Tahta, olcu, bulmaca);
+        secimCizici = new SecimCizici(ekran.Tahta, olcu, bulmaca);
+
+        kontrol.Kur(olcu, bulmaca.Sekil);
+        kontrol.enabled = true;
     }
 
     private void SecimiGoster(Dikdortgen secim)
@@ -66,7 +87,7 @@ public class OyunYoneticisi : MonoBehaviour
         if (durum.BittiMi())
         {
             kontrol.enabled = false;
-            ekran.KazanmayiGoster();
+            ekran.KazanmayiGoster(SonBolum);
         }
     }
 }

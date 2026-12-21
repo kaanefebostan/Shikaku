@@ -1,12 +1,14 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem.UI;
 using UnityEngine.UI;
 
 public static class ArayuzKurucu
 {
     public static Canvas Tuval(string ad)
     {
-        var obje = new GameObject(ad, typeof(Canvas), typeof(CanvasScaler));
+        var obje = new GameObject(ad, typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
         var tuval = obje.GetComponent<Canvas>();
         tuval.renderMode = RenderMode.ScreenSpaceOverlay;
 
@@ -33,6 +35,19 @@ public static class ArayuzKurucu
         resim.color = renk;
         resim.raycastTarget = false;
         return resim;
+    }
+
+    public static void OlaySistemi()
+    {
+        if (EventSystem.current == null)
+            new GameObject("OlaySistemi", typeof(EventSystem), typeof(InputSystemUIInputModule));
+    }
+
+    public static Button Buton(string ad, Transform ust, Color renk)
+    {
+        Image zemin = Resim(ad, ust, SekilUretici.Dolu(), renk);
+        zemin.raycastTarget = true;
+        return zemin.gameObject.AddComponent<Button>();
     }
 
     public static TextMeshProUGUI Yazi(string ad, Transform ust, string metin, float boyut, Color renk)

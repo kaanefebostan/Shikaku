@@ -5,19 +5,22 @@ using UnityEngine.InputSystem;
 public class TahtaKontrol : MonoBehaviour
 {
     private IzgaraOlcusu olcu;
+    private TahtaSekli sekil;
     private Vector2Int baslangic;
-    private Vector2Int bitis;
+    private Dikdortgen secim;
     private bool ciziyor;
-    private bool hareketEtti;
+    private bool secimDegisti;
+    private bool parmakAyrildi;
 
     public event Action<Dikdortgen> SecimDegisti;
     public event Action<Dikdortgen> SecimBitti;
     public event Action<Vector2Int> HucreyeDokunuldu;
     public event Action SecimKapandi;
 
-    public void Kur(IzgaraOlcusu yeniOlcu)
+    public void Kur(IzgaraOlcusu yeniOlcu, TahtaSekli yeniSekil)
     {
         olcu = yeniOlcu;
+        sekil = yeniSekil;
     }
 
     private void Update()
@@ -51,21 +54,29 @@ public class TahtaKontrol : MonoBehaviour
 
     private void Basla(Vector2Int hucre)
     {
+        if (!sekil.Var(hucre.x, hucre.y))
+            return;
+
         ciziyor = true;
-        hareketEtti = false;
+        secimDegisti = false;
+        parmakAyrildi = false;
         baslangic = hucre;
-        bitis = hucre;
-        SecimDegisti?.Invoke(Secim());
+        secim = new Dikdortgen(hucre.x, hucre.y, 1, 1);
+        SecimDegisti?.Invoke(secim);
     }
 
     private void Surukle(Vector2Int hucre)
     {
-        if (hucre == bitis)
+        if (hucre != baslangic)
+            parmakAyrildi = true;
+
+        Dikdortgen yeni = SecimSinirlayici.Sinirla(sekil, baslangic.x, baslangic.y, hucre.x, hucre.y);
+        if (yeni.Equals(secim))
             return;
 
-        bitis = hucre;
-        hareketEtti = true;
-        SecimDegisti?.Invoke(Secim());
+        secim = yeni;
+        secimDegisti = true;
+        SecimDegisti?.Invoke(secim);
     }
 
     private void Birak()
@@ -73,14 +84,9 @@ public class TahtaKontrol : MonoBehaviour
         ciziyor = false;
         SecimKapandi?.Invoke();
 
-        if (hareketEtti)
-            SecimBitti?.Invoke(Secim());
-        else
+        if (secimDegisti)
+            SecimBitti?.Invoke(secim);
+        else if (!parmakAyrildi)
             HucreyeDokunuldu?.Invoke(baslangic);
-    }
-
-    private Dikdortgen Secim()
-    {
-        return Dikdortgen.IkiHucreden(baslangic.x, baslangic.y, bitis.x, bitis.y);
     }
 }

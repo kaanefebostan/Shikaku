@@ -3,18 +3,28 @@ using UnityEngine;
 public class IzgaraCizici
 {
     private const float Bosluk = 5f;
+    private const float PanelTasmasi = 20f;
 
-    public IzgaraCizici(RectTransform tahta, IzgaraOlcusu olcu)
+    public IzgaraCizici(RectTransform tahta, IzgaraOlcusu olcu, TahtaSekli sekil)
     {
-        RectTransform katman = ArayuzKurucu.Kutu("Hucreler", tahta);
+        KatmanCiz("Panel", tahta, olcu, sekil, Renkler.Panel, -PanelTasmasi);
+        KatmanCiz("Hucreler", tahta, olcu, sekil, Renkler.BosKare, Bosluk);
+    }
+
+    private static void KatmanCiz(string ad, RectTransform tahta, IzgaraOlcusu olcu, TahtaSekli sekil, Color renk, float bosluk)
+    {
+        RectTransform katman = ArayuzKurucu.Kutu(ad, tahta);
         ArayuzKurucu.Doldur(katman);
 
-        for (int y = 0; y < olcu.Boyut; y++)
+        for (int y = 0; y < sekil.Boyut; y++)
         {
-            for (int x = 0; x < olcu.Boyut; x++)
+            for (int x = 0; x < sekil.Boyut; x++)
             {
-                var hucre = ArayuzKurucu.Resim("Hucre " + x + "," + y, katman, SekilUretici.Dolu(), Renkler.BosKare);
-                olcu.Yerlestir(hucre.rectTransform, new Dikdortgen(x, y, 1, 1), Bosluk);
+                if (!sekil.Var(x, y))
+                    continue;
+
+                var hucre = ArayuzKurucu.Resim("Hucre " + x + "," + y, katman, SekilUretici.Dolu(), renk);
+                olcu.Yerlestir(hucre.rectTransform, new Dikdortgen(x, y, 1, 1), bosluk);
             }
         }
     }
