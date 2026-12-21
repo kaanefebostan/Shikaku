@@ -1,0 +1,22 @@
+using System;
+
+public class Titresim
+{
+    public const float VarsayilanSiddet = 0.6f;
+
+    private readonly AndroidTitresim android = new AndroidTitresim();
+
+    public float Siddet { get; set; } = VarsayilanSiddet;
+    public bool TelefondaVar => android.Var;
+
+    public event Action<TitresimTuru, float> Titredi;
+
+    public void Titret(TitresimTuru tur)
+    {
+        if (Siddet <= 0f)
+            return;
+
+        android.Titret(TitresimDeseni.Olustur(tur, Siddet, android.GucAyarlanabilir));
+        Titredi?.Invoke(tur, Siddet);
+    }
+}

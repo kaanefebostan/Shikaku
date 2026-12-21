@@ -20,6 +20,8 @@ public class OyunYoneticisi : MonoBehaviour
     private IsikDalgasi isikDalgasi;
     private BitisKutlamasi kutlama;
     private TahtaKontrol kontrol;
+    private Titresim titresim;
+    private int sonAlan;
     private Sallanma sallanma;
     private HamleEfektleri efektler;
 
@@ -38,12 +40,16 @@ public class OyunYoneticisi : MonoBehaviour
         ekran = new OyunEkrani();
         ekran.DevamEdildi += SonrakiBolum;
 
+        titresim = new Titresim();
+        if (Application.isEditor || !titresim.TelefondaVar)
+            TitresimGostergesi.Kur(ekran.Tahta.parent, titresim);
+
         sallanma = ekran.Tahta.gameObject.AddComponent<Sallanma>();
         kutlama = ekran.Tahta.gameObject.AddComponent<BitisKutlamasi>();
-        kutlama.Kur(sallanma, new Konfeti(ekran.Tahta.parent));
+        kutlama.Kur(sallanma, new Konfeti(ekran.Tahta.parent), titresim);
 
         kontrol = ekran.Tahta.gameObject.AddComponent<TahtaKontrol>();
-        kontrol.SecimBasladi += YanlislariKaldir;
+        kontrol.SecimBasladi += SecimBasladi;
         kontrol.SecimDegisti += SecimiGoster;
         kontrol.SecimKapandi += SecimiGizle;
         kontrol.SecimBitti += Yerlestir;
@@ -81,7 +87,8 @@ public class OyunYoneticisi : MonoBehaviour
         efektler = new HamleEfektleri(
             sallanma,
             new ParcacikSacici(ekran.Tahta, olcu, resim),
-            new SeriYazisi(ekran.Tahta, olcu));
+            new SeriYazisi(ekran.Tahta, olcu),
+            titresim);
 
         kontrol.Kur(olcu, bulmaca.Sekil, durum);
         kontrol.enabled = true;
@@ -98,8 +105,9 @@ public class OyunYoneticisi : MonoBehaviour
         sayiCizici.Yenile(durum.Dikdortgenler);
     }
 
-    private void YanlislariKaldir()
+    private void SecimBasladi()
     {
+        sonAlan = 0;
         if (durum.YanlislariSil())
             TahtayiYenile();
     }
@@ -107,10 +115,20 @@ public class OyunYoneticisi : MonoBehaviour
     private void SecimiGoster(Dikdortgen secim)
     {
         secimCizici.Goster(secim);
+        AlanTitresimi(secim);
         if (bulmaca.DogruMu(secim))
             sayiCizici.Vurgula(secim);
         else
             sayiCizici.VurguyuKaldir();
+    }
+
+    private void AlanTitresimi(Dikdortgen secim)
+    {
+        if (secim.Alan == sonAlan)
+            return;
+
+        sonAlan = secim.Alan;
+        titresim.Titret(bulmaca.DogruMu(secim) ? TitresimTuru.Eslesme : TitresimTuru.Tik);
     }
 
     private void SecimiGizle()
@@ -123,6 +141,7 @@ public class OyunYoneticisi : MonoBehaviour
     {
         if (durum.HucredekiniSil(hucre.x, hucre.y))
         {
+            titresim.Titret(TitresimTuru.Tik);
             seri.Sifirla();
             TahtayiYenile();
             return;

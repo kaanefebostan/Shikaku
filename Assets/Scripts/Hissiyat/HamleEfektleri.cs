@@ -13,17 +13,20 @@ public class HamleEfektleri
     private readonly Sallanma sallanma;
     private readonly ParcacikSacici sacici;
     private readonly SeriYazisi seriYazisi;
+    private readonly Titresim titresim;
 
-    public HamleEfektleri(Sallanma sallanma, ParcacikSacici sacici, SeriYazisi seriYazisi)
+    public HamleEfektleri(Sallanma sallanma, ParcacikSacici sacici, SeriYazisi seriYazisi, Titresim titresim)
     {
         this.sallanma = sallanma;
         this.sacici = sacici;
         this.seriYazisi = seriYazisi;
+        this.titresim = titresim;
     }
 
     public void Dogru(DikdortgenGorunumu gorunum, Dikdortgen d, int seri, bool seriBuyudu)
     {
         int seviye = Math.Max(1, seri);
+        titresim.Titret(TitresimTuru.Dogru);
         gorunum.Canlandir();
         sallanma.Salla(TemelSarsinti + SeriSarsintisi * Math.Min(seviye, EnBuyukSarsintiSerisi));
         sacici.Sac(d, TemelParcacik + SeriParcacigi * Math.Min(seviye, EnBuyukParcacikSerisi));
@@ -34,6 +37,7 @@ public class HamleEfektleri
 
     public void Yanlis(DikdortgenGorunumu gorunum)
     {
+        titresim.Titret(TitresimTuru.Yanlis);
         gorunum.Canlandir();
         sallanma.Salla(YanlisSarsinti);
     }

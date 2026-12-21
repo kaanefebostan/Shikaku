@@ -11,11 +11,13 @@ public class BitisKutlamasi : MonoBehaviour
 
     private Sallanma sallanma;
     private Konfeti konfeti;
+    private Titresim titresim;
 
-    public void Kur(Sallanma yeniSallanma, Konfeti yeniKonfeti)
+    public void Kur(Sallanma yeniSallanma, Konfeti yeniKonfeti, Titresim yeniTitresim)
     {
         sallanma = yeniSallanma;
         konfeti = yeniKonfeti;
+        titresim = yeniTitresim;
     }
 
     public void Oynat(BitisResmi resim, IsikDalgasi dalga, Action bitince)
@@ -30,6 +32,7 @@ public class BitisKutlamasi : MonoBehaviour
         resim.Ac();
         yield return new WaitForSeconds(KonfetiGecikmesi);
         konfeti.Patlat();
+        titresim.Titret(TitresimTuru.Bitis);
         sallanma.Salla(Sarsinti);
         yield return new WaitForSeconds(SonucGecikmesi);
         bitince();
