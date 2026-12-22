@@ -23,7 +23,7 @@ public class BitisResmi
         gorsel.CrossFadeAlpha(1f, AcilmaSuresi, false);
     }
 
-    private static List<Rect> HucreParcalari(TahtaSekli sekil, BolumResmi resim)
+    public static List<Rect> HucreParcalari(TahtaSekli sekil, BolumResmi resim)
     {
         var parcalar = new List<Rect>();
         for (int y = 0; y < sekil.Boyut; y++)

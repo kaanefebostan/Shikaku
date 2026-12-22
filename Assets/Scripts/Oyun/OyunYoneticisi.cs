@@ -35,6 +35,9 @@ public class OyunYoneticisi : MonoBehaviour
     private bool kutlamaBitti;
     private Sallanma sallanma;
     private HamleEfektleri efektler;
+    private BolumSayaci sayac;
+    private BitisKarti bitisKarti;
+    private BitisPuani bitisPuani;
 
     private bool SonBolum => bolumSirasi == BolumListesi.Hepsi.Count - 1;
 
@@ -77,9 +80,9 @@ public class OyunYoneticisi : MonoBehaviour
         }
 
         ekran = new OyunEkrani(ayarlarIkonu);
-        ekran.DevamEdildi += SonrakiBolum;
         ekran.AyarlarAcildi += AyarlariAc;
         ekran.GeriBasildi += MenuyeDon;
+        sayac = new BolumSayaci(ekran);
 
         ayarlar = new AyarlarEkrani(titresim);
         ayarlar.Kapandi += AyarlarKapandi;
@@ -91,6 +94,8 @@ public class OyunYoneticisi : MonoBehaviour
         sallanma = ekran.Tahta.gameObject.AddComponent<Sallanma>();
         kutlama = ekran.Tahta.gameObject.AddComponent<BitisKutlamasi>();
         kutlama.Kur(sallanma, new Konfeti(ekran.Tahta.parent), titresim);
+        bitisKarti = BitisKarti.Kur(ekran.Kok, titresim);
+        bitisKarti.DevamEdildi += SonrakiBolum;
 
         kontrol = ekran.Tahta.gameObject.AddComponent<TahtaKontrol>();
         kontrol.SecimBasladi += SecimBasladi;
@@ -104,6 +109,9 @@ public class OyunYoneticisi : MonoBehaviour
 
     private void Update()
     {
+        if (sayac != null && kontrol.enabled && ekran.Gorunur)
+            sayac.Ilerle(Time.deltaTime);
+
         if (Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame)
             return;
 
@@ -131,7 +139,10 @@ public class OyunYoneticisi : MonoBehaviour
     private void KutlamaBitti()
     {
         kutlamaBitti = true;
-        ekran.KazanmayiGoster(SonBolum);
+        ekran.KazanmayiGoster();
+        int eskiRekor = RekorKaydi.Al(bolumSirasi);
+        bool yeniRekor = RekorKaydi.Dene(bolumSirasi, bitisPuani.Toplam);
+        bitisKarti.Goster(bitisPuani, sayac.Sure, eskiRekor, yeniRekor, SonBolum, resim, bulmaca.Sekil);
     }
 
     private void AyarlariAc()
@@ -164,6 +175,8 @@ public class OyunYoneticisi : MonoBehaviour
         seri = new SeriSayaci();
         gizliler = new GizliSayilar(bulmaca);
         ekran.BolumuHazirla(sira + 1);
+        sayac.Sifirla();
+        bitisKarti.Gizle();
 
         resim?.Temizle();
         resim = new BolumResmi(HazirResim(sira), bolum);
@@ -205,6 +218,7 @@ public class OyunYoneticisi : MonoBehaviour
 
     private void SecimBasladi()
     {
+        sayac.Baslat();
         sonAlan = 0;
         sonDogru = false;
         if (durum.YanlislariSil())
@@ -240,6 +254,7 @@ public class OyunYoneticisi : MonoBehaviour
 
     private void HucreyeDokun(Vector2Int hucre)
     {
+        sayac.Baslat();
         if (durum.HucredekiniSil(hucre.x, hucre.y))
         {
             titresim.Titret(TitresimTuru.Tik);
@@ -268,11 +283,14 @@ public class OyunYoneticisi : MonoBehaviour
         {
             bool seriBuyudu = seri.DogruHamle(yeni);
             efektler.Dogru(gorunum, yeni, seri.Seri, seriBuyudu);
+            if (seriBuyudu)
+                efektler.PuanGoster(yeni, sayac.Dogru(yeni.Alan, seri.Seri));
         }
         else
         {
             seri.Sifirla();
             efektler.Yanlis(gorunum);
+            efektler.PuanGoster(yeni, -sayac.Yanlis());
         }
     }
 
@@ -304,6 +322,7 @@ public class OyunYoneticisi : MonoBehaviour
         if (durum.BittiMi())
         {
             TumGizlileriAc();
+            bitisPuani = sayac.Bitir(bulmaca.Sekil.HucreSayisi);
             bolumBitti = true;
             kontrol.enabled = false;
             kutlama.Oynat(bitisResmi, isikDalgasi, KutlamaBitti);

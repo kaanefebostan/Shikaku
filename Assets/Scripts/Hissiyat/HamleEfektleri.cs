@@ -44,6 +44,14 @@ public class HamleEfektleri
         seriYazisi.Ekle(hucre, "Açıldı: " + ipucu.Sayi, Renkler.Gizli);
     }
 
+    public void PuanGoster(Dikdortgen d, int fark)
+    {
+        if (fark > 0)
+            seriYazisi.Ekle(d, "+" + fark, Renkler.Dogru);
+        else if (fark < 0)
+            seriYazisi.Ekle(d, "−" + (-fark), Renkler.Hata);
+    }
+
     public void Yanlis(DikdortgenGorunumu gorunum)
     {
         titresim.Titret(TitresimTuru.Yanlis);

@@ -12,13 +12,13 @@ public class OyunEkrani
 
     private readonly TextMeshProUGUI baslik;
     private readonly TextMeshProUGUI aciklama;
-    private readonly Button devamButonu;
-    private readonly TextMeshProUGUI devamYazisi;
+    private readonly TextMeshProUGUI puanYazisi;
+    private readonly TextMeshProUGUI sureYazisi;
+    private readonly Ziplama puanZiplamasi;
     private readonly GameObject tuvalObjesi;
 
     public RectTransform Tahta { get; }
 
-    public event Action DevamEdildi;
     public event Action AyarlarAcildi;
     public event Action GeriBasildi;
 
@@ -40,12 +40,12 @@ public class OyunEkrani
         aciklama = ArayuzKurucu.Yazi("Aciklama", tuval, "", 40f, Renkler.SolukYazi);
         ArayuzKurucu.Ortala(aciklama.rectTransform, 0f, -640f, 960f, 180f);
 
-        devamButonu = ArayuzKurucu.Buton("DevamButonu", tuval, Renkler.Dogru);
-        ArayuzKurucu.Ortala((RectTransform)devamButonu.transform, 0f, -800f, 660f, 180f);
-        devamButonu.onClick.AddListener(() => DevamEdildi?.Invoke());
+        puanYazisi = ArayuzKurucu.Yazi("Puan", tuval, "", 44f, Renkler.Seri);
+        ArayuzKurucu.Ortala(puanYazisi.rectTransform, -190f, 548f, 280f, 60f);
+        puanZiplamasi = puanYazisi.gameObject.AddComponent<Ziplama>();
 
-        devamYazisi = ArayuzKurucu.Yazi("Yazi", devamButonu.transform, "", 60f, Renkler.ButonYazisi);
-        ArayuzKurucu.Doldur(devamYazisi.rectTransform);
+        sureYazisi = ArayuzKurucu.Yazi("Sure", tuval, "", 44f, Renkler.SolukYazi);
+        ArayuzKurucu.Ortala(sureYazisi.rectTransform, 190f, 548f, 280f, 60f);
 
         Button ayarlar = AyarlarButonu.Kur(tuval, ayarlarIkonu);
         ((RectTransform)ayarlar.transform).anchoredPosition = new Vector2(440f, 640f);
@@ -68,6 +68,8 @@ public class OyunEkrani
         tuvalObjesi.SetActive(false);
     }
 
+    public Transform Kok => tuvalObjesi.transform;
+
     public void BolumuHazirla(int bolumNo)
     {
         foreach (Transform eski in Tahta)
@@ -76,15 +78,26 @@ public class OyunEkrani
         baslik.text = "Bölüm " + bolumNo;
         baslik.color = Renkler.Yazi;
         aciklama.text = OynanisMetni;
-        devamButonu.gameObject.SetActive(false);
+        PuaniGoster(0, false);
+        SureyiGoster(0f);
     }
 
-    public void KazanmayiGoster(bool sonBolum)
+    public void PuaniGoster(int puan, bool zipla)
+    {
+        puanYazisi.text = puan + " puan";
+        if (zipla)
+            puanZiplamasi.Basla();
+    }
+
+    public void SureyiGoster(float saniye)
+    {
+        sureYazisi.text = SureBicimi.Yaz(saniye);
+    }
+
+    public void KazanmayiGoster()
     {
         baslik.text = "Tebrikler!";
         baslik.color = Renkler.Dogru;
-        aciklama.text = sonBolum ? "Bütün bölümleri bitirdin!" : "Bulmacayı çözdün.";
-        devamYazisi.text = sonBolum ? "Baştan başla" : "Sonraki bölüm";
-        devamButonu.gameObject.SetActive(true);
+        aciklama.text = "";
     }
 }

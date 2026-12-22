@@ -106,7 +106,8 @@ bulmaca üretici, çözücü, kurallar, puan, titreşim, efektler, albüm.
 - Doğru dikdörtgen: `10 × alan × (1 + 0.25 × (min(seri, 5) − 1))`. Aynı dikdörtgen bir bölümde sadece bir kez puan verir.
 - Yanlış hamle: −20 puan, puan 0'ın altına inmez.
 - Bitiş bonusu:
-  - Süre: `max(0, round((n² × 2.4 − saniye) × 4))`
+  - Süre: `max(0, round((hücreSayısı × 2.4 − saniye) × 4))`. Kare tahtada hücre sayısı n², şekilli tahtada sadece oyundaki hücreler.
+  - Süre, oyuncu tahtaya ilk dokununca başlar. Ayarlar ya da kural kartı açıkken ve menüdeyken durur.
   - Hatasız: +100
 - Her bölümün rekoru kaydedilir. Bitiş kartında puanın dökümü gösterilir.
 
@@ -124,7 +125,7 @@ Sırayla yapılacak. Bitenleri [x] ile işaretle.
 - [x] 4. Hissiyat: esneme, parçacık, sallanma, seri, bitiş dalgası
 - [x] 5. Titreşim ve ayarlar ekranı (şiddet kaydırıcısı)
 - [x] 6. Kare sayı ve "?" sayı kuralları, "Yeni kural!" kartı
-- [ ] 7. Puan, rekor, bitiş kartı
+- [x] 7. Puan, rekor, bitiş kartı
 - [ ] 8. Albüm ve kayıt (PlayerPrefs ya da JSON)
 - [ ] 9. Bölüm seçme ekranı
 - [ ] 10. Android build ve telefonda test
