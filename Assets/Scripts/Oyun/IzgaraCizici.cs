@@ -19,6 +19,7 @@ public class IzgaraCizici
     {
         RectTransform katman = ArayuzKurucu.Kutu(ad, tahta);
         ArayuzKurucu.Doldur(katman);
+        ArayuzKurucu.AltTuval(katman);
 
         for (int y = 0; y < sekil.Boyut; y++)
         {

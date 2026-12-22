@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class YumusakKutu : MonoBehaviour
 {
-    private const float Hiz = 38f;
+    private const float Hiz = 90f;
     private const float Yeterli = 0.2f;
 
     private RectTransform kutu;

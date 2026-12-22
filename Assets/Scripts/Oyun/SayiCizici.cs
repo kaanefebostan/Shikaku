@@ -11,6 +11,7 @@ public class SayiCizici
     {
         this.bulmaca = bulmaca;
         RectTransform katman = ArayuzKurucu.Kutu("Sayilar", tahta);
+        ArayuzKurucu.AltTuval(katman);
         ArayuzKurucu.Doldur(katman);
 
         foreach (Ipucu ipucu in bulmaca.Ipuclari)

@@ -18,6 +18,7 @@ public class DikdortgenCizici
         this.resim = resim;
         katman = ArayuzKurucu.Kutu("Dikdortgenler", tahta);
         ArayuzKurucu.Doldur(katman);
+        ArayuzKurucu.AltTuval(katman);
     }
 
     public DikdortgenGorunumu Gorunum(Dikdortgen d)

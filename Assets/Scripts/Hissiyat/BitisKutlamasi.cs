@@ -8,8 +8,8 @@ public class BitisKutlamasi : MonoBehaviour
     private const float KonfetiGecikmesi = 0.15f;
     private const float SonucGecikmesi = 1.75f;
     private const float Sarsinti = 20f;
-    private const float Duraklama = 0.12f;
-    private const float DurakHizi = 0.05f;
+    private const float Duraklama = 0.08f;
+    private const float DurakHizi = 0.1f;
 
     private Sallanma sallanma;
     private Konfeti konfeti;

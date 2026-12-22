@@ -26,6 +26,9 @@ public class SayiGorunumu
     private readonly Esneme esneme;
     private readonly TextMeshProUGUI yazi;
     private bool gizli;
+    private int sonAlan = -1;
+    private bool sonVurgu;
+    private bool sonGizli;
 
     public RectTransform Kok => kap;
 
@@ -96,6 +99,12 @@ public class SayiGorunumu
 
     public void Goster(int kaplayanAlan, bool vurgulu)
     {
+        if (kaplayanAlan == sonAlan && vurgulu == sonVurgu && gizli == sonGizli)
+            return;
+
+        sonAlan = kaplayanAlan;
+        sonVurgu = vurgulu;
+        sonGizli = gizli;
         bool kapali = kaplayanAlan > 0;
         bool parlak = vurgulu && !kapali;
         zemin.enabled = kapali;

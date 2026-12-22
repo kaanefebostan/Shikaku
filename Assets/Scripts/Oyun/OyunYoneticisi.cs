@@ -4,7 +4,8 @@ using UnityEngine.InputSystem;
 
 public class OyunYoneticisi : MonoBehaviour
 {
-    private const int HedefKareHizi = 60;
+    private const int EnAzKareHizi = 60;
+    private const int EnFazlaKareHizi = 120;
 
     [SerializeField, Min(1)] private int baslangicBolumu = 1;
     [SerializeField] private Sprite oynaButonu;
@@ -53,7 +54,8 @@ public class OyunYoneticisi : MonoBehaviour
 
     private void Awake()
     {
-        Application.targetFrameRate = HedefKareHizi;
+        int ekranHizi = Mathf.RoundToInt((float)Screen.currentResolution.refreshRateRatio.value);
+        Application.targetFrameRate = Mathf.Clamp(ekranHizi, EnAzKareHizi, EnFazlaKareHizi);
         if (Camera.main != null)
             Camera.main.backgroundColor = Renkler.ArkaPlan;
     }
