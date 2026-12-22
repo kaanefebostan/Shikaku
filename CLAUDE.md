@@ -123,7 +123,7 @@ Sırayla yapılacak. Bitenleri [x] ile işaretle.
 - [x] 3. Resim açma (bölüm resmini parça parça gösterme)
 - [x] 4. Hissiyat: esneme, parçacık, sallanma, seri, bitiş dalgası
 - [x] 5. Titreşim ve ayarlar ekranı (şiddet kaydırıcısı)
-- [ ] 6. Kare sayı ve "?" sayı kuralları, "Yeni kural!" kartı
+- [x] 6. Kare sayı ve "?" sayı kuralları, "Yeni kural!" kartı
 - [ ] 7. Puan, rekor, bitiş kartı
 - [ ] 8. Albüm ve kayıt (PlayerPrefs ya da JSON)
 - [ ] 9. Bölüm seçme ekranı

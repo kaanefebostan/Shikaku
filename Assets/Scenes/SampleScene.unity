@@ -300,7 +300,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c801af43343bff1499746043d59dc600, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OyunYoneticisi
-  baslangicBolumu: 14
+  baslangicBolumu: 1
   oynaButonu: {fileID: 21300000, guid: 2c766079175a1f945890b527c2a004e9, type: 3}
   ayarlarIkonu: {fileID: 0}
   bolumResimleri:

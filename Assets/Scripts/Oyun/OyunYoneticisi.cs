@@ -31,6 +31,7 @@ public class OyunYoneticisi : MonoBehaviour
     private bool sonDogru;
     private bool bolumBitti;
     private AyarlarEkrani ayarlar;
+    private YeniKuralKarti kuralKarti;
     private bool kutlamaBitti;
     private Sallanma sallanma;
     private HamleEfektleri efektler;
@@ -82,6 +83,8 @@ public class OyunYoneticisi : MonoBehaviour
 
         ayarlar = new AyarlarEkrani(titresim);
         ayarlar.Kapandi += AyarlarKapandi;
+        kuralKarti = new YeniKuralKarti(titresim);
+        kuralKarti.Kapandi += KuralKartiKapandi;
         if (Application.isEditor || !titresim.TelefondaVar)
             TitresimGostergesi.Kur(ekran.Tahta.parent, titresim);
 
@@ -106,6 +109,8 @@ public class OyunYoneticisi : MonoBehaviour
 
         if (ayarlar != null && ayarlar.Acik)
             ayarlar.Kapat();
+        else if (kuralKarti != null && kuralKarti.Acik)
+            kuralKarti.Kapat();
         else if (ekran != null && ekran.Gorunur)
             MenuyeDon();
     }
@@ -136,6 +141,11 @@ public class OyunYoneticisi : MonoBehaviour
     }
 
     private void AyarlarKapandi()
+    {
+        kontrol.enabled = !bolumBitti;
+    }
+
+    private void KuralKartiKapandi()
     {
         kontrol.enabled = !bolumBitti;
     }
@@ -178,6 +188,8 @@ public class OyunYoneticisi : MonoBehaviour
         kutlamaBitti = false;
         kontrol.Kur(olcu, bulmaca.Sekil, durum);
         kontrol.enabled = true;
+        if (kuralKarti.Goster(bolum))
+            kontrol.enabled = false;
     }
 
     private Texture2D HazirResim(int sira)
