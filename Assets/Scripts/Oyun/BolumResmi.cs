@@ -28,6 +28,11 @@ public class BolumResmi
 
     public Rect Parca(Dikdortgen d)
     {
+        return Parca(d, boyut);
+    }
+
+    public static Rect Parca(Dikdortgen d, int boyut)
+    {
         float hucre = 1f / boyut;
         return new Rect(
             d.X * hucre,

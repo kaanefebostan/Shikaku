@@ -12,6 +12,7 @@ public class BaslangicEkrani
     private readonly GameObject tuval;
 
     public event Action OynaBasildi;
+    public event Action AlbumBasildi;
 
     public BaslangicEkrani(Sprite oynaGorseli)
     {
@@ -33,6 +34,7 @@ public class BaslangicEkrani
         new VitrinTahtasi(vitrin);
 
         OynaButonuKur(ust, oynaGorseli);
+        AlbumButonuKur(ust);
     }
 
     public void Goster()
@@ -43,6 +45,16 @@ public class BaslangicEkrani
     public void Gizle()
     {
         tuval.SetActive(false);
+    }
+
+    private void AlbumButonuKur(Transform ust)
+    {
+        Button buton = ArayuzKurucu.Buton("AlbumButonu", ust, Renkler.Panel);
+        ArayuzKurucu.Ortala((RectTransform)buton.transform, 0f, -740f, ButonEni - 160f, ButonBoyu - 60f);
+        buton.onClick.AddListener(() => AlbumBasildi?.Invoke());
+
+        var yazi = ArayuzKurucu.Yazi("Yazi", buton.transform, "Albüm", 64f, Renkler.Yazi);
+        ArayuzKurucu.Doldur(yazi.rectTransform);
     }
 
     private void OynaButonuKur(Transform ust, Sprite gorsel)

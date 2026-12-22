@@ -30,6 +30,7 @@ public class BitisKarti : MonoBehaviour
     private Titresim titresim;
 
     public event Action DevamEdildi;
+    public event Action AlbumAcildi;
 
     public static BitisKarti Kur(Transform kok, Titresim titresim)
     {
@@ -96,10 +97,16 @@ public class BitisKarti : MonoBehaviour
         rekorEsnemesi.enabled = false;
 
         Button devam = ArayuzKurucu.Buton("DevamButonu", kart, Renkler.Dogru);
-        ArayuzKurucu.Ortala((RectTransform)devam.transform, 0f, -620f, 560f, 170f);
+        ArayuzKurucu.Ortala((RectTransform)devam.transform, 0f, -650f, 560f, 170f);
         devamYazisi = ArayuzKurucu.Yazi("Yazi", devam.transform, "", 60f, Renkler.ButonYazisi);
         ArayuzKurucu.Doldur(devamYazisi.rectTransform);
         devam.onClick.AddListener(() => DevamEdildi?.Invoke());
+
+        Button album = ArayuzKurucu.Buton("KartAlbumButonu", kart, Renkler.BosKare);
+        ArayuzKurucu.Ortala((RectTransform)album.transform, 0f, -455f, 400f, 110f);
+        var albumYazisi = ArayuzKurucu.Yazi("Yazi", album.transform, "Albüm", 52f, Renkler.Yazi);
+        ArayuzKurucu.Doldur(albumYazisi.rectTransform);
+        album.onClick.AddListener(() => AlbumAcildi?.Invoke());
     }
 
     private void ResmiKur(BolumResmi resim, TahtaSekli sekil)
@@ -110,7 +117,7 @@ public class BitisKarti : MonoBehaviour
         var kucuk = ArayuzKurucu.Kutu("KucukResim", resimAlani).gameObject.AddComponent<SekilliResim>();
         kucuk.raycastTarget = false;
         ArayuzKurucu.Doldur(kucuk.rectTransform);
-        kucuk.Kur(resim.Doku, BitisResmi.HucreParcalari(sekil, resim));
+        kucuk.Kur(resim.Doku, BitisResmi.HucreParcalari(sekil));
     }
 
     private static List<(string ad, string deger, Color renk)> Satirlar(BitisPuani puan)

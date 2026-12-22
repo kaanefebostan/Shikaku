@@ -12,7 +12,7 @@ public class BitisResmi
         gorsel = ArayuzKurucu.Kutu("BitisResmi", tahta).gameObject.AddComponent<SekilliResim>();
         gorsel.raycastTarget = false;
         ArayuzKurucu.Doldur(gorsel.rectTransform);
-        gorsel.Kur(resim.Doku, HucreParcalari(sekil, resim));
+        gorsel.Kur(resim.Doku, HucreParcalari(sekil));
         gorsel.gameObject.SetActive(false);
     }
 
@@ -23,7 +23,7 @@ public class BitisResmi
         gorsel.CrossFadeAlpha(1f, AcilmaSuresi, false);
     }
 
-    public static List<Rect> HucreParcalari(TahtaSekli sekil, BolumResmi resim)
+    public static List<Rect> HucreParcalari(TahtaSekli sekil)
     {
         var parcalar = new List<Rect>();
         for (int y = 0; y < sekil.Boyut; y++)
@@ -31,7 +31,7 @@ public class BitisResmi
             for (int x = 0; x < sekil.Boyut; x++)
             {
                 if (sekil.Var(x, y))
-                    parcalar.Add(resim.Parca(new Dikdortgen(x, y, 1, 1)));
+                    parcalar.Add(BolumResmi.Parca(new Dikdortgen(x, y, 1, 1), sekil.Boyut));
             }
         }
         return parcalar;

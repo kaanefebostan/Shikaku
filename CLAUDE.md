@@ -113,6 +113,8 @@ bulmaca üretici, çözücü, kurallar, puan, titreşim, efektler, albüm.
 
 ### Albüm
 - Açılan resimler albümde toplanır. Bir resme dokununca o bölüm tekrar oynanır.
+- Albüme başlangıç ekranından ve bitiş kartından girilir. Toplam bölüm sayısı gösterilmez: sadece bitirilen resimler ve sıradaki bölümün kilitli silueti, üstte "n resim".
+- İlerleme PlayerPrefs ile kaydedilir. "Oyna" en ileri açılan bölümden başlar.
 - İleride: resimler temalara ayrılır (Deniz, Şehir, Uzay), bir temadaki 10 resim tamamlanınca büyük bir poster açılır.
 
 ## Yol haritası
@@ -126,7 +128,7 @@ Sırayla yapılacak. Bitenleri [x] ile işaretle.
 - [x] 5. Titreşim ve ayarlar ekranı (şiddet kaydırıcısı)
 - [x] 6. Kare sayı ve "?" sayı kuralları, "Yeni kural!" kartı
 - [x] 7. Puan, rekor, bitiş kartı
-- [ ] 8. Albüm ve kayıt (PlayerPrefs ya da JSON)
+- [x] 8. Albüm ve kayıt (PlayerPrefs ya da JSON)
 - [ ] 9. Bölüm seçme ekranı
 - [ ] 10. Android build ve telefonda test
 
