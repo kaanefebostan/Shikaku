@@ -10,9 +10,9 @@ public class BitisKarti : MonoBehaviour
     private const float KartEni = 920f;
     private const float KartBoyu = 1560f;
     private const float IcEn = KartEni - 140f;
-    private const float ResimBoyu = 300f;
-    private const float IlkSatirY = 190f;
-    private const float SatirAraligi = 66f;
+    private const float ResimBoyu = 240f;
+    private const float IlkSatirY = 70f;
+    private const float SatirAraligi = 56f;
     private const float SatirBelirme = 0.15f;
     private const float SatirBekleme = 0.12f;
     private const float SaymaSuresi = 0.6f;
@@ -27,6 +27,7 @@ public class BitisKarti : MonoBehaviour
     private Esneme rekorEsnemesi;
     private Ziplama toplamZiplamasi;
     private Titresim titresim;
+    private YildizSirasi yildizSirasi;
 
     public event Action DevamEdildi;
     public event Action AlbumAcildi;
@@ -43,7 +44,7 @@ public class BitisKarti : MonoBehaviour
     }
 
     public void Goster(BitisPuani puan, float sure, int eskiRekor, bool yeniRekor,
-        BolumResmi resim, TahtaSekli sekil)
+        BolumResmi resim, TahtaSekli sekil, Yildizlar sahip, Yildizlar yeni, int hedefSure)
     {
         transform.SetAsLastSibling();
         gameObject.SetActive(true);
@@ -53,9 +54,10 @@ public class BitisKarti : MonoBehaviour
         bilgi.text = "Süre " + SureBicimi.Yaz(sure) + (eskiRekor > 0 ? "   ·   Rekor " + eskiRekor : "");
         toplam.text = "0";
         rekor.gameObject.SetActive(false);
+        yildizSirasi.Hazirla(hedefSure);
 
         StopAllCoroutines();
-        StartCoroutine(Oynat(Satirlar(puan), puan.Toplam, yeniRekor));
+        StartCoroutine(Oynat(Satirlar(puan), puan.Toplam, yeniRekor, sahip, yeni));
     }
 
     public void Gizle()
@@ -77,20 +79,22 @@ public class BitisKarti : MonoBehaviour
         Yazi(kart, "Tebrikler!", 76f, Renkler.Dogru, 0f, 690f, IcEn, TextAlignmentOptions.Center);
 
         resimAlani = ArayuzKurucu.Kutu("Resim", kart);
-        ArayuzKurucu.Ortala(resimAlani, 0f, 470f, ResimBoyu, ResimBoyu);
+        ArayuzKurucu.Ortala(resimAlani, 0f, 510f, ResimBoyu, ResimBoyu);
 
-        bilgi = Yazi(kart, "", 40f, Renkler.SolukYazi, 0f, 275f, IcEn, TextAlignmentOptions.Center);
+        yildizSirasi = new YildizSirasi(kart, 300f);
+
+        bilgi = Yazi(kart, "", 38f, Renkler.SolukYazi, 0f, 145f, IcEn, TextAlignmentOptions.Center);
 
         satirAlani = ArayuzKurucu.Kutu("Satirlar", kart);
         ArayuzKurucu.Doldur(satirAlani);
 
         var cizgi = ArayuzKurucu.Resim("Cizgi", kart, null, Renkler.BosKare);
-        ArayuzKurucu.Ortala(cizgi.rectTransform, 0f, -140f, IcEn, 4f);
-        Yazi(kart, "Toplam", 56f, Renkler.Yazi, 0f, -200f, IcEn, TextAlignmentOptions.Left);
-        toplam = Yazi(kart, "0", 64f, Renkler.Seri, 0f, -200f, IcEn, TextAlignmentOptions.Right);
+        ArayuzKurucu.Ortala(cizgi.rectTransform, 0f, -200f, IcEn, 4f);
+        Yazi(kart, "Toplam", 56f, Renkler.Yazi, 0f, -255f, IcEn, TextAlignmentOptions.Left);
+        toplam = Yazi(kart, "0", 64f, Renkler.Seri, 0f, -255f, IcEn, TextAlignmentOptions.Right);
         toplamZiplamasi = toplam.gameObject.AddComponent<Ziplama>();
 
-        rekor = Yazi(kart, "Yeni rekor!", 60f, Renkler.Seri, 0f, -320f, IcEn, TextAlignmentOptions.Center);
+        rekor = Yazi(kart, "Yeni rekor!", 56f, Renkler.Seri, 0f, -345f, IcEn, TextAlignmentOptions.Center);
         rekorEsnemesi = rekor.gameObject.AddComponent<Esneme>();
         rekorEsnemesi.enabled = false;
 
@@ -101,7 +105,7 @@ public class BitisKarti : MonoBehaviour
         devam.onClick.AddListener(() => DevamEdildi?.Invoke());
 
         Button album = ArayuzKurucu.Buton("KartAlbumButonu", kart, Renkler.BosKare);
-        ArayuzKurucu.Ortala((RectTransform)album.transform, 0f, -455f, 400f, 110f);
+        ArayuzKurucu.Ortala((RectTransform)album.transform, 0f, -470f, 400f, 110f);
         var albumYazisi = ArayuzKurucu.Yazi("Yazi", album.transform, "Albüm", 52f, Renkler.Yazi);
         ArayuzKurucu.Doldur(albumYazisi.rectTransform);
         album.onClick.AddListener(() => AlbumAcildi?.Invoke());
@@ -131,8 +135,11 @@ public class BitisKarti : MonoBehaviour
         return satirlar;
     }
 
-    private IEnumerator Oynat(List<(string ad, string deger, Color renk)> satirlar, int hedef, bool yeniRekor)
+    private IEnumerator Oynat(List<(string ad, string deger, Color renk)> satirlar, int hedef, bool yeniRekor,
+        Yildizlar sahip, Yildizlar yeni)
     {
+        yield return yildizSirasi.Doldur(sahip, yeni, titresim);
+
         foreach (Transform eski in satirAlani)
             Destroy(eski.gameObject);
 

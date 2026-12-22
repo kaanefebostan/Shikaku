@@ -35,11 +35,10 @@ public class DikdortgenGorunumu
 
     private void DogruKur(Dikdortgen d, BolumResmi resim)
     {
-        var maske = ArayuzKurucu.Resim("Mozaik", kap, SekilUretici.Dolu(), resim.BaskinRenk(d));
-        ArayuzKurucu.Doldur(maske.rectTransform);
-        maske.gameObject.AddComponent<Mask>();
+        var mozaik = ArayuzKurucu.Resim("Mozaik", kap, SekilUretici.Dolu(), resim.BaskinRenk(d));
+        ArayuzKurucu.Doldur(mozaik.rectTransform);
 
-        var isik = ArayuzKurucu.Resim("Flas", maske.transform, null, Color.white);
+        var isik = ArayuzKurucu.Resim("Flas", mozaik.transform, SekilUretici.Dolu(), Color.white);
         ArayuzKurucu.Doldur(isik.rectTransform);
         flas = isik.gameObject.AddComponent<BeyazFlas>();
         flas.Kur(isik);

@@ -4,8 +4,9 @@ public static class BulmacaDenetcisi
 {
     private const int EnKucukSayi = 2;
     private const int CozumSiniri = 2;
+    private const int IsaretsizKareKenari = 2;
 
-    public static bool UygunMu(Bulmaca bulmaca, int enAzZorluk)
+    public static bool UygunMu(Bulmaca bulmaca, int enAzZorluk, bool isaretsizKareGerekli = true)
     {
         foreach (Ipucu ipucu in bulmaca.Ipuclari)
         {
@@ -13,10 +14,24 @@ public static class BulmacaDenetcisi
                 return false;
         }
 
-        if (MantikOlcer.Zorluk(bulmaca) < enAzZorluk)
+        if (MantikOlcer.Zorluk(bulmaca, out List<Dikdortgen> cozum) < enAzZorluk)
+            return false;
+
+        if (isaretsizKareGerekli && !IsaretsizKareVar(bulmaca, cozum))
             return false;
 
         return KareGerekli(bulmaca) && GizlilerAcilir(bulmaca) && AcilincaTekCozum(bulmaca);
+    }
+
+    public static bool IsaretsizKareVar(Bulmaca bulmaca, List<Dikdortgen> cozum)
+    {
+        foreach (Dikdortgen d in cozum)
+        {
+            Ipucu ipucu = bulmaca.Icindekiler(d)[0];
+            if (d.KareMi && d.En == IsaretsizKareKenari && !ipucu.Kare && !ipucu.Gizli)
+                return true;
+        }
+        return false;
     }
 
     private static bool KareGerekli(Bulmaca bulmaca)

@@ -67,6 +67,11 @@ public static class ArayuzKurucu
         return yazi;
     }
 
+    public static void AltTuval(Component kutu)
+    {
+        kutu.gameObject.AddComponent<Canvas>();
+    }
+
     public static void Doldur(RectTransform kutu)
     {
         kutu.anchorMin = Vector2.zero;

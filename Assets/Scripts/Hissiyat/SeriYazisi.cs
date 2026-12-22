@@ -18,6 +18,7 @@ public class SeriYazisi
         this.olcu = olcu;
         katman = ArayuzKurucu.Kutu("SeriYazilari", tahta);
         ArayuzKurucu.Doldur(katman);
+        ArayuzKurucu.AltTuval(katman);
     }
 
     public void Goster(Dikdortgen d, int seri)

@@ -5,12 +5,30 @@ public static class MantikOlcer
     public const int Cozulemez = -1;
     private const int EnBuyukBoyut = 8;
 
+    private readonly struct Aday
+    {
+        public readonly ulong Maske;
+        public readonly Dikdortgen Alan;
+
+        public Aday(ulong maske, Dikdortgen alan)
+        {
+            Maske = maske;
+            Alan = alan;
+        }
+    }
+
     public static int Zorluk(Bulmaca bulmaca)
     {
+        return Zorluk(bulmaca, out _);
+    }
+
+    public static int Zorluk(Bulmaca bulmaca, out List<Dikdortgen> cozum)
+    {
+        cozum = null;
         if (bulmaca.Boyut > EnBuyukBoyut)
             return Cozulemez;
 
-        List<ulong>[] secenekler = Secenekler(bulmaca);
+        List<Aday>[] secenekler = Secenekler(bulmaca);
         int zorluk = 0;
         while (AcikVar(secenekler, out int acikAdedi))
         {
@@ -18,17 +36,25 @@ public static class MantikOlcer
             if (!Daralt(secenekler))
                 return Cozulemez;
         }
+
+        cozum = new List<Dikdortgen>();
+        foreach (List<Aday> liste in secenekler)
+        {
+            if (liste.Count == 0)
+                return Cozulemez;
+            cozum.Add(liste[0].Alan);
+        }
         return zorluk;
     }
 
-    private static List<ulong>[] Secenekler(Bulmaca bulmaca)
+    private static List<Aday>[] Secenekler(Bulmaca bulmaca)
     {
         int n = bulmaca.Boyut;
-        var secenekler = new List<ulong>[bulmaca.Ipuclari.Count];
+        var secenekler = new List<Aday>[bulmaca.Ipuclari.Count];
         for (int i = 0; i < secenekler.Length; i++)
         {
             Ipucu ipucu = bulmaca.Ipuclari[i];
-            secenekler[i] = new List<ulong>();
+            secenekler[i] = new List<Aday>();
             for (int x = 0; x < n; x++)
             for (int y = 0; y < n; y++)
             for (int en = 1; x + en <= n; en++)
@@ -36,16 +62,16 @@ public static class MantikOlcer
             {
                 var aday = new Dikdortgen(x, y, en, boy);
                 if (aday.Icerir(ipucu.X, ipucu.Y) && bulmaca.DogruMu(aday))
-                    secenekler[i].Add(Maske(aday, n));
+                    secenekler[i].Add(new Aday(Maske(aday, n), aday));
             }
         }
         return secenekler;
     }
 
-    private static bool AcikVar(List<ulong>[] secenekler, out int acikAdedi)
+    private static bool AcikVar(List<Aday>[] secenekler, out int acikAdedi)
     {
         acikAdedi = 0;
-        foreach (List<ulong> liste in secenekler)
+        foreach (List<Aday> liste in secenekler)
         {
             if (liste.Count > 1)
                 acikAdedi++;
@@ -53,7 +79,7 @@ public static class MantikOlcer
         return acikAdedi > 0;
     }
 
-    private static bool Daralt(List<ulong>[] secenekler)
+    private static bool Daralt(List<Aday>[] secenekler)
     {
         int adet = secenekler.Length;
         var kesin = new ulong[adet];
@@ -61,10 +87,10 @@ public static class MantikOlcer
         for (int i = 0; i < adet; i++)
         {
             kesin[i] = ulong.MaxValue;
-            foreach (ulong maske in secenekler[i])
+            foreach (Aday aday in secenekler[i])
             {
-                kesin[i] &= maske;
-                olasi[i] |= maske;
+                kesin[i] &= aday.Maske;
+                olasi[i] |= aday.Maske;
             }
         }
 
@@ -82,7 +108,7 @@ public static class MantikOlcer
             }
 
             ulong zorunlu = olasi[i] & ~digerleri;
-            int silinen = secenekler[i].RemoveAll(m => (m & yasak) != 0 || (m & zorunlu) != zorunlu);
+            int silinen = secenekler[i].RemoveAll(a => (a.Maske & yasak) != 0 || (a.Maske & zorunlu) != zorunlu);
             degisti |= silinen > 0;
         }
         return degisti;

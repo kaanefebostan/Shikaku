@@ -33,11 +33,11 @@ public static class BulmacaUretici
         if (kareSayisi > 0)
         {
             List<int> adaylar = KareAdaylari(parcalar);
-            if (adaylar.Count < Math.Min(EnAzKare, kareSayisi))
+            if (adaylar.Count < EnAzKare)
                 return null;
 
             Karistir(adaylar, rastgele);
-            for (int i = 0; i < Math.Min(kareSayisi, adaylar.Count); i++)
+            for (int i = 0; i < Math.Min(kareSayisi, adaylar.Count - 1); i++)
                 kareler.Add(adaylar[i]);
         }
 

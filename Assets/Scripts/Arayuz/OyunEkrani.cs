@@ -14,6 +14,8 @@ public class OyunEkrani
     private readonly TextMeshProUGUI aciklama;
     private readonly TextMeshProUGUI puanYazisi;
     private readonly TextMeshProUGUI sureYazisi;
+    private int gosterilenSaniye = -1;
+    private int hedefSure;
     private readonly Ziplama puanZiplamasi;
     private readonly GameObject tuvalObjesi;
 
@@ -33,6 +35,7 @@ public class OyunEkrani
 
         Tahta = ArayuzKurucu.Kutu("Tahta", tuval);
         ArayuzKurucu.Ortala(Tahta, 0f, 0f, TahtaBoyu, TahtaBoyu);
+        ArayuzKurucu.AltTuval(Tahta);
 
         baslik = ArayuzKurucu.Yazi("Baslik", tuval, "", 80f, Renkler.Yazi);
         ArayuzKurucu.Ortala(baslik.rectTransform, 0f, 640f, 1000f, 120f);
@@ -43,9 +46,11 @@ public class OyunEkrani
         puanYazisi = ArayuzKurucu.Yazi("Puan", tuval, "", 44f, Renkler.Seri);
         ArayuzKurucu.Ortala(puanYazisi.rectTransform, -190f, 548f, 280f, 60f);
         puanZiplamasi = puanYazisi.gameObject.AddComponent<Ziplama>();
+        ArayuzKurucu.AltTuval(puanYazisi);
 
         sureYazisi = ArayuzKurucu.Yazi("Sure", tuval, "", 44f, Renkler.SolukYazi);
-        ArayuzKurucu.Ortala(sureYazisi.rectTransform, 190f, 548f, 280f, 60f);
+        ArayuzKurucu.Ortala(sureYazisi.rectTransform, 170f, 548f, 380f, 60f);
+        ArayuzKurucu.AltTuval(sureYazisi);
 
         Button ayarlar = AyarlarButonu.Kur(tuval, ayarlarIkonu);
         ((RectTransform)ayarlar.transform).anchoredPosition = new Vector2(440f, 640f);
@@ -70,8 +75,10 @@ public class OyunEkrani
 
     public Transform Kok => tuvalObjesi.transform;
 
-    public void BolumuHazirla(int bolumNo)
+    public void BolumuHazirla(int bolumNo, int yeniHedefSure)
     {
+        hedefSure = yeniHedefSure;
+        gosterilenSaniye = -1;
         foreach (Transform eski in Tahta)
             UnityEngine.Object.Destroy(eski.gameObject);
 
@@ -91,7 +98,12 @@ public class OyunEkrani
 
     public void SureyiGoster(float saniye)
     {
-        sureYazisi.text = SureBicimi.Yaz(saniye);
+        int tamSaniye = Mathf.FloorToInt(saniye);
+        if (tamSaniye == gosterilenSaniye)
+            return;
+
+        gosterilenSaniye = tamSaniye;
+        sureYazisi.text = HedefliSure.Yaz(saniye, hedefSure);
     }
 
     public void KazanmayiGoster()

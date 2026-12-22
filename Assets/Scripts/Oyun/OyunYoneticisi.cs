@@ -40,6 +40,8 @@ public class OyunYoneticisi : MonoBehaviour
     private BitisPuani bitisPuani;
     private int eskiRekor;
     private bool yeniRekor;
+    private Yildizlar sahipYildizlar;
+    private Yildizlar yeniYildizlar;
     private AlbumEkrani album;
     private BolumSecmeEkrani bolumler;
 
@@ -131,7 +133,7 @@ public class OyunYoneticisi : MonoBehaviour
         ayarlar.Kapandi += AyarlarKapandi;
         kuralKarti = new YeniKuralKarti(titresim);
         kuralKarti.Kapandi += KuralKartiKapandi;
-        if (Application.isEditor || !titresim.TelefondaVar)
+        if (Application.isEditor)
             TitresimGostergesi.Kur(ekran.Tahta.parent, titresim);
 
         sallanma = ekran.Tahta.gameObject.AddComponent<Sallanma>();
@@ -187,7 +189,8 @@ public class OyunYoneticisi : MonoBehaviour
     {
         kutlamaBitti = true;
         ekran.KazanmayiGoster();
-        bitisKarti.Goster(bitisPuani, sayac.Sure, eskiRekor, yeniRekor, resim, bulmaca.Sekil);
+        bitisKarti.Goster(bitisPuani, sayac.Sure, eskiRekor, yeniRekor, resim, bulmaca.Sekil,
+            sahipYildizlar, yeniYildizlar, YildizHesabi.HedefSure(bulmaca.Sekil.HucreSayisi));
     }
 
     private void AyarlariAc()
@@ -219,7 +222,7 @@ public class OyunYoneticisi : MonoBehaviour
         durum = new TahtaDurumu(bulmaca);
         seri = new SeriSayaci();
         gizliler = new GizliSayilar(bulmaca);
-        ekran.BolumuHazirla(sira + 1);
+        ekran.BolumuHazirla(sira + 1, YildizHesabi.HedefSure(bulmaca.Sekil.HucreSayisi));
         sayac.Sifirla();
         bitisKarti.Gizle();
 
@@ -372,6 +375,9 @@ public class OyunYoneticisi : MonoBehaviour
             eskiRekor = RekorKaydi.Al(bolumSirasi);
             yeniRekor = RekorKaydi.Dene(bolumSirasi, bitisPuani.Toplam);
             IlerlemeKaydi.Bitir(bolumSirasi);
+            Yildizlar kazanilan = YildizHesabi.Hesapla(bitisPuani.Hatasiz, sayac.Sure, bulmaca.Sekil.HucreSayisi);
+            yeniYildizlar = YildizKaydi.Ekle(bolumSirasi, kazanilan);
+            sahipYildizlar = YildizKaydi.Al(bolumSirasi);
             bolumBitti = true;
             kontrol.enabled = false;
             kutlama.Oynat(bitisResmi, isikDalgasi, KutlamaBitti);

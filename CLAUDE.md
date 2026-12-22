@@ -78,6 +78,8 @@ bulmaca üretici, çözücü, kurallar, puan, titreşim, efektler, albüm.
 - **Kare sayı (turuncu, çerçeveli):** Dikdörtgen kare olmak zorunda. Bir tahtada en fazla 3 tane. 8. bölümde başlar.
   - Kare olmayan seçimde etiket kırmızı "kare olmalı" der. 7-8'lik tahtalarda 3×3 (9) kare de olabilir.
   - Kareli bölümde turuncu işaretler olmadan bulmacanın çözümü tek olmamalı, yani kural gerçekten işe yaramalı.
+  - Kareli bölümde tahtadaki karelerin hepsi turuncu olmaz, en az biri işaretsiz kalır.
+  - 8. bölümden itibaren her bölümün çözümünde en az bir işaretsiz 2×2 olur. Böylece oyuncu "turuncu değilse kare değildir" diye kestiremez.
 - **"?" sayı (mor):** Sayısı gizli. Etrafındaki halka, oyuncu yeni doğru dikdörtgen tamamladıkça dolar.
   - Eşik: `max(2, round(sayıAdedi × (0.35 + 0.2 × sıra)))`. Sıra, o tahtadaki kaçıncı "?" olduğu (0'dan başlar).
   - Halka dolunca sayı açılır.
@@ -111,6 +113,13 @@ bulmaca üretici, çözücü, kurallar, puan, titreşim, efektler, albüm.
   - Hatasız: +100
 - Her bölümün rekoru kaydedilir. Bitiş kartında puanın dökümü gösterilir.
 
+### Yıldızlar
+- Her bölümde 3 ayrı yıldız: bitir, hatasız (hiç kırmızı dikdörtgen yok), hedef sürenin altında bitir.
+- Hedef süre: `round(hücreSayısı × 1.5)` saniye (`YildizHesabi`). Oyun sırasında süre yazısının yanında "/ 0:38" görünür, süre geçince üstü çizilir.
+- Yıldızlar ayrı ayrı kaydedilir: farklı oyunlarda kazanılanlar birikir.
+- Bitiş kartında yıldızlar birer birer dolar, yeni kazanılan parlar ve titreşir. Bölümler ekranında her kutuda 3 küçük yıldız, başlangıç ekranında toplam yıldız rozeti.
+- Yıldız ikonu şimdilik koddan çizilen geçici şekil, ekip çizecek.
+
 ### Albüm
 - Açılan resimler albümde toplanır. Bir resme dokununca o bölüm tekrar oynanır.
 - Albüme başlangıç ekranından ve bitiş kartından girilir. Toplam bölüm sayısı gösterilmez: sadece bitirilen resimler ve sıradaki bölümün kilitli silueti, üstte "n resim".
@@ -119,7 +128,7 @@ bulmaca üretici, çözücü, kurallar, puan, titreşim, efektler, albüm.
 ### Bölümler ve sonsuz bölüm
 - Başlangıç ekranında "Bölümler" ekranı: açılan bölümler (bitenlerde rekor), turuncu sıradaki bölüm ve sonrasında 8 kilitli kutu. Toplam sayı yok.
 - İlk 30 bölüm `BolumListesi` içinde elle seçilmiş. 31. bölümden sonrası `SonsuzBolumler` ile bölüm numarasından üretilir: her cihazda aynı.
-- Üretilen bölüm `BulmacaDenetcisi` kontrolünden geçmeli: tek çözüm, "1" yok, tahminsiz çözülür, zorluk en az 28 (`MantikOlcer`), kare kuralı işe yarar, "?" halkası dolabilir.
+- Üretilen bölüm `BulmacaDenetcisi` kontrolünden geçmeli: tek çözüm, "1" yok, tahminsiz çözülür, zorluk en az 28 (`MantikOlcer`), işaretsiz 2×2 var, kare kuralı işe yarar, "?" halkası dolabilir.
 - Sıradaki bölüm oyuncu oynarken arka planda hazırlanır, takılma olmaz.
 - İleride: resimler temalara ayrılır (Deniz, Şehir, Uzay), bir temadaki 10 resim tamamlanınca büyük bir poster açılır.
 

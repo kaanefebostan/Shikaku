@@ -1,4 +1,5 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -13,6 +14,7 @@ public class BaslangicEkrani
     private const float KucukButonBoyu = 140f;
 
     private readonly GameObject tuval;
+    private readonly TextMeshProUGUI yildizSayisi;
 
     public event Action OynaBasildi;
     public event Action AlbumBasildi;
@@ -40,16 +42,37 @@ public class BaslangicEkrani
         OynaButonuKur(ust, oynaGorseli);
         KucukButon(ust, "BolumlerButonu", "Bölümler", -KucukButonX, () => BolumlerBasildi?.Invoke());
         KucukButon(ust, "AlbumButonu", "Albüm", KucukButonX, () => AlbumBasildi?.Invoke());
+        yildizSayisi = YildizRozeti(ust);
+        YildizlariYaz();
     }
 
     public void Goster()
     {
+        YildizlariYaz();
         tuval.SetActive(true);
     }
 
     public void Gizle()
     {
         tuval.SetActive(false);
+    }
+
+    private static TextMeshProUGUI YildizRozeti(Transform ust)
+    {
+        var rozet = ArayuzKurucu.Resim("YildizRozeti", ust, SekilUretici.Dolu(), Renkler.Panel).rectTransform;
+        ArayuzKurucu.Ortala(rozet, 380f, 860f, 240f, 100f);
+
+        var yildiz = ArayuzKurucu.Resim("Yildiz", rozet, YildizSekli.Al(), Renkler.Seri);
+        ArayuzKurucu.Ortala(yildiz.rectTransform, -62f, 2f, 70f, 70f);
+
+        TextMeshProUGUI sayi = ArayuzKurucu.Yazi("Sayi", rozet, "", 56f, Renkler.Yazi);
+        ArayuzKurucu.Ortala(sayi.rectTransform, 30f, 0f, 130f, 90f);
+        return sayi;
+    }
+
+    private void YildizlariYaz()
+    {
+        yildizSayisi.text = YildizKaydi.Toplam().ToString();
     }
 
     private static void KucukButon(Transform ust, string ad, string metin, float x, Action basildi)

@@ -22,6 +22,7 @@ public class ParcacikSacici
         katman = ArayuzKurucu.Kutu("Parcaciklar", tahta).gameObject.AddComponent<ParcacikKatmani>();
         katman.Kur(SekilUretici.Daire().texture, Yercekimi, 1f);
         ArayuzKurucu.Doldur(katman.rectTransform);
+        ArayuzKurucu.AltTuval(katman);
     }
 
     public void Sac(Dikdortgen d, int adet)

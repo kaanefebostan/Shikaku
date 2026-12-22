@@ -24,6 +24,7 @@ public class SecimCizici
 
         katman = ArayuzKurucu.Kutu("Secim", tahta);
         ArayuzKurucu.Doldur(katman);
+        ArayuzKurucu.AltTuval(katman);
 
         zemin = ArayuzKurucu.Resim("Zemin", katman, SekilUretici.Dolu(), Color.white);
         kenar = ArayuzKurucu.Resim("Kenar", katman, SekilUretici.Cerceve(), Color.white);

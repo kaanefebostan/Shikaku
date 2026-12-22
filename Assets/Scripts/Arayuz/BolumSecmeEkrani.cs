@@ -36,7 +36,7 @@ public class BolumSecmeEkrani
             float x = (sira % Sutun - (Sutun - 1) / 2f) * adim;
             float y = -(sira / Sutun) * adim - BolumKutusu.Boyut / 2f;
             BolumKutusu.Kur(alan.Icerik, new Vector2(x, y), sira, sira <= enIleri, sira == enIleri,
-                IlerlemeKaydi.BittiMi(sira), RekorKaydi.Al(sira), () => BolumSecildi?.Invoke(secilen));
+                IlerlemeKaydi.BittiMi(sira), YildizKaydi.Al(sira), () => BolumSecildi?.Invoke(secilen));
         }
 
         tuval.SetActive(true);

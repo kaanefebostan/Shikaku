@@ -30,6 +30,7 @@ public class Konfeti
         katman = ArayuzKurucu.Kutu("Konfeti", ust).gameObject.AddComponent<ParcacikKatmani>();
         katman.Kur(Texture2D.whiteTexture, Yercekimi, EnOrani);
         ArayuzKurucu.Doldur(katman.rectTransform);
+        ArayuzKurucu.AltTuval(katman);
     }
 
     public void Patlat()

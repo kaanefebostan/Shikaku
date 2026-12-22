@@ -6,6 +6,7 @@ public class BitisPuani
     public readonly int SureBonusu;
     public readonly int HatasizBonusu;
 
+    public bool Hatasiz => HatasizBonusu > 0;
     public int Toplam => Taban + SeriBonusu - Ceza + SureBonusu + HatasizBonusu;
 
     public BitisPuani(int taban, int seriBonusu, int ceza, int sureBonusu, int hatasizBonusu)
