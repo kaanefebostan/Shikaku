@@ -68,12 +68,12 @@ public class OyunEkrani
         tuvalObjesi.SetActive(false);
     }
 
-    public void BolumuHazirla(int bolumNo, int bolumSayisi)
+    public void BolumuHazirla(int bolumNo)
     {
         foreach (Transform eski in Tahta)
             UnityEngine.Object.Destroy(eski.gameObject);
 
-        baslik.text = "Bölüm " + bolumNo + " / " + bolumSayisi;
+        baslik.text = "Bölüm " + bolumNo;
         baslik.color = Renkler.Yazi;
         aciklama.text = OynanisMetni;
         devamButonu.gameObject.SetActive(false);

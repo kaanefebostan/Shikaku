@@ -71,8 +71,8 @@ bulmaca üretici, çözücü, kurallar, puan, titreşim, efektler, albüm.
 
 ### Fark: hissiyat ve resim açma
 - Oyun metroda, sessizde oynanacak. Tatmini **görsel ve titreşim** verir, ses sadece ek.
-- Her doğru dikdörtgen arkasındaki pixel art resmin o parçasını açar.
-- Bölüm bitince resim tamamen açılır ve albüme eklenir. Şekilli bölümlerde resim tahtanın şeklinin içinde kalır.
+- Mozaik: her doğru dikdörtgen, resmin o bölgesinde en çok kullanılan renkle (çok koyuysa biraz aydınlatılmış) tek renk dolar. Oynarken tahta resmin renkli bir taslağına döner.
+- Gerçek pixel art resim sadece bölüm bitince ışık dalgasıyla açılır ve albüme eklenir. Şekilli bölümlerde resim tahtanın şeklinin içinde kalır.
 
 ### Ek kurallar (bölümlerle sırayla gelir)
 - **Kare sayı (turuncu, çerçeveli):** Dikdörtgen kare olmak zorunda. Bir tahtada en fazla 3 tane. 8. bölümde başlar.
@@ -91,7 +91,7 @@ bulmaca üretici, çözücü, kurallar, puan, titreşim, efektler, albüm.
 
 ### Hissiyat (juice)
 - **Çizerken:** Alan değiştikçe hafif "tık" titreşimi. Alan sayıya eşit olunca sayı yeşil parlar ve "4 / 4" etiketi çıkar.
-- **Doğru:** Resim parçası açılır, dikdörtgen esner, beyaz flaş çıkar, resmin renklerinde parçacıklar saçılır, tahta hafif sallanır.
+- **Doğru:** Dikdörtgen mozaik rengiyle dolar, dikdörtgen esner, beyaz flaş çıkar, resmin renklerinde parçacıklar saçılır, tahta hafif sallanır.
 - **Yanlış:** Kırmızı kesik çerçeve ve iki kısa titreşim.
 - **Seri:** "3 seri!" yazısı çıkar, seri büyüdükçe efektler de büyür.
 - **Bitiş:** Çizgiler kaybolur, ışık dalgası çapraz geçer, konfeti patlar, uzun titreşim serisi gelir, sonuç kartı açılır.

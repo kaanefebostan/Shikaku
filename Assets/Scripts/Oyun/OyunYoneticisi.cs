@@ -153,7 +153,7 @@ public class OyunYoneticisi : MonoBehaviour
         durum = new TahtaDurumu(bulmaca);
         seri = new SeriSayaci();
         gizliler = new GizliSayilar(bulmaca);
-        ekran.BolumuHazirla(sira + 1, BolumListesi.Hepsi.Count);
+        ekran.BolumuHazirla(sira + 1);
 
         resim?.Temizle();
         resim = new BolumResmi(HazirResim(sira), bolum);

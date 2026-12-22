@@ -35,17 +35,9 @@ public class DikdortgenGorunumu
 
     private void DogruKur(Dikdortgen d, BolumResmi resim)
     {
-        var maske = ArayuzKurucu.Resim("Maske", kap, SekilUretici.Dolu(), Color.white);
+        var maske = ArayuzKurucu.Resim("Mozaik", kap, SekilUretici.Dolu(), resim.BaskinRenk(d));
         ArayuzKurucu.Doldur(maske.rectTransform);
-        maske.gameObject.AddComponent<Mask>().showMaskGraphic = false;
-
-        var parca = ArayuzKurucu.Kutu("Resim", maske.transform).gameObject.AddComponent<RawImage>();
-        parca.texture = resim.Doku;
-        parca.uvRect = resim.Parca(d);
-        parca.raycastTarget = false;
-        ArayuzKurucu.Doldur(parca.rectTransform);
-        parca.rectTransform.offsetMin = Vector2.one * -Bosluk;
-        parca.rectTransform.offsetMax = Vector2.one * Bosluk;
+        maske.gameObject.AddComponent<Mask>();
 
         var isik = ArayuzKurucu.Resim("Flas", maske.transform, null, Color.white);
         ArayuzKurucu.Doldur(isik.rectTransform);
