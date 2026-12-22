@@ -96,7 +96,7 @@ public class TahtaKontrol : MonoBehaviour
         ciziyor = false;
         SecimKapandi?.Invoke();
 
-        if (secimDegisti)
+        if (secimDegisti && secim.Alan > 1)
             SecimBitti?.Invoke(secim);
         else if (!parmakAyrildi)
             HucreyeDokunuldu?.Invoke(baslangic);
