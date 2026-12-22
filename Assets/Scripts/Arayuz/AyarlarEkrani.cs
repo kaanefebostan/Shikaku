@@ -34,6 +34,8 @@ public class AyarlarEkrani
     private readonly AcmaAnahtari[] anahtarlar = new AcmaAnahtari[Turler.Length];
     private readonly TextMeshProUGUI[] turYazilari = new TextMeshProUGUI[Turler.Length];
     private int seviye;
+    private AcmaAnahtari sesAnahtari;
+    private TextMeshProUGUI sesYazisi;
 
     public event Action Kapandi;
 
@@ -65,12 +67,13 @@ public class AyarlarEkrani
         Yazi(kart, "Titreşimler", 48f, Renkler.Yazi, 0f, 290f, IcEn, TextAlignmentOptions.Center);
         for (int i = 0; i < Turler.Length; i++)
             SatirKur(kart, i, IlkSatirY - i * SatirAraligi);
+        SesSatiriKur(kart, IlkSatirY - Turler.Length * SatirAraligi);
 
-        Yazi(kart, NotMetni(), 34f, Renkler.SolukYazi, 0f, -500f, IcEn, TextAlignmentOptions.Center)
-            .rectTransform.sizeDelta = new Vector2(IcEn, 130f);
+        Yazi(kart, NotMetni(), 30f, Renkler.SolukYazi, 0f, -585f, IcEn, TextAlignmentOptions.Center)
+            .rectTransform.sizeDelta = new Vector2(IcEn, 100f);
 
         Button tamam = ArayuzKurucu.Buton("Tamam", kart, Renkler.Dogru);
-        ArayuzKurucu.Ortala((RectTransform)tamam.transform, 0f, -680f, 520f, 160f);
+        ArayuzKurucu.Ortala((RectTransform)tamam.transform, 0f, -715f, 520f, 140f);
         ArayuzKurucu.Doldur(ArayuzKurucu.Yazi("Yazi", tamam.transform, "Tamam", 60f, Renkler.ButonYazisi).rectTransform);
         tamam.onClick.AddListener(Kapat);
 
@@ -82,6 +85,7 @@ public class AyarlarEkrani
         seviye = Mathf.RoundToInt(titresim.Siddet * SiddetGostergesi.ParcaSayisi);
         for (int i = 0; i < Turler.Length; i++)
             TuruGoster(i, titresim.TurAcik(Turler[i].tur));
+        SesiGoster(AyarKaydi.SesAcik);
         Yenile();
         tuval.SetActive(true);
     }
@@ -114,6 +118,25 @@ public class AyarlarEkrani
             if (acik)
                 titresim.Titret(tur);
         };
+    }
+
+    private void SesSatiriKur(Transform kart, float y)
+    {
+        sesYazisi = Yazi(kart, "Ses", 46f, Renkler.Yazi, -IcEn / 4f - 60f, y, IcEn / 2f - 120f, TextAlignmentOptions.Left);
+        sesAnahtari = new AcmaAnahtari("Anahtar Ses", kart, AnahtarX, y);
+        sesAnahtari.Degisti += acik =>
+        {
+            AyarKaydi.SesAcik = acik;
+            SesiGoster(acik);
+            if (acik)
+                titresim.Titret(TitresimTuru.Dogru);
+        };
+    }
+
+    private void SesiGoster(bool acik)
+    {
+        sesAnahtari.Ayarla(acik);
+        sesYazisi.color = acik ? Renkler.Yazi : Renkler.SolukYazi;
     }
 
     private void TuruGoster(int sira, bool acik)

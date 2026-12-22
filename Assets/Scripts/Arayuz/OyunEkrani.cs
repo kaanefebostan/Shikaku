@@ -29,6 +29,7 @@ public class OyunEkrani
         ArayuzKurucu.OlaySistemi();
         Transform tuval = ArayuzKurucu.Tuval("Tuval").transform;
         tuvalObjesi = tuval.gameObject;
+        SolarakGiris.Ekle(tuvalObjesi);
 
         var arkaPlan = ArayuzKurucu.Resim("ArkaPlan", tuval, null, Renkler.ArkaPlan);
         ArayuzKurucu.Doldur(arkaPlan.rectTransform);
@@ -59,6 +60,7 @@ public class OyunEkrani
         Button geri = OkButonu.Kur("GeriButonu", tuval, false, UstButonBoyu, Renkler.Panel);
         ((RectTransform)geri.transform).anchoredPosition = new Vector2(-440f, 640f);
         geri.onClick.AddListener(() => GeriBasildi?.Invoke());
+        GuvenliAlan.Uygula(tuval);
     }
 
     public bool Gorunur => tuvalObjesi.activeSelf;

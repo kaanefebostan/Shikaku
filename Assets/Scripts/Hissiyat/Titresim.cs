@@ -13,6 +13,7 @@ public class Titresim
     public bool GucAyarlanabilir => android.GucAyarlanabilir;
 
     public event Action<TitresimTuru, float> Titredi;
+    public event Action<TitresimTuru> Istendi;
 
     public bool TurAcik(TitresimTuru tur)
     {
@@ -29,6 +30,7 @@ public class Titresim
 
     public void Titret(TitresimTuru tur)
     {
+        Istendi?.Invoke(tur);
         if (TurAcik(tur))
             Dene(tur);
     }

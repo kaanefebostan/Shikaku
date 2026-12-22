@@ -31,6 +31,14 @@ public class SayiCizici
         VurguyuKaldir();
     }
 
+    public List<(RectTransform kutu, int sira)> GirisParcalari()
+    {
+        var liste = new List<(RectTransform, int)>();
+        foreach (var cift in gorunumler)
+            liste.Add((cift.Value.Kok, cift.Key.X + cift.Key.Y));
+        return liste;
+    }
+
     public void HalkalariDoldur(GizliSayilar gizliler, int dogruAdedi)
     {
         foreach (var cift in gorunumler)

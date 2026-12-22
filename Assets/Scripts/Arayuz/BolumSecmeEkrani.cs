@@ -20,6 +20,7 @@ public class BolumSecmeEkrani
     {
         tuval = TamEkran.Kur("BolumlerTuvali", "Bölümler", EnUstSira, "BolumlerGeri", Kapat);
         alan = new KaydirmaliAlan(tuval.transform, TamEkran.AlanY, TamEkran.AlanEni, TamEkran.AlanBoyu);
+        GuvenliAlan.Uygula(tuval.transform);
         tuval.SetActive(false);
     }
 

@@ -10,6 +10,11 @@ public class OyunYoneticisi : MonoBehaviour
     [SerializeField] private Sprite oynaButonu;
     [SerializeField] private Sprite ayarlarIkonu;
     [SerializeField] private Texture2D[] bolumResimleri = new Texture2D[0];
+    [SerializeField] private AudioClip tikSesi;
+    [SerializeField] private AudioClip eslesmeSesi;
+    [SerializeField] private AudioClip dogruSesi;
+    [SerializeField] private AudioClip yanlisSesi;
+    [SerializeField] private AudioClip bitisSesi;
 
     private int bolumSirasi;
     private Bulmaca bulmaca;
@@ -35,6 +40,7 @@ public class OyunYoneticisi : MonoBehaviour
     private bool kutlamaBitti;
     private Sallanma sallanma;
     private HamleEfektleri efektler;
+    private GirisDalgasi girisDalgasi;
     private BolumSayaci sayac;
     private BitisKarti bitisKarti;
     private BitisPuani bitisPuani;
@@ -48,6 +54,8 @@ public class OyunYoneticisi : MonoBehaviour
     private void Awake()
     {
         Application.targetFrameRate = HedefKareHizi;
+        if (Camera.main != null)
+            Camera.main.backgroundColor = Renkler.ArkaPlan;
     }
 
     private void OnEnable()
@@ -69,6 +77,8 @@ public class OyunYoneticisi : MonoBehaviour
     {
         titresim = new Titresim();
         AyarKaydi.TitresimiYukle(titresim);
+        gameObject.AddComponent<SesCalici>().Kur(titresim,
+            new[] { tikSesi, eslesmeSesi, dogruSesi, yanlisSesi, bitisSesi });
 
         baslangic = new BaslangicEkrani(oynaButonu);
         baslangic.OynaBasildi += OyunuBaslat;
@@ -137,6 +147,7 @@ public class OyunYoneticisi : MonoBehaviour
             TitresimGostergesi.Kur(ekran.Tahta.parent, titresim);
 
         sallanma = ekran.Tahta.gameObject.AddComponent<Sallanma>();
+        girisDalgasi = ekran.Tahta.gameObject.AddComponent<GirisDalgasi>();
         kutlama = ekran.Tahta.gameObject.AddComponent<BitisKutlamasi>();
         kutlama.Kur(sallanma, new Konfeti(ekran.Tahta.parent), titresim);
         bitisKarti = BitisKarti.Kur(ekran.Kok, titresim);
@@ -230,10 +241,11 @@ public class OyunYoneticisi : MonoBehaviour
         resim = new BolumResmi(HazirResim(sira), bolum);
 
         var olcu = new IzgaraOlcusu(ekran.Tahta, bulmaca.Boyut);
-        new IzgaraCizici(ekran.Tahta, olcu, bulmaca.Sekil);
+        var izgara = new IzgaraCizici(ekran.Tahta, olcu, bulmaca.Sekil);
         dikdortgenCizici = new DikdortgenCizici(ekran.Tahta, olcu, bulmaca, resim);
         sayiCizici = new SayiCizici(ekran.Tahta, olcu, bulmaca);
         sayiCizici.HalkalariDoldur(gizliler, 0);
+        girisDalgasi.Oynat(izgara.Hucreler, sayiCizici.GirisParcalari());
         secimCizici = new SecimCizici(ekran.Tahta, olcu, bulmaca);
         bitisResmi = new BitisResmi(ekran.Tahta, bulmaca.Sekil, resim);
         isikDalgasi = ArayuzKurucu.Kutu("IsikDalgasi", ekran.Tahta).gameObject.AddComponent<IsikDalgasi>();

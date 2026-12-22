@@ -27,6 +27,8 @@ public class SayiGorunumu
     private readonly TextMeshProUGUI yazi;
     private bool gizli;
 
+    public RectTransform Kok => kap;
+
     public SayiGorunumu(RectTransform katman, IzgaraOlcusu olcu, Ipucu ipucu)
     {
         this.ipucu = ipucu;

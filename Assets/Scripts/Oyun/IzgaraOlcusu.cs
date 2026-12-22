@@ -19,12 +19,18 @@ public class IzgaraOlcusu
         kutu.anchorMin = new Vector2(0f, 1f);
         kutu.anchorMax = new Vector2(0f, 1f);
         kutu.pivot = new Vector2(0.5f, 0.5f);
-        kutu.anchoredPosition = new Vector2(
-            (alan.X + alan.En / 2f) * HucreBoyu,
-            -(alan.Y + alan.Boy / 2f) * HucreBoyu);
-        kutu.sizeDelta = new Vector2(
-            alan.En * HucreBoyu - 2f * bosluk,
-            alan.Boy * HucreBoyu - 2f * bosluk);
+        kutu.anchoredPosition = Konum(alan);
+        kutu.sizeDelta = Olcu(alan, bosluk);
+    }
+
+    public Vector2 Konum(Dikdortgen alan)
+    {
+        return new Vector2((alan.X + alan.En / 2f) * HucreBoyu, -(alan.Y + alan.Boy / 2f) * HucreBoyu);
+    }
+
+    public Vector2 Olcu(Dikdortgen alan, float bosluk)
+    {
+        return new Vector2(alan.En * HucreBoyu - 2f * bosluk, alan.Boy * HucreBoyu - 2f * bosluk);
     }
 
     public Vector2 Merkez(Dikdortgen d)

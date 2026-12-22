@@ -14,6 +14,7 @@ public static class TamEkran
         Canvas kanvas = ArayuzKurucu.Tuval(ad);
         kanvas.sortingOrder = sira;
         GameObject tuval = kanvas.gameObject;
+        SolarakGiris.Ekle(tuval);
 
         var arkaPlan = ArayuzKurucu.Resim("ArkaPlan", tuval.transform, null, Renkler.ArkaPlan);
         arkaPlan.raycastTarget = true;

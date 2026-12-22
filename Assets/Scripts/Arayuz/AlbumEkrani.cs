@@ -27,6 +27,7 @@ public class AlbumEkrani
         sayiYazisi = ArayuzKurucu.Yazi("Sayi", tuval.transform, "", 42f, Renkler.SolukYazi);
         ArayuzKurucu.Ortala(sayiYazisi.rectTransform, 0f, 710f, 600f, 60f);
         alan = new KaydirmaliAlan(tuval.transform, TamEkran.AlanY, TamEkran.AlanEni, TamEkran.AlanBoyu);
+        GuvenliAlan.Uygula(tuval.transform);
         tuval.SetActive(false);
     }
 

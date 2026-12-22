@@ -24,6 +24,7 @@ public class BaslangicEkrani
     {
         ArayuzKurucu.OlaySistemi();
         tuval = ArayuzKurucu.Tuval("BaslangicTuvali").gameObject;
+        SolarakGiris.Ekle(tuval);
         Transform ust = tuval.transform;
 
         var arkaPlan = ArayuzKurucu.Resim("ArkaPlan", ust, null, Renkler.ArkaPlan);
@@ -44,6 +45,7 @@ public class BaslangicEkrani
         KucukButon(ust, "AlbumButonu", "Albüm", KucukButonX, () => AlbumBasildi?.Invoke());
         yildizSayisi = YildizRozeti(ust);
         YildizlariYaz();
+        GuvenliAlan.Uygula(ust);
     }
 
     public void Goster()

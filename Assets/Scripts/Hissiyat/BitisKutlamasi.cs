@@ -8,6 +8,8 @@ public class BitisKutlamasi : MonoBehaviour
     private const float KonfetiGecikmesi = 0.15f;
     private const float SonucGecikmesi = 1.75f;
     private const float Sarsinti = 20f;
+    private const float Duraklama = 0.12f;
+    private const float DurakHizi = 0.05f;
 
     private Sallanma sallanma;
     private Konfeti konfeti;
@@ -20,6 +22,11 @@ public class BitisKutlamasi : MonoBehaviour
         titresim = yeniTitresim;
     }
 
+    private void OnDisable()
+    {
+        Time.timeScale = 1f;
+    }
+
     public void Oynat(BitisResmi resim, IsikDalgasi dalga, Action bitince)
     {
         StartCoroutine(Sira(resim, dalga, bitince));
@@ -27,6 +34,10 @@ public class BitisKutlamasi : MonoBehaviour
 
     private IEnumerator Sira(BitisResmi resim, IsikDalgasi dalga, Action bitince)
     {
+        Time.timeScale = DurakHizi;
+        yield return new WaitForSecondsRealtime(Duraklama);
+        Time.timeScale = 1f;
+
         dalga.Oynat();
         yield return new WaitForSeconds(ResimGecikmesi);
         resim.Ac();

@@ -96,7 +96,10 @@ bulmaca üretici, çözücü, kurallar, puan, titreşim, efektler, albüm.
 - **Doğru:** Dikdörtgen mozaik rengiyle dolar, dikdörtgen esner, beyaz flaş çıkar, resmin renklerinde parçacıklar saçılır, tahta hafif sallanır.
 - **Yanlış:** Kırmızı kesik çerçeve ve iki kısa titreşim.
 - **Seri:** "3 seri!" yazısı çıkar, seri büyüdükçe efektler de büyür.
-- **Bitiş:** Çizgiler kaybolur, ışık dalgası çapraz geçer, konfeti patlar, uzun titreşim serisi gelir, sonuç kartı açılır.
+- **Bitiş:** Son hamlede oyun 0,12 saniye neredeyse durur (hit-stop), sonra çizgiler kaybolur, ışık dalgası çapraz geçer, konfeti patlar, uzun titreşim serisi gelir, sonuç kartı açılır.
+- **Cila:** Seçim kutusu parmağı yumuşak kayarak takip eder. Silinen dikdörtgen küçülüp solar. Bölüm açılınca hücreler köşeden dalga gibi belirir, sayılar en son zıplar. Ekranlar solarak açılır.
+- **Güvenli alan:** Ana ekranların içeriği `GuvenliAlan` ile telefonun çentik ve kamera deliği dışındaki alana yerleşir.
+- **Ses:** Titreşimle aynı anlarda (tık, eşleşme, doğru, yanlış, bitiş) çalar. Ses dosyalarını ekip koyar (`OyunYoneticisi` alanları). Ayarlarda açma/kapama, varsayılan kapalı.
 
 ### Titreşim
 - Türler: tık, eşleşme, doğru, yanlış, bitiş.

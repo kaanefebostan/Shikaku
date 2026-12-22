@@ -30,7 +30,8 @@ public class DikdortgenGorunumu
 
     public void Sil()
     {
-        Object.Destroy(kap.gameObject);
+        esneme.enabled = false;
+        Kaybolma.Baslat(kap.gameObject);
     }
 
     private void DogruKur(Dikdortgen d, BolumResmi resim)

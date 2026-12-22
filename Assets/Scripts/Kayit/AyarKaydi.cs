@@ -5,6 +5,17 @@ public static class AyarKaydi
 {
     private const string TitresimAnahtari = "titresimSiddeti";
     private const string TurAnahtari = "titresimAcik_";
+    private const string SesAnahtari = "sesAcik";
+
+    public static bool SesAcik
+    {
+        get => PlayerPrefs.GetInt(SesAnahtari, 0) == 1;
+        set
+        {
+            PlayerPrefs.SetInt(SesAnahtari, value ? 1 : 0);
+            PlayerPrefs.Save();
+        }
+    }
 
     public static float TitresimSiddeti
     {
