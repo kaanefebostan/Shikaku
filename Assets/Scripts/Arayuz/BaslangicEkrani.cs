@@ -8,11 +8,15 @@ public class BaslangicEkrani
     private const float ButonEni = 600f;
     private const float ButonBoyu = 200f;
     private const float YaziKaymasi = 4f;
+    private const float KucukButonX = 210f;
+    private const float KucukButonEni = 380f;
+    private const float KucukButonBoyu = 140f;
 
     private readonly GameObject tuval;
 
     public event Action OynaBasildi;
     public event Action AlbumBasildi;
+    public event Action BolumlerBasildi;
 
     public BaslangicEkrani(Sprite oynaGorseli)
     {
@@ -34,7 +38,8 @@ public class BaslangicEkrani
         new VitrinTahtasi(vitrin);
 
         OynaButonuKur(ust, oynaGorseli);
-        AlbumButonuKur(ust);
+        KucukButon(ust, "BolumlerButonu", "Bölümler", -KucukButonX, () => BolumlerBasildi?.Invoke());
+        KucukButon(ust, "AlbumButonu", "Albüm", KucukButonX, () => AlbumBasildi?.Invoke());
     }
 
     public void Goster()
@@ -47,13 +52,13 @@ public class BaslangicEkrani
         tuval.SetActive(false);
     }
 
-    private void AlbumButonuKur(Transform ust)
+    private static void KucukButon(Transform ust, string ad, string metin, float x, Action basildi)
     {
-        Button buton = ArayuzKurucu.Buton("AlbumButonu", ust, Renkler.Panel);
-        ArayuzKurucu.Ortala((RectTransform)buton.transform, 0f, -740f, ButonEni - 160f, ButonBoyu - 60f);
-        buton.onClick.AddListener(() => AlbumBasildi?.Invoke());
+        Button buton = ArayuzKurucu.Buton(ad, ust, Renkler.Panel);
+        ArayuzKurucu.Ortala((RectTransform)buton.transform, x, -740f, KucukButonEni, KucukButonBoyu);
+        buton.onClick.AddListener(() => basildi());
 
-        var yazi = ArayuzKurucu.Yazi("Yazi", buton.transform, "Albüm", 64f, Renkler.Yazi);
+        var yazi = ArayuzKurucu.Yazi("Yazi", buton.transform, metin, 60f, Renkler.Yazi);
         ArayuzKurucu.Doldur(yazi.rectTransform);
     }
 

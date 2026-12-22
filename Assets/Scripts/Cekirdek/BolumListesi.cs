@@ -35,4 +35,9 @@ public static class BolumListesi
         new Bolum(Sekiller.Yuvarlak8, 34017, 0, 2),
         new Bolum(Sekiller.Kare8, 32086, 3, 2),
     };
+
+    public static Bolum Al(int sira)
+    {
+        return sira < Hepsi.Count ? Hepsi[sira] : SonsuzBolumler.Al(sira);
+    }
 }

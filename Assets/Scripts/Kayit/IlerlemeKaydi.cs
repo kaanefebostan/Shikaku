@@ -12,10 +12,10 @@ public static class IlerlemeKaydi
         return PlayerPrefs.GetInt(BittiAnahtari + bolumSirasi, 0) == 1;
     }
 
-    public static void Bitir(int bolumSirasi, int bolumSayisi)
+    public static void Bitir(int bolumSirasi)
     {
         PlayerPrefs.SetInt(BittiAnahtari + bolumSirasi, 1);
-        int sonraki = Mathf.Min(bolumSirasi + 1, bolumSayisi - 1);
+        int sonraki = bolumSirasi + 1;
         if (sonraki > EnIleri)
             PlayerPrefs.SetInt(EnIleriAnahtari, sonraki);
         PlayerPrefs.Save();

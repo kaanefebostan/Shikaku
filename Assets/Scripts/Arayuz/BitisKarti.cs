@@ -26,7 +26,6 @@ public class BitisKarti : MonoBehaviour
     private TextMeshProUGUI rekor;
     private Esneme rekorEsnemesi;
     private Ziplama toplamZiplamasi;
-    private TextMeshProUGUI devamYazisi;
     private Titresim titresim;
 
     public event Action DevamEdildi;
@@ -43,7 +42,7 @@ public class BitisKarti : MonoBehaviour
         return karti;
     }
 
-    public void Goster(BitisPuani puan, float sure, int eskiRekor, bool yeniRekor, bool sonBolum,
+    public void Goster(BitisPuani puan, float sure, int eskiRekor, bool yeniRekor,
         BolumResmi resim, TahtaSekli sekil)
     {
         transform.SetAsLastSibling();
@@ -52,7 +51,6 @@ public class BitisKarti : MonoBehaviour
 
         ResmiKur(resim, sekil);
         bilgi.text = "Süre " + SureBicimi.Yaz(sure) + (eskiRekor > 0 ? "   ·   Rekor " + eskiRekor : "");
-        devamYazisi.text = sonBolum ? "Baştan başla" : "Sonraki bölüm";
         toplam.text = "0";
         rekor.gameObject.SetActive(false);
 
@@ -98,7 +96,7 @@ public class BitisKarti : MonoBehaviour
 
         Button devam = ArayuzKurucu.Buton("DevamButonu", kart, Renkler.Dogru);
         ArayuzKurucu.Ortala((RectTransform)devam.transform, 0f, -650f, 560f, 170f);
-        devamYazisi = ArayuzKurucu.Yazi("Yazi", devam.transform, "", 60f, Renkler.ButonYazisi);
+        TextMeshProUGUI devamYazisi = ArayuzKurucu.Yazi("Yazi", devam.transform, "Sonraki bölüm", 60f, Renkler.ButonYazisi);
         ArayuzKurucu.Doldur(devamYazisi.rectTransform);
         devam.onClick.AddListener(() => DevamEdildi?.Invoke());
 

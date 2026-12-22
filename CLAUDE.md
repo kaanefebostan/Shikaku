@@ -115,6 +115,12 @@ bulmaca üretici, çözücü, kurallar, puan, titreşim, efektler, albüm.
 - Açılan resimler albümde toplanır. Bir resme dokununca o bölüm tekrar oynanır.
 - Albüme başlangıç ekranından ve bitiş kartından girilir. Toplam bölüm sayısı gösterilmez: sadece bitirilen resimler ve sıradaki bölümün kilitli silueti, üstte "n resim".
 - İlerleme PlayerPrefs ile kaydedilir. "Oyna" en ileri açılan bölümden başlar.
+
+### Bölümler ve sonsuz bölüm
+- Başlangıç ekranında "Bölümler" ekranı: açılan bölümler (bitenlerde rekor), turuncu sıradaki bölüm ve sonrasında 8 kilitli kutu. Toplam sayı yok.
+- İlk 30 bölüm `BolumListesi` içinde elle seçilmiş. 31. bölümden sonrası `SonsuzBolumler` ile bölüm numarasından üretilir: her cihazda aynı.
+- Üretilen bölüm `BulmacaDenetcisi` kontrolünden geçmeli: tek çözüm, "1" yok, tahminsiz çözülür, zorluk en az 28 (`MantikOlcer`), kare kuralı işe yarar, "?" halkası dolabilir.
+- Sıradaki bölüm oyuncu oynarken arka planda hazırlanır, takılma olmaz.
 - İleride: resimler temalara ayrılır (Deniz, Şehir, Uzay), bir temadaki 10 resim tamamlanınca büyük bir poster açılır.
 
 ## Yol haritası
@@ -129,7 +135,7 @@ Sırayla yapılacak. Bitenleri [x] ile işaretle.
 - [x] 6. Kare sayı ve "?" sayı kuralları, "Yeni kural!" kartı
 - [x] 7. Puan, rekor, bitiş kartı
 - [x] 8. Albüm ve kayıt (PlayerPrefs ya da JSON)
-- [ ] 9. Bölüm seçme ekranı
+- [x] 9. Bölüm seçme ekranı
 - [ ] 10. Android build ve telefonda test
 
 Sonra yapılacaklar: günlük bulmaca, Google Play sıralaması, temalı albüm ve posterler.
