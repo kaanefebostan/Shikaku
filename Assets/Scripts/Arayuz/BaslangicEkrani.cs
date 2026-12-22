@@ -63,7 +63,7 @@ public class BaslangicEkrani
         ArayuzKurucu.Ortala(rozet, 380f, 860f, 240f, 100f);
 
         var yildiz = ArayuzKurucu.Resim("Yildiz", rozet, YildizSekli.Al(), Renkler.Seri);
-        ArayuzKurucu.Ortala(yildiz.rectTransform, -62f, 2f, 70f, 70f);
+        ArayuzKurucu.Ortala(yildiz.rectTransform, -62f, 2f, 84f, 84f);
 
         TextMeshProUGUI sayi = ArayuzKurucu.Yazi("Sayi", rozet, "", 56f, Renkler.Yazi);
         ArayuzKurucu.Ortala(sayi.rectTransform, 30f, 0f, 130f, 90f);

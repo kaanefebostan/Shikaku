@@ -5,10 +5,10 @@ using UnityEngine.UI;
 
 public class YildizSirasi
 {
-    private const float YildizBoyu = 120f;
+    private const float YildizBoyu = 140f;
     private const float Aralik = 230f;
     private const float EtiketKaymasi = -108f;
-    private const float ParlamaBuyuklugu = 1.5f;
+    private const float ParlamaBuyuklugu = 2.2f;
     private const float Bekleme = 0.2f;
     private static readonly Yildizlar[] Sira = { Yildizlar.Bitti, Yildizlar.Hatasiz, Yildizlar.Hizli };
 
@@ -27,7 +27,7 @@ public class YildizSirasi
             esnemeler[i] = kutu.gameObject.AddComponent<Esneme>();
             esnemeler[i].enabled = false;
 
-            parlamalar[i] = ArayuzKurucu.Resim("Parlama", kutu, YildizSekli.Al(), Renkler.Saydam(Renkler.Seri, 0.3f));
+            parlamalar[i] = ArayuzKurucu.Resim("Parlama", kutu, YildizSekli.Hale(), Renkler.Seri);
             ArayuzKurucu.Ortala(parlamalar[i].rectTransform, 0f, 0f, YildizBoyu * ParlamaBuyuklugu, YildizBoyu * ParlamaBuyuklugu);
 
             yildizlar[i] = ArayuzKurucu.Resim("Sekil", kutu, YildizSekli.Al(), Renkler.BosKare);

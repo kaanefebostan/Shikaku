@@ -6,7 +6,7 @@ using UnityEngine.UI;
 public static class BolumKutusu
 {
     public const float Boyut = 220f;
-    private const float KucukYildizBoyu = 46f;
+    private const float KucukYildizBoyu = 56f;
     private const float KucukYildizAraligi = 52f;
 
     public static void Kur(RectTransform ust, Vector2 konum, int sira, bool acik, bool siradaki, bool bitti,
