@@ -84,7 +84,7 @@ bulmaca üretici, çözücü, kurallar, puan, titreşim, efektler, albüm.
   - Bulmaca, "?" hiç açılmadan da tek çözümlü olmalı.
   - Açılmamış "?" hücresi kilitlidir: üstünden dikdörtgen çizilemez, çizim kenarında durur. Tahmin hakkı yok, oyuncu önce diğer dikdörtgenleri tamamlamalı. Dokununca hafifçe esner.
   - Her bölümde halka, "?" kutularına dokunmadan diğer doğru dikdörtgenlerle dolabilmeli.
-  - Halka, o bölümde ilk kez doğru konan dikdörtgen sayısıyla dolar (silmek geri almaz). Bölüm bitince kalan "?" sayılar da açılır.
+  - Halka, o bölümde ilk kez doğru kapatılan sayı adedine göre dolar (silmek geri almaz, aynı sayıyı başka şekilde çizmek ilerletmez). Bölüm bitince kalan "?" sayılar da açılır.
   - "?" sayı kare sayı olmaz ve en az 3'tür. 14. bölümde 1 tane ile başlar, sonraki "?" bölümlerinde 2 tane olur. 30. bölümde kare ve "?" birlikte.
 - Yeni bir kural ilk kez geldiğinde bir kez "Yeni kural!" kartı gösterilir.
 - İleride eklenecekler: duvar çizgisi, meydan okuma modu.
@@ -103,7 +103,7 @@ bulmaca üretici, çözücü, kurallar, puan, titreşim, efektler, albüm.
 - Android'de `VibrationEffect` ile gerçek **güç** (amplitude 1-255) ayarlanır. Destek yoksa sadece süre ayarlanır.
 
 ### Puan
-- Doğru dikdörtgen: `10 × alan × (1 + 0.25 × (min(seri, 5) − 1))`. Aynı dikdörtgen bir bölümde sadece bir kez puan verir.
+- Doğru dikdörtgen: `10 × alan × (1 + 0.25 × (min(seri, 5) − 1))`. Her sayı bir bölümde sadece bir kez puan verir: aynı sayı başka bir şekilde (4 için 2×2 ya da 1×4) tekrar çizilse de puan, seri ve "?" halkası ilerlemesi gelmez.
 - Yanlış hamle: −20 puan, puan 0'ın altına inmez.
 - Bitiş bonusu:
   - Süre: `max(0, round((hücreSayısı × 2.4 − saniye) × 4))`. Kare tahtada hücre sayısı n², şekilli tahtada sadece oyundaki hücreler.

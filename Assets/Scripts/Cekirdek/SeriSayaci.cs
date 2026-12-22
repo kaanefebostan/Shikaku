@@ -2,14 +2,14 @@ using System.Collections.Generic;
 
 public class SeriSayaci
 {
-    private readonly HashSet<Dikdortgen> sayilanlar = new HashSet<Dikdortgen>();
+    private readonly HashSet<Ipucu> sayilanlar = new HashSet<Ipucu>();
 
     public int Seri { get; private set; }
     public int ToplamDogru => sayilanlar.Count;
 
-    public bool DogruHamle(Dikdortgen d)
+    public bool DogruHamle(Ipucu ipucu)
     {
-        if (!sayilanlar.Add(d))
+        if (!sayilanlar.Add(ipucu))
             return false;
 
         Seri++;

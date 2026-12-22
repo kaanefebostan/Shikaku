@@ -281,7 +281,7 @@ public class OyunYoneticisi : MonoBehaviour
         DikdortgenGorunumu gorunum = dikdortgenCizici.Gorunum(yeni);
         if (bulmaca.DogruMu(yeni))
         {
-            bool seriBuyudu = seri.DogruHamle(yeni);
+            bool seriBuyudu = seri.DogruHamle(bulmaca.Icindekiler(yeni)[0]);
             efektler.Dogru(gorunum, yeni, seri.Seri, seriBuyudu);
             if (seriBuyudu)
                 efektler.PuanGoster(yeni, sayac.Dogru(yeni.Alan, seri.Seri));
