@@ -6,6 +6,7 @@ public static class AyarKaydi
     private const string TitresimAnahtari = "titresimSiddeti";
     private const string TurAnahtari = "titresimAcik_";
     private const string SesAnahtari = "sesAcik";
+    private const string RenkKoruAnahtari = "renkKoru";
 
     public static bool SesAcik
     {
@@ -13,6 +14,16 @@ public static class AyarKaydi
         set
         {
             PlayerPrefs.SetInt(SesAnahtari, value ? 1 : 0);
+            PlayerPrefs.Save();
+        }
+    }
+
+    public static bool RenkKoru
+    {
+        get => PlayerPrefs.GetInt(RenkKoruAnahtari, 0) == 1;
+        set
+        {
+            PlayerPrefs.SetInt(RenkKoruAnahtari, value ? 1 : 0);
             PlayerPrefs.Save();
         }
     }

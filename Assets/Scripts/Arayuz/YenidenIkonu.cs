@@ -2,8 +2,6 @@ using UnityEngine;
 
 public static class YenidenIkonu
 {
-    private const int Boyut = 128;
-    private const int Ornek = 4;
     private const float Yaricap = 0.3f;
     private const float Kalinlik = 0.1f;
     private const float BoslukBasi = 35f;
@@ -16,36 +14,8 @@ public static class YenidenIkonu
     public static Sprite Al()
     {
         if (sekil == null)
-            sekil = Olustur();
+            sekil = IkonCizici.Olustur(nokta => Halkada(nokta) || Okta(nokta));
         return sekil;
-    }
-
-    private static Sprite Olustur()
-    {
-        var doku = new Texture2D(Boyut, Boyut, TextureFormat.RGBA32, false);
-        doku.wrapMode = TextureWrapMode.Clamp;
-        for (int y = 0; y < Boyut; y++)
-        {
-            for (int x = 0; x < Boyut; x++)
-                doku.SetPixel(x, y, new Color(1f, 1f, 1f, Kaplama(x, y)));
-        }
-        doku.Apply();
-        return Sprite.Create(doku, new Rect(0, 0, Boyut, Boyut), new Vector2(0.5f, 0.5f));
-    }
-
-    private static float Kaplama(int x, int y)
-    {
-        int dolu = 0;
-        for (int i = 0; i < Ornek; i++)
-        {
-            for (int j = 0; j < Ornek; j++)
-            {
-                var nokta = new Vector2((x + (i + 0.5f) / Ornek) / Boyut - 0.5f, (y + (j + 0.5f) / Ornek) / Boyut - 0.5f);
-                if (Halkada(nokta) || Okta(nokta))
-                    dolu++;
-            }
-        }
-        return dolu / (float)(Ornek * Ornek);
     }
 
     private static bool Halkada(Vector2 nokta)

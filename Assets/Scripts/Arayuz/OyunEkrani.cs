@@ -9,6 +9,7 @@ public class OyunEkrani
     private const float UstButonBoyu = 150f;
     private const float UstSiraY = 710f;
     private static readonly Vector2 BastanKonumu = new Vector2(280f, UstSiraY);
+    private static readonly Vector2 IpucuKonumu = new Vector2(-280f, UstSiraY);
     private const string OynanisMetni =
         "Parmağını sürükleyip dikdörtgen çiz. İçinde tek sayı olsun, alanı o sayıya eşit olsun. Silmek için dokun.";
 
@@ -21,12 +22,14 @@ public class OyunEkrani
     private readonly Ziplama puanZiplamasi;
     private readonly GameObject tuvalObjesi;
     private readonly GameObject bastan;
+    private readonly GameObject ipucu;
 
     public RectTransform Tahta { get; }
 
     public event Action AyarlarAcildi;
     public event Action GeriBasildi;
     public event Action BastanBasildi;
+    public event Action IpucuBasildi;
 
     public OyunEkrani(Sprite ayarlarIkonu)
     {
@@ -66,6 +69,7 @@ public class OyunEkrani
         geri.onClick.AddListener(() => GeriBasildi?.Invoke());
 
         bastan = BastanButonu.Kur(tuval, BastanKonumu, () => BastanBasildi?.Invoke()).gameObject;
+        ipucu = IkonButonu.Kur("IpucuButonu", tuval, IpucuKonumu, AmpulIkonu.Al(), () => IpucuBasildi?.Invoke()).gameObject;
         GuvenliAlan.Uygula(tuval);
     }
 
@@ -83,17 +87,18 @@ public class OyunEkrani
 
     public Transform Kok => tuvalObjesi.transform;
 
-    public void BolumuHazirla(int bolumNo, int yeniHedefSure)
+    public void BolumuHazirla(string baslikMetni, int yeniHedefSure)
     {
         hedefSure = yeniHedefSure;
         gosterilenSaniye = -1;
         foreach (Transform eski in Tahta)
             UnityEngine.Object.Destroy(eski.gameObject);
 
-        baslik.text = "Bölüm " + bolumNo;
+        baslik.text = baslikMetni;
         baslik.color = Renkler.Yazi;
         aciklama.text = OynanisMetni;
         bastan.SetActive(true);
+        ipucu.SetActive(true);
         PuaniGoster(0, false);
         SureyiGoster(0f);
     }
@@ -121,5 +126,6 @@ public class OyunEkrani
         baslik.color = Renkler.Dogru;
         aciklama.text = "";
         bastan.SetActive(false);
+        ipucu.SetActive(false);
     }
 }

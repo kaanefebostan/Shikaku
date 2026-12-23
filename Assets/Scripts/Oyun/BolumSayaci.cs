@@ -49,6 +49,11 @@ public class BolumSayaci
         return dusen;
     }
 
+    public void IpucuKullan()
+    {
+        hesap.IpucuKullan();
+    }
+
     public BitisPuani Bitir(int hucreSayisi)
     {
         calisiyor = false;

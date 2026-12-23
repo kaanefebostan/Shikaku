@@ -14,6 +14,7 @@ public class PuanHesabi
     private int seriBonusu;
     private int ceza;
     private int hataSayisi;
+    private bool ipucuKullanildi;
 
     public int Puan => taban + seriBonusu - ceza;
 
@@ -35,10 +36,15 @@ public class PuanHesabi
         return dusen;
     }
 
+    public void IpucuKullan()
+    {
+        ipucuKullanildi = true;
+    }
+
     public BitisPuani Bitir(int hucreSayisi, double saniye)
     {
         int sure = (int)Math.Max(0, Math.Round((hucreSayisi * HucreBasinaSaniye - saniye) * SaniyeBasinaPuan,
             MidpointRounding.AwayFromZero));
-        return new BitisPuani(taban, seriBonusu, ceza, sure, hataSayisi == 0 ? Hatasiz : 0);
+        return new BitisPuani(taban, seriBonusu, ceza, sure, hataSayisi == 0 && !ipucuKullanildi ? Hatasiz : 0);
     }
 }

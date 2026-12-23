@@ -67,6 +67,8 @@ bulmaca üretici, çözücü, kurallar, puan, titreşim, efektler, albüm.
 - Oyuncu parmağını sürükleyerek dikdörtgen çizer. Bir dikdörtgene dokunursa dikdörtgen silinir.
 - Çizerken parmak başladığı hücreye geri dönüp bırakılırsa hamle iptal olur: dikdörtgen konmaz, puan düşmez.
 - Üst çubukta, ayarların solunda yuvarlak ok simgeli "baştan başla" butonu var. Tek basışta bölüm sıfırdan başlar: dikdörtgenler, puan, süre ve seri sıfırlanır. Simge koddan çizilen geçici şekil.
+- Üst çubukta, geri butonunun sağında ampul simgeli ipucu butonu var. Bir sonraki mantıkla bulunabilecek dikdörtgeni sarı yanıp sönen kutuyla gösterir (çözüme uymayan bir dikdörtgen konmuşsa önce onu kırmızıyla "bunu sil" diye gösterir). İpucu kullanılan bölüm hatasız sayılmaz: +100 ve hatasız yıldızı gelmez. (`IpucuBulucu`, `IpucuVerici`)
+- İlk bölüm ilk kez oynanırken öğretici el, bir dikdörtgenin nasıl çizileceğini tekrar tekrar gösterir. Oyuncu ilk doğru dikdörtgeni koyunca bir daha çıkmaz. El simgesi koddan çizilen geçici şekil.
 - Yeni çizim var olan bir dikdörtgenin üstüne çıkamaz, kenarında durur. Eskisini kaldırmak için ona dokunmak gerekir.
 - Yanlış (kırmızı) dikdörtgen, oyuncu yeni bir çizime başlayınca kendiliğinden kaybolur.
 - Her bulmacanın **tek bir çözümü** olmalı. Üretici bunu çözücüyle kontrol eder.
@@ -125,6 +127,14 @@ bulmaca üretici, çözücü, kurallar, puan, titreşim, efektler, albüm.
 - Bitiş kartında yıldızlar birer birer dolar, yeni kazanılan parlar ve titreşir. Bölümler ekranında her kutuda 3 küçük yıldız, başlangıç ekranında toplam yıldız rozeti.
 - Yıldız ikonu şimdilik koddan çizilen geçici şekil, ekip çizecek.
 
+### Günlük bulmaca
+- Başlangıç ekranında "Günlük bulmaca" butonu. Her gün herkese aynı bulmaca gelir: gün numarası 1 Ocak 2026'dan sayılır, bölüm sırası `50000 + gün` ile `SonsuzBolumler`'den üretilir (`GunlukBulmaca`).
+- Günlük bulmaca bölüm ilerlemesini ve albümü değiştirmez. Bitince gün serisi artar: dün de çözüldüyse +1, değilse 1 (`GunlukKaydi`). Bitiş kartında "Menüye dön" butonu ve seri yazar.
+
+### Erişilebilirlik
+- Ayarlarda "Renk körü modu": doğru rengi yeşilden maviye, yanlış rengi kırmızıdan turuncuya döner, seçim kutusu açık gri olur (`Renkler`).
+- Yanlış dikdörtgende her zaman bir çarpı (X) işareti çıkar, böylece doğru/yanlış sadece renge bağlı kalmaz.
+
 ### Albüm
 - Açılan resimler albümde toplanır. Bir resme dokununca o bölüm tekrar oynanır.
 - Albüme başlangıç ekranından ve bitiş kartından girilir. Toplam bölüm sayısı gösterilmez: sadece bitirilen resimler ve sıradaki bölümün kilitli silueti, üstte "n resim".
@@ -152,4 +162,4 @@ Sırayla yapılacak. Bitenleri [x] ile işaretle.
 - [x] 9. Bölüm seçme ekranı
 - [ ] 10. Android build ve telefonda test
 
-Sonra yapılacaklar: günlük bulmaca, Google Play sıralaması, temalı albüm ve posterler.
+Sonra yapılacaklar: Google Play sıralaması, temalı albüm ve posterler.

@@ -7,10 +7,10 @@ public class AyarlarEkrani
 {
     private const int EnUstSira = 10;
     private const float KartEni = 940f;
-    private const float KartBoyu = 1640f;
+    private const float KartBoyu = 1700f;
     private const float IcEn = KartEni - 120f;
     private const float IlkSatirY = 180f;
-    private const float SatirAraligi = 130f;
+    private const float SatirAraligi = 118f;
     private const float SatirBoyu = 110f;
     private const float DeneEni = 200f;
     private const float DeneX = 30f;
@@ -36,6 +36,10 @@ public class AyarlarEkrani
     private int seviye;
     private AcmaAnahtari sesAnahtari;
     private TextMeshProUGUI sesYazisi;
+    private AcmaAnahtari renkAnahtari;
+    private TextMeshProUGUI renkYazisi;
+    private Image tamamZemini;
+    private TextMeshProUGUI tamamYazisi;
 
     public event Action Kapandi;
 
@@ -68,13 +72,16 @@ public class AyarlarEkrani
         for (int i = 0; i < Turler.Length; i++)
             SatirKur(kart, i, IlkSatirY - i * SatirAraligi);
         SesSatiriKur(kart, IlkSatirY - Turler.Length * SatirAraligi);
+        RenkSatiriKur(kart, IlkSatirY - (Turler.Length + 1) * SatirAraligi);
 
-        Yazi(kart, NotMetni(), 30f, Renkler.SolukYazi, 0f, -585f, IcEn, TextAlignmentOptions.Center)
+        Yazi(kart, NotMetni(), 30f, Renkler.SolukYazi, 0f, -640f, IcEn, TextAlignmentOptions.Center)
             .rectTransform.sizeDelta = new Vector2(IcEn, 100f);
 
         Button tamam = ArayuzKurucu.Buton("Tamam", kart, Renkler.Dogru);
-        ArayuzKurucu.Ortala((RectTransform)tamam.transform, 0f, -715f, 520f, 140f);
-        ArayuzKurucu.Doldur(ArayuzKurucu.Yazi("Yazi", tamam.transform, "Tamam", 60f, Renkler.ButonYazisi).rectTransform);
+        ArayuzKurucu.Ortala((RectTransform)tamam.transform, 0f, -755f, 520f, 140f);
+        tamamZemini = tamam.image;
+        tamamYazisi = ArayuzKurucu.Yazi("Yazi", tamam.transform, "Tamam", 60f, Renkler.ButonYazisi);
+        ArayuzKurucu.Doldur(tamamYazisi.rectTransform);
         tamam.onClick.AddListener(Kapat);
 
         tuval.SetActive(false);
@@ -86,6 +93,7 @@ public class AyarlarEkrani
         for (int i = 0; i < Turler.Length; i++)
             TuruGoster(i, titresim.TurAcik(Turler[i].tur));
         SesiGoster(AyarKaydi.SesAcik);
+        RenkiGoster(Renkler.RenkKoru);
         Yenile();
         tuval.SetActive(true);
     }
@@ -131,6 +139,35 @@ public class AyarlarEkrani
             if (acik)
                 titresim.Titret(TitresimTuru.Dogru);
         };
+    }
+
+    private void RenkSatiriKur(Transform kart, float y)
+    {
+        renkYazisi = Yazi(kart, "Renk körü modu", 46f, Renkler.Yazi, -IcEn / 4f + 40f, y, IcEn / 2f + 80f, TextAlignmentOptions.Left);
+        renkAnahtari = new AcmaAnahtari("Anahtar Renk", kart, AnahtarX, y);
+        renkAnahtari.Degisti += acik =>
+        {
+            AyarKaydi.RenkKoru = acik;
+            Renkler.RenkKoru = acik;
+            RenkleriYenile();
+        };
+    }
+
+    private void RenkleriYenile()
+    {
+        for (int i = 0; i < Turler.Length; i++)
+            TuruGoster(i, anahtarlar[i].Acik);
+        SesiGoster(sesAnahtari.Acik);
+        RenkiGoster(Renkler.RenkKoru);
+        Yenile();
+        tamamZemini.color = Renkler.Dogru;
+        tamamYazisi.color = Renkler.ButonYazisi;
+    }
+
+    private void RenkiGoster(bool acik)
+    {
+        renkAnahtari.Ayarla(acik);
+        renkYazisi.color = acik ? Renkler.Yazi : Renkler.SolukYazi;
     }
 
     private void SesiGoster(bool acik)

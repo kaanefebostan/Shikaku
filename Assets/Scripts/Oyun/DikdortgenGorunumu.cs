@@ -4,6 +4,9 @@ using UnityEngine.UI;
 public class DikdortgenGorunumu
 {
     private const float Bosluk = 8f;
+    private const float CarpiOrani = 0.42f;
+    private const float EnBuyukCarpi = 84f;
+    private const float CarpiKalinligi = 0.17f;
 
     private readonly RectTransform kap;
     private readonly Esneme esneme;
@@ -18,7 +21,7 @@ public class DikdortgenGorunumu
         if (dogru)
             DogruKur(d, resim);
         else
-            YanlisKur();
+            YanlisKur(olcu.Olcu(d, Bosluk));
     }
 
     public void Canlandir()
@@ -48,7 +51,7 @@ public class DikdortgenGorunumu
         ArayuzKurucu.Doldur(kenar.rectTransform);
     }
 
-    private void YanlisKur()
+    private void YanlisKur(Vector2 boyut)
     {
         var zemin = ArayuzKurucu.Resim("Zemin", kap, null, Renkler.Saydam(Renkler.Hata, 0.2f));
         ArayuzKurucu.Doldur(zemin.rectTransform);
@@ -57,5 +60,16 @@ public class DikdortgenGorunumu
         kenar.color = Renkler.Hata;
         kenar.raycastTarget = false;
         ArayuzKurucu.Doldur(kenar.rectTransform);
+
+        float kol = Mathf.Min(Mathf.Min(boyut.x, boyut.y) * CarpiOrani, EnBuyukCarpi);
+        CarpiKolu(kol, 45f);
+        CarpiKolu(kol, -45f);
+    }
+
+    private void CarpiKolu(float uzunluk, float aci)
+    {
+        var kol = ArayuzKurucu.Resim("Carpi", kap, SekilUretici.Dolu(), Renkler.Hata);
+        ArayuzKurucu.Ortala(kol.rectTransform, 0f, 0f, uzunluk, uzunluk * CarpiKalinligi);
+        kol.rectTransform.localEulerAngles = new Vector3(0f, 0f, aci);
     }
 }

@@ -28,6 +28,8 @@ public class BitisKarti : MonoBehaviour
     private Ziplama toplamZiplamasi;
     private Titresim titresim;
     private YildizSirasi yildizSirasi;
+    private TextMeshProUGUI devamYazisi;
+    private GameObject albumButonu;
 
     public event Action DevamEdildi;
     public event Action AlbumAcildi;
@@ -58,6 +60,14 @@ public class BitisKarti : MonoBehaviour
 
         StopAllCoroutines();
         StartCoroutine(Oynat(Satirlar(puan), puan.Toplam, yeniRekor, sahip, yeni));
+    }
+
+    public void GunlukIcin(bool gunluk, int seri)
+    {
+        devamYazisi.text = gunluk ? "Menüye dön" : "Sonraki bölüm";
+        albumButonu.SetActive(!gunluk);
+        if (gunluk)
+            bilgi.text += "   ·   " + seri + " günlük seri";
     }
 
     public void Gizle()
@@ -100,7 +110,7 @@ public class BitisKarti : MonoBehaviour
 
         Button devam = ArayuzKurucu.Buton("DevamButonu", kart, Renkler.Dogru);
         ArayuzKurucu.Ortala((RectTransform)devam.transform, 0f, -650f, 560f, 170f);
-        TextMeshProUGUI devamYazisi = ArayuzKurucu.Yazi("Yazi", devam.transform, "Sonraki bölüm", 60f, Renkler.ButonYazisi);
+        devamYazisi = ArayuzKurucu.Yazi("Yazi", devam.transform, "Sonraki bölüm", 60f, Renkler.ButonYazisi);
         ArayuzKurucu.Doldur(devamYazisi.rectTransform);
         devam.onClick.AddListener(() => DevamEdildi?.Invoke());
 
@@ -109,6 +119,7 @@ public class BitisKarti : MonoBehaviour
         var albumYazisi = ArayuzKurucu.Yazi("Yazi", album.transform, "Albüm", 52f, Renkler.Yazi);
         ArayuzKurucu.Doldur(albumYazisi.rectTransform);
         album.onClick.AddListener(() => AlbumAcildi?.Invoke());
+        albumButonu = album.gameObject;
     }
 
     private void ResmiKur(BolumResmi resim, TahtaSekli sekil)

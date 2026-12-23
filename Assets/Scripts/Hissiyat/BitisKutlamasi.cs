@@ -27,6 +27,12 @@ public class BitisKutlamasi : MonoBehaviour
         Time.timeScale = 1f;
     }
 
+    public void Durdur()
+    {
+        StopAllCoroutines();
+        Time.timeScale = 1f;
+    }
+
     public void Oynat(BitisResmi resim, IsikDalgasi dalga, Action bitince)
     {
         StartCoroutine(Sira(resim, dalga, bitince));
