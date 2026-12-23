@@ -68,7 +68,7 @@ bulmaca üretici, çözücü, kurallar, puan, titreşim, efektler, albüm.
 - Çizerken parmak başladığı hücreye geri dönüp bırakılırsa hamle iptal olur: dikdörtgen konmaz, puan düşmez.
 - Üst çubukta, ayarların solunda yuvarlak ok simgeli "baştan başla" butonu var. Tek basışta bölüm sıfırdan başlar: dikdörtgenler, puan, süre ve seri sıfırlanır. Simge koddan çizilen geçici şekil.
 - Üst çubukta, geri butonunun sağında ampul simgeli ipucu butonu var. Bir sonraki mantıkla bulunabilecek dikdörtgeni sarı yanıp sönen kutuyla gösterir (çözüme uymayan bir dikdörtgen konmuşsa önce onu kırmızıyla "bunu sil" diye gösterir). İpucu kullanılan bölüm hatasız sayılmaz: +100 ve hatasız yıldızı gelmez. (`IpucuBulucu`, `IpucuVerici`)
-- İlk bölüm ilk kez oynanırken öğretici el, bir dikdörtgenin nasıl çizileceğini tekrar tekrar gösterir. Oyuncu ilk doğru dikdörtgeni koyunca bir daha çıkmaz. El simgesi koddan çizilen geçici şekil.
+- İlk bölüm ilk kez oynanırken öğretici el (kalın konturlu çizgi film eli) bir dikdörtgenin nasıl çizileceğini tekrar tekrar gösterir: zıplayarak girer, basınca ezilir ve parmak ucunda dokunma halkası yayılır, sürükler, bırakır, havaya kalkıp kaybolur. Oyuncu ilk doğru dikdörtgeni koyunca bir daha çıkmaz. El simgesi koddan çizilen geçici şekil.
 - Yeni çizim var olan bir dikdörtgenin üstüne çıkamaz, kenarında durur. Eskisini kaldırmak için ona dokunmak gerekir.
 - Yanlış (kırmızı) dikdörtgen, oyuncu yeni bir çizime başlayınca kendiliğinden kaybolur.
 - Her bulmacanın **tek bir çözümü** olmalı. Üretici bunu çözücüyle kontrol eder.
