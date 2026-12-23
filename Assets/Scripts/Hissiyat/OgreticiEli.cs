@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 public class OgreticiEli : MonoBehaviour
 {
-    private const float ElBoyu = 300f;
+    private const float ElBoyu = 220f;
     private const float Egim = 18f;
     private const float KutuBoslugu = 8f;
     private const float KutuSaydamligi = 0.85f;

@@ -12,23 +12,19 @@ public static class ElIkonu
     private static readonly Color Cizgi = new Color(0.1f, 0.11f, 0.24f, 1f);
     private static readonly Color Manset = new Color(0.55f, 0.72f, 1f, 1f);
 
-    private static readonly Vector2 ParmakAlti = new Vector2(0.0f, -0.04f);
-    private static readonly Vector2 ParmakUstu = new Vector2(0.0f, 0.3f);
-    private const float ParmakYaricapi = 0.082f;
-    private static readonly Vector2[] KivrikBas = { new Vector2(0.07f, -0.07f), new Vector2(0.07f, -0.165f), new Vector2(0.07f, -0.255f) };
-    private static readonly Vector2[] KivrikSon = { new Vector2(0.2f, -0.07f), new Vector2(0.205f, -0.165f), new Vector2(0.19f, -0.255f) };
-    private const float KivrikYaricapi = 0.068f;
-    private static readonly Vector2 BasparmakKoku = new Vector2(-0.08f, -0.2f);
-    private static readonly Vector2 BasparmakUcu = new Vector2(-0.19f, -0.08f);
-    private const float BasparmakYaricapi = 0.068f;
-    private static readonly Vector2 AvucMerkezi = new Vector2(0.03f, -0.2f);
-    private static readonly Vector2 AvucYarisi = new Vector2(0.16f, 0.17f);
-    private const float AvucKosesi = 0.09f;
-    private static readonly Vector2 MansetMerkezi = new Vector2(0.03f, -0.405f);
-    private static readonly Vector2 MansetYarisi = new Vector2(0.165f, 0.055f);
+    private static readonly Vector2 ParmakAlti = new Vector2(-0.05f, -0.12f);
+    private static readonly Vector2 ParmakUstu = new Vector2(-0.05f, 0.27f);
+    private const float ParmakYaricapi = 0.088f;
+    private static readonly Vector2 BasparmakKoku = new Vector2(-0.02f, -0.25f);
+    private static readonly Vector2 BasparmakUcu = new Vector2(-0.25f, -0.2f);
+    private const float BasparmakYaricapi = 0.085f;
+    private static readonly Vector2 YumrukMerkezi = new Vector2(0.09f, -0.17f);
+    private const float YumrukYaricapi = 0.215f;
+    private static readonly Vector2 MansetMerkezi = new Vector2(0.09f, -0.425f);
+    private static readonly Vector2 MansetYarisi = new Vector2(0.15f, 0.045f);
     private const float MansetKosesi = 0.03f;
 
-    public static readonly Vector2 UcNoktasi = new Vector2(0.5f, 0.5f + 0.3f + ParmakYaricapi + Kontur * 0.5f);
+    public static readonly Vector2 UcNoktasi = new Vector2(0.5f + ParmakUstu.x, 0.5f + ParmakUstu.y + ParmakYaricapi + Kontur * 0.5f);
 
     private static Sprite sekil;
 
@@ -89,28 +85,22 @@ public static class ElIkonu
     private static float ElUzakligi(Vector2 p)
     {
         float d = Kapsul(p, ParmakAlti, ParmakUstu, ParmakYaricapi);
-        d = Mathf.Min(d, KutuUzakligi(p, AvucMerkezi, AvucYarisi, AvucKosesi));
-        d = Mathf.Min(d, Kapsul(p, BasparmakKoku, BasparmakUcu, BasparmakYaricapi));
-        for (int i = 0; i < KivrikBas.Length; i++)
-            d = Mathf.Min(d, Kapsul(p, KivrikBas[i], KivrikSon[i], KivrikYaricapi));
-        return d;
+        d = Mathf.Min(d, Vector2.Distance(p, YumrukMerkezi) - YumrukYaricapi);
+        return Mathf.Min(d, Kapsul(p, BasparmakKoku, BasparmakUcu, BasparmakYaricapi));
     }
 
     private static bool IcCizgiMi(Vector2 p)
     {
-        for (int i = 1; i < KivrikBas.Length; i++)
-        {
-            float kenar = Kapsul(p, KivrikBas[i], KivrikSon[i], KivrikYaricapi);
-            if (Mathf.Abs(kenar) < IcCizgi && p.y > KivrikBas[i].y && p.x > KivrikBas[i].x - 0.02f)
-                return true;
-        }
+        float yumruk = Vector2.Distance(p, YumrukMerkezi) - YumrukYaricapi;
+        if (yumruk > -IcCizgi * 3f)
+            return false;
 
         float parmak = Kapsul(p, ParmakAlti, ParmakUstu, ParmakYaricapi);
-        if (Mathf.Abs(parmak) < IcCizgi && p.x > 0.03f && p.y < 0.0f && p.y > -0.08f)
+        if (Mathf.Abs(parmak) < IcCizgi && p.x > ParmakAlti.x && p.y > YumrukMerkezi.y - 0.02f)
             return true;
 
         float basparmak = Kapsul(p, BasparmakKoku, BasparmakUcu, BasparmakYaricapi);
-        return Mathf.Abs(basparmak) < IcCizgi && p.x > -0.12f && p.y > -0.2f;
+        return Mathf.Abs(basparmak) < IcCizgi && p.y < BasparmakKoku.y && p.x > BasparmakKoku.x - 0.02f;
     }
 
     private static float Kapsul(Vector2 p, Vector2 a, Vector2 b, float yaricap)

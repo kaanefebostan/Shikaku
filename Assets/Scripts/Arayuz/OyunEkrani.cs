@@ -49,7 +49,7 @@ public class OyunEkrani
         ArayuzKurucu.Ortala(baslik.rectTransform, 0f, UstSiraY, 1000f, 120f);
 
         aciklama = ArayuzKurucu.Yazi("Aciklama", tuval, "", 40f, Renkler.SolukYazi);
-        ArayuzKurucu.Ortala(aciklama.rectTransform, 0f, -640f, 960f, 180f);
+        ArayuzKurucu.Ortala(aciklama.rectTransform, 0f, -700f, 960f, 180f);
 
         puanYazisi = ArayuzKurucu.Yazi("Puan", tuval, "", 44f, Renkler.Seri);
         ArayuzKurucu.Ortala(puanYazisi.rectTransform, -190f, 548f, 280f, 60f);
