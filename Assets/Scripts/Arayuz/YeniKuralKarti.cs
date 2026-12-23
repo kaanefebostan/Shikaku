@@ -60,6 +60,8 @@ public class YeniKuralKarti
             sira.Enqueue(KuralTuru.Kare);
         if (bolum.GizliSayisi > 0 && !KuralKaydi.GorulduMu(KuralTuru.Gizli))
             sira.Enqueue(KuralTuru.Gizli);
+        if (bolum.Duvarli && !KuralKaydi.GorulduMu(KuralTuru.Duvar))
+            sira.Enqueue(KuralTuru.Duvar);
 
         if (sira.Count == 0)
             return false;
@@ -97,8 +99,14 @@ public class YeniKuralKarti
 
     private static string Metin(KuralTuru kural)
     {
-        return kural == KuralTuru.Kare
-            ? "Turuncu sayılar <color=#FF9F43>kare</color> ister. 4 yazıyorsa sadece 2×2 olur, 1×4 olmaz."
-            : "Mor <color=#C49BFF>?</color> sayının değeri gizli ve hücresi kilitli. Diğer dikdörtgenleri tamamladıkça halka dolar, dolunca sayı açılır.";
+        switch (kural)
+        {
+            case KuralTuru.Kare:
+                return "Turuncu sayılar <color=#FF9F43>kare</color> ister. 4 yazıyorsa sadece 2×2 olur, 1×4 olmaz.";
+            case KuralTuru.Gizli:
+                return "Mor <color=#C49BFF>?</color> sayının değeri gizli ve hücresi kilitli. Diğer dikdörtgenleri tamamladıkça halka dolar, dolunca sayı açılır.";
+            default:
+                return "Kalın <color=#F4E9D0>duvar</color> çizgisinin üstünden hiçbir dikdörtgen geçemez. Duvar her zaman iki dikdörtgenin arasındadır.";
+        }
     }
 }

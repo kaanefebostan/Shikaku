@@ -5,11 +5,13 @@ public class OyunYoneticisi : MonoBehaviour
 {
     private const int EnAzKareHizi = 60;
     private const int EnFazlaKareHizi = 120;
+    private const float MeydanAraSuresi = 0.6f;
 
     [SerializeField, Min(1)] private int baslangicBolumu = 1;
     [SerializeField] private Sprite oynaButonu;
     [SerializeField] private Sprite ayarlarIkonu;
     [SerializeField] private Texture2D[] bolumResimleri = new Texture2D[0];
+    [SerializeField] private Texture2D[] posterResimleri = new Texture2D[0];
     [SerializeField] private AudioClip tikSesi;
     [SerializeField] private AudioClip eslesmeSesi;
     [SerializeField] private AudioClip dogruSesi;
@@ -37,6 +39,8 @@ public class OyunYoneticisi : MonoBehaviour
     private bool yeniRekor;
     private Yildizlar sahipYildizlar;
     private Yildizlar yeniYildizlar;
+    private bool posterAcildi;
+    private MeydanAkisi meydan;
 
     private bool Gunluk => GunlukBulmaca.GunlukMu(bolumSirasi);
 
@@ -71,19 +75,21 @@ public class OyunYoneticisi : MonoBehaviour
         gameObject.AddComponent<SesCalici>().Kur(titresim,
             new[] { tikSesi, eslesmeSesi, dogruSesi, yanlisSesi, bitisSesi });
 
-        menu = new MenuGecisleri(oynaButonu, HazirResim);
+        menu = new MenuGecisleri(oynaButonu, HazirResim, PosterResmi);
         menu.OynaBasildi += OyunuBaslat;
         menu.GunlukBasildi += GunlukuOyna;
+        menu.MeydanBasildi += MeydanBaslat;
         menu.BolumSecildi += SecilenBolumuOyna;
         menu.PencereDegisti += GirisiAyarla;
         BolumHazirlayici.ArkadaHazirla(IlerlemeKaydi.EnIleri);
-        BolumHazirlayici.ArkadaHazirla(GunlukBulmaca.Sira(GunlukBulmaca.Gun(System.DateTime.Now)));
+        if (GunlukKaydi.Acik)
+            BolumHazirlayici.ArkadaHazirla(GunlukBulmaca.Sira(GunlukBulmaca.Gun(System.DateTime.Now)));
     }
 
     private void OyunuBaslat()
     {
         menu.OyunaGec();
-        if (ekran != null && !Gunluk)
+        if (ekran != null && !Gunluk && !meydan.Aktif)
         {
             OyunaDon();
             return;
@@ -100,7 +106,7 @@ public class OyunYoneticisi : MonoBehaviour
     private void GunlukuOyna()
     {
         int sira = GunlukBulmaca.Sira(GunlukBulmaca.Gun(System.DateTime.Now));
-        if (ekran != null && bolumSirasi == sira && !bolumBitti)
+        if (ekran != null && bolumSirasi == sira && !bolumBitti && !meydan.Aktif)
         {
             menu.OyunaGec();
             ekran.Goster();
@@ -146,6 +152,9 @@ public class OyunYoneticisi : MonoBehaviour
         bitisKarti = BitisKarti.Kur(ekran.Kok, titresim);
         bitisKarti.DevamEdildi += SonrakiBolum;
         bitisKarti.AlbumAcildi += menu.AlbumuAc;
+        meydan = new MeydanAkisi(ekran, titresim);
+        meydan.TekrarBasildi += MeydanBaslat;
+        meydan.MenuBasildi += MenuyeDon;
 
         kontrol = ekran.Tahta.gameObject.AddComponent<TahtaKontrol>();
         kontrol.SecimBasladi += () => hamleler.SecimBasladi();
@@ -158,7 +167,7 @@ public class OyunYoneticisi : MonoBehaviour
     private void Update()
     {
         if (sayac != null && kontrol.enabled && ekran.Gorunur)
-            sayac.Ilerle(Time.deltaTime);
+            ZamaniIlerlet(Time.deltaTime);
 
         if (Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame)
             return;
@@ -187,6 +196,7 @@ public class OyunYoneticisi : MonoBehaviour
         bitisKarti.Goster(bitisPuani, sayac.Sure, eskiRekor, yeniRekor, resim, bulmaca.Sekil,
             sahipYildizlar, yeniYildizlar, YildizHesabi.HedefSure(bulmaca.Sekil.HucreSayisi));
         bitisKarti.GunlukIcin(Gunluk, Gunluk ? GunlukKaydi.Seri(GunlukBulmaca.SiradanGun(bolumSirasi)) : 0);
+        bitisKarti.PosterIcin(posterAcildi ? Temalar.Ad(Temalar.Grup(bolumSirasi)) : null);
     }
 
     private void BastanBasla()
@@ -195,7 +205,10 @@ public class OyunYoneticisi : MonoBehaviour
             return;
 
         titresim.Titret(TitresimTuru.Tik);
-        BolumuYukle(bolumSirasi);
+        if (meydan.Aktif)
+            MeydanYukle();
+        else
+            BolumuYukle(bolumSirasi);
     }
 
     private void IpucuIste()
@@ -224,18 +237,63 @@ public class OyunYoneticisi : MonoBehaviour
 
     private void BolumuYukle(int sira)
     {
-        kutlama.Durdur();
+        meydan.Birak();
         bolumSirasi = sira;
         Bolum bolum = BolumListesi.Al(sira);
+        TahtayiKur(bolum, Gunluk ? "Günlük" : "Bölüm " + (sira + 1), HazirResim(sira), OgreticiAkisi.GerekliMi(sira));
+        if (!Gunluk)
+            BolumHazirlayici.ArkadaHazirla(sira + 1);
+    }
+
+    private void MeydanBaslat()
+    {
+        menu.OyunaGec();
+        if (ekran == null)
+            EkraniKur();
+        else
+            ekran.Goster();
+        meydan.Basla();
+        MeydanYukle();
+    }
+
+    private void MeydanYukle()
+    {
+        TahtayiKur(meydan.Bolum, meydan.Baslik, null, false);
+        ekran.IpucuGoster(false);
+        meydan.Ilerle(0f);
+    }
+
+    private void MeydanSonraki()
+    {
+        if (meydan.Aktif && !meydan.Bitti)
+            MeydanYukle();
+    }
+
+    private void ZamaniIlerlet(float gecen)
+    {
+        if (!meydan.Aktif)
+            sayac.Ilerle(gecen);
+        else if (meydan.Ilerle(gecen))
+        {
+            bolumBitti = true;
+            GirisiAyarla();
+        }
+    }
+
+    private void TahtayiKur(Bolum bolum, string baslik, Texture2D doku, bool ogretici)
+    {
+        kutlama.Durdur();
+        CancelInvoke(nameof(MeydanSonraki));
         bulmaca = bolum.BulmacaUret();
         var durum = new TahtaDurumu(bulmaca);
-        ekran.BolumuHazirla(Gunluk ? "Günlük" : "Bölüm " + (sira + 1), YildizHesabi.HedefSure(bulmaca.Sekil.HucreSayisi));
+        ekran.BolumuHazirla(baslik, YildizHesabi.HedefSure(bulmaca.Sekil.HucreSayisi));
         sayac.Sifirla();
         bitisKarti.Gizle();
+        meydan.KartiGizle();
 
         resim?.Temizle();
-        resim = new BolumResmi(HazirResim(sira), bolum);
-        sahne = new BolumSahnesi(ekran.Tahta, bulmaca, durum, resim, OgreticiAkisi.GerekliMi(sira), sallanma, titresim);
+        resim = new BolumResmi(doku, bolum);
+        sahne = new BolumSahnesi(ekran.Tahta, bulmaca, durum, resim, ogretici, sallanma, titresim);
         hamleler = new HamleIsleyici(bulmaca, durum, sahne, sayac, titresim);
         hamleler.Bitti += BolumBitti;
         girisDalgasi.Oynat(sahne.Izgara.Hucreler, sahne.Sayilar.GirisParcalari());
@@ -245,8 +303,6 @@ public class OyunYoneticisi : MonoBehaviour
         kontrol.Kur(sahne.Olcu, bulmaca.Sekil, durum);
         menu.KuralKartiGoster(bolum);
         sahne.Ogretici?.Surdur();
-        if (!Gunluk)
-            BolumHazirlayici.ArkadaHazirla(sira + 1);
     }
 
     private Texture2D HazirResim(int sira)
@@ -254,15 +310,32 @@ public class OyunYoneticisi : MonoBehaviour
         return sira < bolumResimleri.Length ? bolumResimleri[sira] : null;
     }
 
+    private Texture2D PosterResmi(int grup)
+    {
+        return grup < posterResimleri.Length ? posterResimleri[grup] : null;
+    }
+
     private void BolumBitti()
     {
+        if (meydan.Aktif)
+        {
+            bolumBitti = true;
+            GirisiAyarla();
+            meydan.Cozuldu();
+            titresim.Titret(TitresimTuru.Bitis);
+            Invoke(nameof(MeydanSonraki), MeydanAraSuresi);
+            return;
+        }
+
         bitisPuani = sayac.Bitir(bulmaca.Sekil.HucreSayisi);
         eskiRekor = RekorKaydi.Al(bolumSirasi);
         yeniRekor = RekorKaydi.Dene(bolumSirasi, bitisPuani.Toplam);
+        bool posterVardi = TemaKaydi.TamamMi(Temalar.Grup(bolumSirasi));
         if (Gunluk)
             GunlukKaydi.Bitir(GunlukBulmaca.SiradanGun(bolumSirasi));
         else
             IlerlemeKaydi.Bitir(bolumSirasi);
+        posterAcildi = !Gunluk && !posterVardi && TemaKaydi.TamamMi(Temalar.Grup(bolumSirasi));
         Yildizlar kazanilan = YildizHesabi.Hesapla(bitisPuani.Hatasiz, sayac.Sure, bulmaca.Sekil.HucreSayisi);
         yeniYildizlar = YildizKaydi.Ekle(bolumSirasi, kazanilan);
         sahipYildizlar = YildizKaydi.Al(bolumSirasi);

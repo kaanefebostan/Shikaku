@@ -93,7 +93,9 @@ bulmaca üretici, çözücü, kurallar, puan, titreşim, efektler, albüm.
   - Halka, o bölümde ilk kez doğru kapatılan sayı adedine göre dolar (silmek geri almaz, aynı sayıyı başka şekilde çizmek ilerletmez). Bölüm bitince kalan "?" sayılar da açılır.
   - "?" sayı kare sayı olmaz ve en az 3'tür. 14. bölümde 1 tane ile başlar, sonraki "?" bölümlerinde 2 tane olur. 30. bölümde kare ve "?" birlikte.
 - Yeni bir kural ilk kez geldiğinde bir kez "Yeni kural!" kartı gösterilir.
-- İleride eklenecekler: duvar çizgisi, meydan okuma modu.
+- **Duvar (kalın krem çizgi):** Hücreler arasında kalın çizgi. Hiçbir dikdörtgen duvarın üstünden geçemez, çizim duvarda durur. Duvarlar her zaman çözümdeki iki dikdörtgenin arasındadır.
+  - Duvarsız hali tek çözümlü olmamalı, yani duvar gerçekten işe yaramalı. Üretici (`DuvarYerlestirici`) başka çözümleri kesen duvarları tek tek ekler, her duvar en fazla 3 hücre uzunluğunda.
+  - 20. ve 27. bölümde, sonsuz bölümlerde de karışık gelir. Bitişik duvar parçaları tek çizgi olarak çizilir (`DuvarCizici`).
 
 ### Hissiyat (juice)
 - **Çizerken:** Alan değiştikçe hafif "tık" titreşimi. Alan sayıya eşit olunca sayı yeşil parlar ve "4 / 4" etiketi çıkar.
@@ -129,7 +131,14 @@ bulmaca üretici, çözücü, kurallar, puan, titreşim, efektler, albüm.
 
 ### Günlük bulmaca
 - Başlangıç ekranında "Günlük bulmaca" butonu. Her gün herkese aynı bulmaca gelir: gün numarası 1 Ocak 2026'dan sayılır, bölüm sırası `50000 + gün` ile `SonsuzBolumler`'den üretilir (`GunlukBulmaca`).
-- Günlük bulmaca bölüm ilerlemesini ve albümü değiştirmez. Bitince gün serisi artar: dün de çözüldüyse +1, değilse 1 (`GunlukKaydi`). Bitiş kartında "Menüye dön" butonu ve seri yazar.
+- 5. bölüm bitince açılır (`GunlukBulmaca.AcilisBolumu`). Kilitliyken buton soluk görünür, "5. bölümü bitirince açılır" yazar, basınca yazı esner.
+- Günlük bulmaca bölüm ilerlemesini ve albümü değiştirmez. Bitince gün serisi artar: dün de çözüldüyse +1, değilse 1 (`GunlukKaydi`). Bitiş kartında "Menüye dön" butonu ve seri yazar. Seri, gizlenen albüm butonunun yerinde büyük sarı yazıyla gösterilir.
+
+### Zamana karşı (meydan okuma)
+- Başlangıç ekranında "Zamana karşı" butonu, 10. bölüm bitince açılır (`MeydanKaydi`).
+- 3 dakikada art arda bulmaca çözülür: ilk 3 tanesi 5×5, sonrakiler 6×6 şekilli (`MeydanUretici`). Her biten bulmaca +1. Başlıkta "Bulmaca n", süre yazısında geri sayım (son 10 saniye kırmızı).
+- İpucu butonu yok. Ayarlar açıkken süre durur. Bölüm ilerlemesine, albüme, rekora dokunmaz.
+- Süre bitince sonuç kartı: çözülen sayı, en iyi skor ya da "Yeni rekor!", "Tekrar" ve "Menüye dön".
 
 ### Erişilebilirlik
 - Ayarlarda "Renk körü modu": doğru rengi yeşilden maviye, yanlış rengi kırmızıdan turuncuya döner, seçim kutusu açık gri olur (`Renkler`).
@@ -145,7 +154,8 @@ bulmaca üretici, çözücü, kurallar, puan, titreşim, efektler, albüm.
 - İlk 30 bölüm `BolumListesi` içinde elle seçilmiş. 31. bölümden sonrası `SonsuzBolumler` ile bölüm numarasından üretilir: her cihazda aynı.
 - Üretilen bölüm `BulmacaDenetcisi` kontrolünden geçmeli: tek çözüm, "1" yok, tahminsiz çözülür, zorluk en az 28 (`MantikOlcer`), işaretsiz 2×2 var, kare kuralı işe yarar, "?" halkası dolabilir.
 - Sıradaki bölüm oyuncu oynarken arka planda hazırlanır, takılma olmaz.
-- İleride: resimler temalara ayrılır (Deniz, Şehir, Uzay), bir temadaki 10 resim tamamlanınca büyük bir poster açılır.
+- Resimler temalara ayrılır: 1-10 Deniz, 11-20 Şehir, 21-30 Uzay, sonra sıra başa döner ("Deniz 2"...) (`Temalar`). Albümde her tema başlık ve "7 / 10" ile ayrı gösterilir.
+- Bir temanın 10 resmi bitince poster açılır: albümde temanın üstünde geniş kutu, dokununca büyük poster ekranı. Bitiş kartında albüm butonu "Deniz posteri açıldı!" der. Poster resmi gelene kadar 10 resmin 5×2 birleşimi gösterilir (`PosterGorunumu`).
 
 ## Yol haritası
 
@@ -162,4 +172,4 @@ Sırayla yapılacak. Bitenleri [x] ile işaretle.
 - [x] 9. Bölüm seçme ekranı
 - [ ] 10. Android build ve telefonda test
 
-Sonra yapılacaklar: Google Play sıralaması, temalı albüm ve posterler.
+Sonra yapılacaklar: Google Play sıralaması (Play Console kaydı ve Google Play Games paketi gerekiyor).

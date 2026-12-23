@@ -1,5 +1,6 @@
 public enum KuralTuru
 {
     Kare,
-    Gizli
+    Gizli,
+    Duvar
 }

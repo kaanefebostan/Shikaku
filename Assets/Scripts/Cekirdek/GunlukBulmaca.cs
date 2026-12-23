@@ -3,6 +3,7 @@ using System;
 public static class GunlukBulmaca
 {
     private const int SiraBaslangici = 50000;
+    public const int AcilisBolumu = 5;
     private static readonly DateTime Baslangic = new DateTime(2026, 1, 1);
 
     public static int Gun(DateTime tarih)

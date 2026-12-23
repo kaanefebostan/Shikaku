@@ -12,8 +12,10 @@ public static class KuralOrnegi
     {
         if (kural == KuralTuru.Kare)
             KareKur(ust);
-        else
+        else if (kural == KuralTuru.Gizli)
             GizliKur(ust);
+        else
+            DuvarKur(ust);
     }
 
     private static void KareKur(Transform ust)
@@ -37,6 +39,24 @@ public static class KuralOrnegi
         Yazi(ust, "?", 80f, Renkler.Gizli, 0f, 0f);
         Yazi(ust, "5", 96f, Renkler.Gizli, 260f, 0f);
         Yazi(ust, "Açıldı!", 40f, Renkler.Gizli, 260f, -110f);
+    }
+
+    private static void DuvarKur(Transform ust)
+    {
+        Bloklar(ust, 2, 2, -200f, Renkler.Hata);
+        DuvarCiz(ust, -200f);
+        Yazi(ust, "olmaz", 40f, Renkler.Hata, -200f, -110f);
+
+        Bloklar(ust, 1, 2, 174f, Renkler.Dogru);
+        Bloklar(ust, 1, 2, 226f, Renkler.Secim);
+        DuvarCiz(ust, 200f);
+        Yazi(ust, "olur", 40f, Renkler.Dogru, 200f, -110f);
+    }
+
+    private static void DuvarCiz(Transform ust, float x)
+    {
+        var duvar = ArayuzKurucu.Resim("Duvar", ust, SekilUretici.Dolu(), Renkler.Duvar);
+        ArayuzKurucu.Ortala(duvar.rectTransform, x, 0f, 12f, 2f * (KucukHucre + HucreAraligi) + 12f);
     }
 
     private static void Bloklar(Transform ust, int en, int boy, float x, Color renk)

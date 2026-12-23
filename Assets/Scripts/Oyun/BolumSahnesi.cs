@@ -20,6 +20,7 @@ public class BolumSahnesi
         Olcu = olcu;
         Izgara = new IzgaraCizici(tahta, olcu, bulmaca.Sekil);
         Dikdortgenler = new DikdortgenCizici(tahta, olcu, bulmaca, resim);
+        new DuvarCizici(tahta, olcu, bulmaca);
         Ipucu = new IpucuVerici(bulmaca, durum, new IpucuGosterimi(tahta, olcu));
         Sayilar = new SayiCizici(tahta, olcu, bulmaca);
         Secim = new SecimCizici(tahta, olcu, bulmaca);

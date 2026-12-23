@@ -7,6 +7,8 @@ public static class GunlukKaydi
 
     private static int SonGun => PlayerPrefs.GetInt(SonGunAnahtari, -10);
 
+    public static bool Acik => IlerlemeKaydi.EnIleri >= GunlukBulmaca.AcilisBolumu;
+
     public static bool CozulduMu(int gun)
     {
         return SonGun == gun;

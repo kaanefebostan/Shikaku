@@ -15,9 +15,9 @@ public static class SonsuzBolumler
         Sekiller.KumSaati8, Sekiller.Yuvarlak8, Sekiller.Simit8
     };
 
-    private static readonly (int kare, int gizli)[] KuralHavuzu =
+    private static readonly (int kare, int gizli, bool duvar)[] KuralHavuzu =
     {
-        (0, 0), (3, 0), (0, 2), (3, 2)
+        (0, 0, false), (3, 0, false), (0, 2, false), (3, 2, false), (0, 0, true)
     };
 
     private static readonly Dictionary<int, Bolum> hazirlar = new Dictionary<int, Bolum>();
@@ -41,7 +41,7 @@ public static class SonsuzBolumler
     {
         var rastgele = new RastgeleUretec(sira * SiraKarismasi);
         int ilkSekil = rastgele.Sayi(SekilHavuzu.Length);
-        (int kare, int gizli) kural = KuralHavuzu[rastgele.Sayi(KuralHavuzu.Length)];
+        (int kare, int gizli, bool duvar) kural = KuralHavuzu[rastgele.Sayi(KuralHavuzu.Length)];
         int seedTabani = SeedBaslangici + (sira % SeedAraligi) * SekilBasinaDeneme * SekilHavuzu.Length;
 
         for (int s = 0; s < SekilHavuzu.Length; s++)
@@ -50,7 +50,7 @@ public static class SonsuzBolumler
             for (int d = 0; d < SekilBasinaDeneme; d++)
             {
                 int seed = seedTabani + s * SekilBasinaDeneme + d;
-                Bolum aday = new Bolum(sekil, seed, kural.kare, kural.gizli);
+                Bolum aday = new Bolum(sekil, seed, kural.kare, kural.gizli, kural.duvar);
                 if (UygunMu(aday))
                     return aday;
             }

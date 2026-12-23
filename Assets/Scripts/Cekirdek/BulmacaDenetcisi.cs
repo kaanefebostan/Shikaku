@@ -46,7 +46,7 @@ public static class BulmacaDenetcisi
 
         if (!kareVar)
             return true;
-        return Cozucu.CozumSay(new Bulmaca(bulmaca.Sekil, kareSiz), CozumSiniri) == CozumSiniri;
+        return Cozucu.CozumSay(new Bulmaca(bulmaca.Sekil, kareSiz, bulmaca.Duvarlar), CozumSiniri) == CozumSiniri;
     }
 
     private static bool GizlilerAcilir(Bulmaca bulmaca)
@@ -75,7 +75,7 @@ public static class BulmacaDenetcisi
 
     private static bool AcilincaTekCozum(Bulmaca bulmaca)
     {
-        var kopya = new Bulmaca(bulmaca.Sekil, new List<Ipucu>(bulmaca.Ipuclari));
+        var kopya = new Bulmaca(bulmaca.Sekil, new List<Ipucu>(bulmaca.Ipuclari), bulmaca.Duvarlar);
         foreach (Ipucu ip in kopya.Ipuclari)
             kopya.Ac(ip);
         return Cozucu.CozumSay(kopya, CozumSiniri) == 1;

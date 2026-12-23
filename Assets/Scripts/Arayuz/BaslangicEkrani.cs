@@ -5,25 +5,31 @@ using UnityEngine.UI;
 
 public class BaslangicEkrani
 {
-    private const float VitrinBoyu = 560f;
+    private const float VitrinBoyu = 480f;
+    private const float VitrinY = 190f;
     private const float ButonEni = 600f;
     private const float ButonBoyu = 200f;
     private const float YaziKaymasi = 4f;
     private const float KucukButonX = 210f;
     private const float KucukButonEni = 380f;
     private const float KucukButonBoyu = 140f;
-    private const float KucukButonY = -600f;
-    private const float OynaY = -390f;
-    private const float GunlukY = -790f;
+    private const float KucukButonY = -440f;
+    private const float OynaY = -250f;
+    private const float GunlukY = -610f;
+    private const float MeydanY = -780f;
+    private const float GenisButonEni = 800f;
+    private const float GenisButonBoyu = 150f;
 
     private readonly GameObject tuval;
     private readonly TextMeshProUGUI yildizSayisi;
     private readonly GunlukButonu gunluk;
+    private readonly MeydanButonu meydan;
 
     public event Action OynaBasildi;
     public event Action AlbumBasildi;
     public event Action BolumlerBasildi;
     public event Action GunlukBasildi;
+    public event Action MeydanBasildi;
 
     public BaslangicEkrani(Sprite oynaGorseli)
     {
@@ -42,16 +48,18 @@ public class BaslangicEkrani
         ArayuzKurucu.Ortala(altBaslik.rectTransform, 0f, 540f, 1000f, 80f);
 
         RectTransform vitrin = ArayuzKurucu.Kutu("Vitrin", ust);
-        ArayuzKurucu.Ortala(vitrin, 0f, 130f, VitrinBoyu, VitrinBoyu);
+        ArayuzKurucu.Ortala(vitrin, 0f, VitrinY, VitrinBoyu, VitrinBoyu);
         new VitrinTahtasi(vitrin);
 
         OynaButonuKur(ust, oynaGorseli);
         KucukButon(ust, "BolumlerButonu", "Bölümler", -KucukButonX, () => BolumlerBasildi?.Invoke());
         KucukButon(ust, "AlbumButonu", "Albüm", KucukButonX, () => AlbumBasildi?.Invoke());
-        gunluk = new GunlukButonu(ust, GunlukY, () => GunlukBasildi?.Invoke());
+        gunluk = new GunlukButonu(ust, GunlukY, GenisButonEni, GenisButonBoyu, () => GunlukBasildi?.Invoke());
+        meydan = new MeydanButonu(ust, MeydanY, GenisButonEni, GenisButonBoyu, () => MeydanBasildi?.Invoke());
         yildizSayisi = YildizRozeti(ust);
         YildizlariYaz();
         gunluk.Yenile(DateTime.Now);
+        meydan.Yenile();
         GuvenliAlan.Uygula(ust);
     }
 
@@ -59,6 +67,7 @@ public class BaslangicEkrani
     {
         YildizlariYaz();
         gunluk.Yenile(DateTime.Now);
+        meydan.Yenile();
         tuval.SetActive(true);
     }
 

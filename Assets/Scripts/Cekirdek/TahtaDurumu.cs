@@ -16,6 +16,7 @@ public class TahtaDurumu
     {
         return bulmaca.Sekil.Sigar(aday)
             && !dikdortgenler.Exists(d => d.Cakisir(aday))
+            && !bulmaca.DuvarKeser(aday)
             && !bulmaca.Icindekiler(aday).Exists(bulmaca.GizliMi);
     }
 

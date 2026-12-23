@@ -77,6 +77,13 @@ Prototipte kullanılan renkler. Arayüz çizimleri bunlarla uyumlu olsun.
 | "?" sayı | #C49BFF |
 | Çizim seçimi | #7AA2FF |
 
+## 2b. Tema posterleri
+
+Bir temanın (Deniz, Şehir, Uzay) 10 resmi bitince büyük bir poster açılır.
+- Ölçü: **640 × 256 px** (5:2 yatay), pixel art, kenar yumuşatma yok.
+- Dosya adı: `poster_tema.png`. Örnek: `poster_deniz.png`.
+- Unity: `Assets/Art/Resimler` klasörüne at, Filter Mode Point, Compression None. Kaan `OyunYoneticisi` üzerindeki **Poster Resimleri** listesine sırayla koyar: 0 Deniz, 1 Şehir, 2 Uzay.
+
 ## 3. Arayüz parçaları
 
 PNG, şeffaf arka plan. Boyutlar 1080 × 1920 ekrana göre.

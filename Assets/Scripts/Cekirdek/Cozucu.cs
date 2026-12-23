@@ -8,7 +8,7 @@ public class Cozucu
     private int bulunan;
     private int sinir;
     private readonly List<Dikdortgen> yol = new List<Dikdortgen>();
-    private List<Dikdortgen> ilkCozum;
+    private readonly List<List<Dikdortgen>> cozumler = new List<List<Dikdortgen>>();
 
     private Cozucu(Bulmaca bulmaca)
     {
@@ -32,7 +32,14 @@ public class Cozucu
     {
         var cozucu = new Cozucu(bulmaca) { sinir = 1 };
         cozucu.Ara(0);
-        return cozucu.ilkCozum;
+        return cozucu.cozumler.Count > 0 ? cozucu.cozumler[0] : null;
+    }
+
+    public static List<List<Dikdortgen>> Cozumler(Bulmaca bulmaca, int sinir)
+    {
+        var cozucu = new Cozucu(bulmaca) { sinir = sinir };
+        cozucu.Ara(0);
+        return cozucu.cozumler;
     }
 
     public static int CozumSay(Bulmaca bulmaca, int sinir)
@@ -65,8 +72,7 @@ public class Cozucu
         if (sira == boyut * boyut)
         {
             bulunan++;
-            if (ilkCozum == null)
-                ilkCozum = new List<Dikdortgen>(yol);
+            cozumler.Add(new List<Dikdortgen>(yol));
             return;
         }
 

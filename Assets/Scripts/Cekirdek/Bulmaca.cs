@@ -5,15 +5,17 @@ public class Bulmaca
 {
     public readonly TahtaSekli Sekil;
     public readonly IReadOnlyList<Ipucu> Ipuclari;
+    public readonly IReadOnlyList<Duvar> Duvarlar;
 
     private readonly HashSet<Ipucu> acilanlar = new HashSet<Ipucu>();
 
     public int Boyut => Sekil.Boyut;
 
-    public Bulmaca(TahtaSekli sekil, List<Ipucu> ipuclari)
+    public Bulmaca(TahtaSekli sekil, List<Ipucu> ipuclari, IReadOnlyList<Duvar> duvarlar = null)
     {
         Sekil = sekil;
         Ipuclari = ipuclari;
+        Duvarlar = duvarlar ?? new List<Duvar>();
     }
 
     public static Bulmaca Satirlardan(params string[] satirlar)
@@ -55,9 +57,19 @@ public class Bulmaca
         return sonuc;
     }
 
+    public bool DuvarKeser(Dikdortgen alan)
+    {
+        foreach (Duvar duvar in Duvarlar)
+        {
+            if (duvar.Keser(alan))
+                return true;
+        }
+        return false;
+    }
+
     public bool DogruMu(Dikdortgen alan)
     {
-        if (!Sekil.Sigar(alan))
+        if (!Sekil.Sigar(alan) || DuvarKeser(alan))
             return false;
 
         List<Ipucu> icindekiler = Icindekiler(alan);

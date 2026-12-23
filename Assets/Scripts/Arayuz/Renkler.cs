@@ -24,6 +24,7 @@ public static class Renkler
     public static Color ButonYazisi => RenkKoru ? ButonYazisiKoru : ButonYazisiNormal;
     public static readonly Color EtiketZemini = new Color32(0x08, 0x0A, 0x20, 217);
     public static readonly Color SayiZemini = new Color32(0x0A, 0x0C, 0x28, 153);
+    public static readonly Color Duvar = new Color32(0xF4, 0xE9, 0xD0, 255);
     public static readonly Color Seri = new Color32(0xFF, 0xCF, 0x5C, 255);
     public static readonly Color Karartma = new Color32(0x07, 0x09, 0x20, 204);
     public static readonly Color Turuncu = new Color32(0xFF, 0xB3, 0x47, 255);

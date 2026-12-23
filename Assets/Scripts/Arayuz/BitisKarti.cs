@@ -16,6 +16,9 @@ public class BitisKarti : MonoBehaviour
     private const float SatirBelirme = 0.15f;
     private const float SatirBekleme = 0.12f;
     private const float SaymaSuresi = 0.6f;
+    private const float AlbumEni = 400f;
+    private const float PosterliAlbumEni = 760f;
+    private const float AlbumBoyu = 110f;
 
     private RectTransform kart;
     private Esneme esneme;
@@ -30,6 +33,8 @@ public class BitisKarti : MonoBehaviour
     private YildizSirasi yildizSirasi;
     private TextMeshProUGUI devamYazisi;
     private GameObject albumButonu;
+    private TextMeshProUGUI albumYazisi;
+    private TextMeshProUGUI seriYazisi;
 
     public event Action DevamEdildi;
     public event Action AlbumAcildi;
@@ -66,8 +71,16 @@ public class BitisKarti : MonoBehaviour
     {
         devamYazisi.text = gunluk ? "Menüye dön" : "Sonraki bölüm";
         albumButonu.SetActive(!gunluk);
-        if (gunluk)
-            bilgi.text += "   ·   " + seri + " günlük seri";
+        seriYazisi.gameObject.SetActive(gunluk);
+        seriYazisi.text = seri + " günlük seri!";
+    }
+
+    public void PosterIcin(string temaAdi)
+    {
+        bool acildi = temaAdi != null;
+        albumYazisi.text = acildi ? temaAdi + " posteri açıldı!" : "Albüm";
+        albumYazisi.color = acildi ? Renkler.Seri : Renkler.Yazi;
+        ((RectTransform)albumButonu.transform).sizeDelta = new Vector2(acildi ? PosterliAlbumEni : AlbumEni, AlbumBoyu);
     }
 
     public void Gizle()
@@ -115,11 +128,14 @@ public class BitisKarti : MonoBehaviour
         devam.onClick.AddListener(() => DevamEdildi?.Invoke());
 
         Button album = ArayuzKurucu.Buton("KartAlbumButonu", kart, Renkler.BosKare);
-        ArayuzKurucu.Ortala((RectTransform)album.transform, 0f, -470f, 400f, 110f);
-        var albumYazisi = ArayuzKurucu.Yazi("Yazi", album.transform, "Albüm", 52f, Renkler.Yazi);
+        ArayuzKurucu.Ortala((RectTransform)album.transform, 0f, -470f, AlbumEni, AlbumBoyu);
+        albumYazisi = ArayuzKurucu.Yazi("Yazi", album.transform, "Albüm", 52f, Renkler.Yazi);
         ArayuzKurucu.Doldur(albumYazisi.rectTransform);
         album.onClick.AddListener(() => AlbumAcildi?.Invoke());
         albumButonu = album.gameObject;
+
+        seriYazisi = Yazi(kart, "", 56f, Renkler.Seri, 0f, -470f, IcEn, TextAlignmentOptions.Center);
+        seriYazisi.gameObject.SetActive(false);
     }
 
     private void ResmiKur(BolumResmi resim, TahtaSekli sekil)

@@ -8,13 +8,13 @@ public static class BulmacaUretici
     private const int EnAzGizliAday = 2;
     private const int GizliEnAzAlan = 3;
 
-    public static Bulmaca Uret(TahtaSekli sekil, int seed, int kareSayisi = 0, int gizliSayisi = 0)
+    public static Bulmaca Uret(TahtaSekli sekil, int seed, int kareSayisi = 0, int gizliSayisi = 0, bool duvarli = false)
     {
         var rastgele = new RastgeleUretec(seed);
 
         for (int deneme = 0; deneme < EnFazlaDeneme; deneme++)
         {
-            Bulmaca aday = AdayUret(sekil, rastgele, kareSayisi, gizliSayisi);
+            Bulmaca aday = AdayUret(sekil, rastgele, kareSayisi, gizliSayisi, duvarli);
             if (aday != null && Cozucu.TekCozumluMu(aday))
                 return aday;
         }
@@ -22,7 +22,7 @@ public static class BulmacaUretici
         throw new InvalidOperationException("Tek cozumlu bulmaca bulunamadi. Sekil: " + sekil.Ad + sekil.Boyut + ", seed: " + seed);
     }
 
-    private static Bulmaca AdayUret(TahtaSekli sekil, RastgeleUretec rastgele, int kareSayisi, int gizliSayisi)
+    private static Bulmaca AdayUret(TahtaSekli sekil, RastgeleUretec rastgele, int kareSayisi, int gizliSayisi, bool duvarli)
     {
         List<Dikdortgen> parcalar = TahtaBolucu.Bol(sekil, rastgele, kareSayisi > 0);
         var konumlar = new List<(int x, int y)>();
@@ -56,7 +56,8 @@ public static class BulmacaUretici
         var ipuclari = new List<Ipucu>();
         for (int i = 0; i < parcalar.Count; i++)
             ipuclari.Add(new Ipucu(konumlar[i].x, konumlar[i].y, parcalar[i].Alan, kareler.Contains(i), gizliler.Contains(i)));
-        return new Bulmaca(sekil, ipuclari);
+        var bulmaca = new Bulmaca(sekil, ipuclari);
+        return duvarli ? DuvarYerlestirici.Yerlestir(bulmaca, parcalar, rastgele) : bulmaca;
     }
 
     private static List<int> KareAdaylari(List<Dikdortgen> parcalar)

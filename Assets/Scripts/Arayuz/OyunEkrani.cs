@@ -8,6 +8,7 @@ public class OyunEkrani
     private const float TahtaBoyu = 1000f;
     private const float UstButonBoyu = 150f;
     private const float UstSiraY = 710f;
+    private const int SonSaniyeler = 10;
     private static readonly Vector2 BastanKonumu = new Vector2(280f, UstSiraY);
     private static readonly Vector2 IpucuKonumu = new Vector2(-280f, UstSiraY);
     private const string OynanisMetni =
@@ -118,6 +119,23 @@ public class OyunEkrani
 
         gosterilenSaniye = tamSaniye;
         sureYazisi.text = HedefliSure.Yaz(saniye, hedefSure);
+        sureYazisi.color = Renkler.SolukYazi;
+    }
+
+    public void GeriSayimGoster(float kalan)
+    {
+        int tamSaniye = Mathf.CeilToInt(kalan);
+        if (tamSaniye == gosterilenSaniye)
+            return;
+
+        gosterilenSaniye = tamSaniye;
+        sureYazisi.text = SureBicimi.Yaz(tamSaniye);
+        sureYazisi.color = tamSaniye <= SonSaniyeler ? Renkler.Hata : Renkler.Yazi;
+    }
+
+    public void IpucuGoster(bool gorunur)
+    {
+        ipucu.SetActive(gorunur);
     }
 
     public void KazanmayiGoster()

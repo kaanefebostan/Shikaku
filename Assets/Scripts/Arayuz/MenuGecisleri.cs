@@ -11,18 +11,19 @@ public class MenuGecisleri
 
     public event Action OynaBasildi;
     public event Action GunlukBasildi;
+    public event Action MeydanBasildi;
     public event Action<int> BolumSecildi;
     public event Action PencereDegisti;
 
     public bool PencereAcik =>
         album.Acik || bolumler.Acik || (ayarlar != null && ayarlar.Acik) || (kuralKarti != null && kuralKarti.Acik);
 
-    public MenuGecisleri(Sprite oynaButonu, Func<int, Texture2D> hazirResim)
+    public MenuGecisleri(Sprite oynaButonu, Func<int, Texture2D> hazirResim, Func<int, Texture2D> posterResmi)
     {
         baslangic = new BaslangicEkrani(oynaButonu);
         baslangic.OynaBasildi += () => OynaBasildi?.Invoke();
         baslangic.AlbumBasildi += AlbumuAc;
-        album = new AlbumEkrani(hazirResim);
+        album = new AlbumEkrani(hazirResim, posterResmi);
         album.BolumSecildi += sira => BolumSecildi?.Invoke(sira);
         album.Kapandi += PencereyiBildir;
         bolumler = new BolumSecmeEkrani();
@@ -30,6 +31,7 @@ public class MenuGecisleri
         bolumler.Kapandi += PencereyiBildir;
         baslangic.BolumlerBasildi += bolumler.Ac;
         baslangic.GunlukBasildi += () => GunlukBasildi?.Invoke();
+        baslangic.MeydanBasildi += () => MeydanBasildi?.Invoke();
     }
 
     public void OyunPencereleriniKur(Titresim titresim)
@@ -73,7 +75,7 @@ public class MenuGecisleri
     public bool GeriTusu()
     {
         if (album.Acik)
-            album.Kapat();
+            album.Geri();
         else if (bolumler.Acik)
             bolumler.Kapat();
         else if (ayarlar != null && ayarlar.Acik)

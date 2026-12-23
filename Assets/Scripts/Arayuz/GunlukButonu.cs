@@ -1,40 +1,37 @@
 using System;
-using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class GunlukButonu
 {
-    private const float En = 800f;
-    private const float Boy = 150f;
+    private readonly IkiSatirliButon buton;
 
-    private readonly TextMeshProUGUI durum;
-
-    public GunlukButonu(Transform ust, float y, Action basildi)
+    public GunlukButonu(Transform ust, float y, float en, float boy, Action basildi)
     {
-        Button buton = ArayuzKurucu.Buton("GunlukButonu", ust, Renkler.Panel);
-        ArayuzKurucu.Ortala((RectTransform)buton.transform, 0f, y, En, Boy);
-        buton.onClick.AddListener(() => basildi());
-
-        var baslik = ArayuzKurucu.Yazi("Yazi", buton.transform, "Günlük bulmaca", 56f, Renkler.Yazi);
-        ArayuzKurucu.Ortala(baslik.rectTransform, 0f, 22f, En, 70f);
-
-        durum = ArayuzKurucu.Yazi("Durum", buton.transform, "", 34f, Renkler.SolukYazi);
-        ArayuzKurucu.Ortala(durum.rectTransform, 0f, -36f, En, 50f);
+        buton = new IkiSatirliButon("GunlukButonu", ust, "Günlük bulmaca", y, en, boy, () =>
+        {
+            if (GunlukKaydi.Acik)
+                basildi();
+            else
+                buton.Esnet();
+        });
     }
 
     public void Yenile(DateTime simdi)
     {
+        if (!GunlukKaydi.Acik)
+        {
+            buton.Yaz(false, GunlukBulmaca.AcilisBolumu + ". bölümü bitirince açılır", Renkler.SolukYazi);
+            return;
+        }
+
         int bugun = GunlukBulmaca.Gun(simdi);
         int seri = GunlukKaydi.Seri(bugun);
-        bool cozuldu = GunlukKaydi.CozulduMu(bugun);
-
-        if (cozuldu)
-            durum.text = "Bugün çözüldü  ·  " + seri + " günlük seri";
+        Color renk = seri > 0 ? Renkler.Seri : Renkler.SolukYazi;
+        if (GunlukKaydi.CozulduMu(bugun))
+            buton.Yaz(true, "Bugün çözüldü  ·  " + seri + " günlük seri", renk);
         else if (seri > 0)
-            durum.text = seri + " günlük seri, bugün de çöz!";
+            buton.Yaz(true, seri + " günlük seri, bugün de çöz!", renk);
         else
-            durum.text = "Her gün yeni bir bulmaca";
-        durum.color = seri > 0 ? Renkler.Seri : Renkler.SolukYazi;
+            buton.Yaz(true, "Her gün yeni bir bulmaca", renk);
     }
 }
