@@ -7,6 +7,8 @@ public class OyunEkrani
 {
     private const float TahtaBoyu = 1000f;
     private const float UstButonBoyu = 150f;
+    private const float UstSiraY = 710f;
+    private static readonly Vector2 BastanKonumu = new Vector2(280f, UstSiraY);
     private const string OynanisMetni =
         "Parmağını sürükleyip dikdörtgen çiz. İçinde tek sayı olsun, alanı o sayıya eşit olsun. Silmek için dokun.";
 
@@ -18,11 +20,13 @@ public class OyunEkrani
     private int hedefSure;
     private readonly Ziplama puanZiplamasi;
     private readonly GameObject tuvalObjesi;
+    private readonly GameObject bastan;
 
     public RectTransform Tahta { get; }
 
     public event Action AyarlarAcildi;
     public event Action GeriBasildi;
+    public event Action BastanBasildi;
 
     public OyunEkrani(Sprite ayarlarIkonu)
     {
@@ -39,7 +43,7 @@ public class OyunEkrani
         ArayuzKurucu.AltTuval(Tahta);
 
         baslik = ArayuzKurucu.Yazi("Baslik", tuval, "", 80f, Renkler.Yazi);
-        ArayuzKurucu.Ortala(baslik.rectTransform, 0f, 640f, 1000f, 120f);
+        ArayuzKurucu.Ortala(baslik.rectTransform, 0f, UstSiraY, 1000f, 120f);
 
         aciklama = ArayuzKurucu.Yazi("Aciklama", tuval, "", 40f, Renkler.SolukYazi);
         ArayuzKurucu.Ortala(aciklama.rectTransform, 0f, -640f, 960f, 180f);
@@ -54,12 +58,14 @@ public class OyunEkrani
         ArayuzKurucu.AltTuval(sureYazisi);
 
         Button ayarlar = AyarlarButonu.Kur(tuval, ayarlarIkonu);
-        ((RectTransform)ayarlar.transform).anchoredPosition = new Vector2(440f, 640f);
+        ((RectTransform)ayarlar.transform).anchoredPosition = new Vector2(440f, UstSiraY);
         ayarlar.onClick.AddListener(() => AyarlarAcildi?.Invoke());
 
         Button geri = OkButonu.Kur("GeriButonu", tuval, false, UstButonBoyu, Renkler.Panel);
-        ((RectTransform)geri.transform).anchoredPosition = new Vector2(-440f, 640f);
+        ((RectTransform)geri.transform).anchoredPosition = new Vector2(-440f, UstSiraY);
         geri.onClick.AddListener(() => GeriBasildi?.Invoke());
+
+        bastan = BastanButonu.Kur(tuval, BastanKonumu, () => BastanBasildi?.Invoke()).gameObject;
         GuvenliAlan.Uygula(tuval);
     }
 
@@ -87,6 +93,7 @@ public class OyunEkrani
         baslik.text = "Bölüm " + bolumNo;
         baslik.color = Renkler.Yazi;
         aciklama.text = OynanisMetni;
+        bastan.SetActive(true);
         PuaniGoster(0, false);
         SureyiGoster(0f);
     }
@@ -113,5 +120,6 @@ public class OyunEkrani
         baslik.text = "Tebrikler!";
         baslik.color = Renkler.Dogru;
         aciklama.text = "";
+        bastan.SetActive(false);
     }
 }

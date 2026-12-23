@@ -139,6 +139,7 @@ public class OyunYoneticisi : MonoBehaviour
         ekran = new OyunEkrani(ayarlarIkonu);
         ekran.AyarlarAcildi += AyarlariAc;
         ekran.GeriBasildi += MenuyeDon;
+        ekran.BastanBasildi += BastanBasla;
         sayac = new BolumSayaci(ekran);
 
         ayarlar = new AyarlarEkrani(titresim);
@@ -220,6 +221,15 @@ public class OyunYoneticisi : MonoBehaviour
     private void KuralKartiKapandi()
     {
         kontrol.enabled = !bolumBitti;
+    }
+
+    private void BastanBasla()
+    {
+        if (bolumBitti || ayarlar.Acik || kuralKarti.Acik)
+            return;
+
+        titresim.Titret(TitresimTuru.Tik);
+        BolumuYukle(bolumSirasi);
     }
 
     private void SonrakiBolum()

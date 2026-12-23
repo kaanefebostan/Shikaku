@@ -66,6 +66,7 @@ bulmaca üretici, çözücü, kurallar, puan, titreşim, efektler, albüm.
 - Izgara dikdörtgenlere bölünür. Her dikdörtgende tam bir sayı olur ve alanı o sayıya eşittir.
 - Oyuncu parmağını sürükleyerek dikdörtgen çizer. Bir dikdörtgene dokunursa dikdörtgen silinir.
 - Çizerken parmak başladığı hücreye geri dönüp bırakılırsa hamle iptal olur: dikdörtgen konmaz, puan düşmez.
+- Üst çubukta, ayarların solunda yuvarlak ok simgeli "baştan başla" butonu var. Tek basışta bölüm sıfırdan başlar: dikdörtgenler, puan, süre ve seri sıfırlanır. Simge koddan çizilen geçici şekil.
 - Yeni çizim var olan bir dikdörtgenin üstüne çıkamaz, kenarında durur. Eskisini kaldırmak için ona dokunmak gerekir.
 - Yanlış (kırmızı) dikdörtgen, oyuncu yeni bir çizime başlayınca kendiliğinden kaybolur.
 - Her bulmacanın **tek bir çözümü** olmalı. Üretici bunu çözücüyle kontrol eder.
